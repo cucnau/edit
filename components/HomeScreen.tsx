@@ -66,7 +66,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [activeTab, setActiveTab] = useState<'active' | 'trash'>('active');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
-  const [sortBy, setSortBy] = useState<'recent' | 'name'>('recent');
+  const [sortBy, setSortBy] = useState<'recent' | 'name-asc' | 'name-desc'>('recent');
 
   // Create Novel dialog state
   const [showCreateNovel, setShowCreateNovel] = useState(false);
@@ -146,8 +146,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
     const q = searchQuery.trim().toLowerCase();
     const list = novels.filter(n => !q || (n.name || '').toLowerCase().includes(q));
     return [...list].sort((a, b) => {
-      if (sortBy === 'name') {
+      if (sortBy === 'name-asc') {
         return (a.name || '').localeCompare(b.name || '', 'vi', { numeric: true });
+      }
+      if (sortBy === 'name-desc') {
+        return (b.name || '').localeCompare(a.name || '', 'vi', { numeric: true });
       }
       const tsA = novelStats.latestTs.get(a.id) || 0;
       const tsB = novelStats.latestTs.get(b.id) || 0;
@@ -182,8 +185,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
     });
 
     return list.sort((a, b) => {
-      if (sortBy === 'name') {
+      if (sortBy === 'name-asc') {
         return (a.name || '').localeCompare(b.name || '', 'vi', { numeric: true });
+      }
+      if (sortBy === 'name-desc') {
+        return (b.name || '').localeCompare(a.name || '', 'vi', { numeric: true });
       }
       const timeA = activeTab === 'trash' ? (a.deletedAt || a.timestamp || 0) : (a.timestamp || 0);
       const timeB = activeTab === 'trash' ? (b.deletedAt || b.timestamp || 0) : (b.timestamp || 0);
@@ -614,11 +620,12 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               <div className="flex items-center gap-2">
                 <select
                   value={sortBy}
-                  onChange={(e) => setSortBy(e.target.value as 'recent' | 'name')}
+                  onChange={(e) => setSortBy(e.target.value as 'recent' | 'name-asc' | 'name-desc')}
                   className="h-8 px-2.5 rounded-lg border border-[#D7CCC8] bg-[#FFFDF7] text-xs font-medium text-[#3E2723] outline-none cursor-pointer"
                 >
                   <option value="recent">Hoạt động gần đây</option>
-                  <option value="name">Tên truyện A → Z</option>
+                  <option value="name-asc">Tên truyện A → Z</option>
+                  <option value="name-desc">Tên truyện Z → A</option>
                 </select>
 
                 <div className="flex bg-[#EFE5D9] p-0.5 rounded-lg border border-[#D7CCC8]">
@@ -946,11 +953,12 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 {/* Sort */}
                 <select
                   value={sortBy}
-                  onChange={(e) => setSortBy(e.target.value as 'recent' | 'name')}
+                  onChange={(e) => setSortBy(e.target.value as 'recent' | 'name-asc' | 'name-desc')}
                   className="h-8 px-2.5 rounded-lg border border-[#D7CCC8] bg-[#FFFDF7] text-xs font-medium text-[#3E2723] outline-none cursor-pointer"
                 >
                   <option value="recent">Mở gần đây nhất</option>
-                  <option value="name">Tên chương A → Z</option>
+                  <option value="name-asc">Tên chương A → Z</option>
+                  <option value="name-desc">Tên chương Z → A</option>
                 </select>
 
                 {/* View mode toggle */}

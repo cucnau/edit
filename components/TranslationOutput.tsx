@@ -2,7 +2,7 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { createPortal } from 'react-dom';
 import { TranslationResponse, TranslationSegment, VocabItem, CustomTerm, Character, TextShortcut } from '../types';
-import { Copy, TableProperties, FileText, Check, Info, X, Users, ClipboardList, CheckCircle2, FileDown, BookOpen, Undo2, Redo2, Search, Maximize2, Minimize2, ChevronLeft, ChevronRight, Loader2, Pencil, Trash2, Plus, UserPlus, SlidersHorizontal, MoreVertical, RefreshCw } from 'lucide-react';
+import { Copy, TableProperties, FileText, Check, Info, X, Users, ClipboardList, CheckCircle2, FileDown, BookOpen, Undo2, Redo2, Search, Maximize2, Minimize2, ChevronLeft, ChevronRight, Loader2, Pencil, Trash2, Plus, UserPlus, SlidersHorizontal, MoreVertical, RefreshCw, ListFilter, ArrowDown } from 'lucide-react';
 import { vietphraseEngine, LacVietLookupResult } from '../services/vietphraseService';
 import { checkAndApplyShortcut, formatWithCaseMatch, getStoredShortcuts, isShortcutsEnabled } from '../services/shortcutService';
 import { convertToSmartQuotes, cleanTextArtifacts, formatDictionaryDefinition, cleanMeaningForVocab } from '../services/textUtils';
@@ -1288,13 +1288,32 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
     }
   }, [currentMatchIndex, matchingSegmentIndices]);
 
+  const [filterUntickedOnly, setFilterUntickedOnly] = useState(false);
+  const [highlightedJumpIdx, setHighlightedJumpIdx] = useState<number | null>(null);
+  const lastJumpedUntickedRef = useRef<number | null>(null);
+  const jumpHighlightTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    setFilterUntickedOnly(false);
+    lastJumpedUntickedRef.current = null;
+    setHighlightedJumpIdx(null);
+  }, [chapterTitle]);
+
+  useEffect(() => {
+    return () => {
+      if (jumpHighlightTimerRef.current) clearTimeout(jumpHighlightTimerRef.current);
+    };
+  }, []);
+
   const handleNextMatch = () => {
     if (matchingSegmentIndices.length === 0) return;
+    if (filterUntickedOnly) setFilterUntickedOnly(false);
     setCurrentMatchIndex(prev => (prev + 1) % matchingSegmentIndices.length);
   };
 
   const handlePrevMatch = () => {
     if (matchingSegmentIndices.length === 0) return;
+    if (filterUntickedOnly) setFilterUntickedOnly(false);
     setCurrentMatchIndex(prev => (prev - 1 + matchingSegmentIndices.length) % matchingSegmentIndices.length);
   };
 
@@ -1346,6 +1365,67 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
     });
     return map;
   }, [currentCustomTerms, currentCharacters]);
+
+  const completedSet = useMemo(() => new Set(completedSegments || []), [completedSegments]);
+
+  const visibleSegmentIndices = useMemo(() => {
+    if (!data.segments || data.segments.length === 0) return [] as number[];
+    const indices: number[] = [];
+    data.segments.forEach((seg, idx) => {
+      const cleanSource = (seg.source || '').trim();
+      const cleanNatural = (seg.natural || '').trim();
+      const cleanDeepl = (seg.deepl || '').trim();
+      const rawQuick = cleanSource ? vietphraseEngine.translate(cleanSource, customMap) : (seg.quick || '');
+      const cleanQuick = vietphraseEngine.cleanOmittedParticleArtifacts(cleanTextArtifacts(rawQuick));
+      if (cleanSource || cleanNatural || cleanQuick || cleanDeepl) {
+        indices.push(idx);
+      }
+    });
+    return indices;
+  }, [data.segments, customMap, vpVersion]);
+
+  const visibleCompletedCount = useMemo(() => {
+    return visibleSegmentIndices.filter(idx => completedSet.has(idx)).length;
+  }, [visibleSegmentIndices, completedSet]);
+
+  const untickedIndices = useMemo(() => {
+    return visibleSegmentIndices.filter(idx => !completedSet.has(idx));
+  }, [visibleSegmentIndices, completedSet]);
+
+  const handleJumpToNextUnticked = () => {
+    if (untickedIndices.length === 0) return;
+
+    const activeEl = document.activeElement as HTMLElement | null;
+    const activeAttr = activeEl?.getAttribute?.('data-segment-index');
+    const activeIdx = activeAttr !== null && activeAttr !== undefined ? parseInt(activeAttr, 10) : NaN;
+    const anchorIdx = !isNaN(activeIdx) ? activeIdx : lastJumpedUntickedRef.current;
+
+    let targetIdx = untickedIndices[0];
+    if (anchorIdx !== null && anchorIdx !== undefined) {
+      const next = untickedIndices.find(idx => idx > anchorIdx);
+      if (next !== undefined) {
+        targetIdx = next;
+      }
+    }
+
+    lastJumpedUntickedRef.current = targetIdx;
+    setHighlightedJumpIdx(targetIdx);
+    if (jumpHighlightTimerRef.current) clearTimeout(jumpHighlightTimerRef.current);
+    jumpHighlightTimerRef.current = setTimeout(() => {
+      setHighlightedJumpIdx(null);
+    }, 1800);
+
+    requestAnimationFrame(() => {
+      const rowEl = document.getElementById(`segment-row-${targetIdx}`);
+      if (rowEl) {
+        rowEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      const textarea = document.querySelector(`textarea[data-segment-index="${targetIdx}"]`) as HTMLTextAreaElement | null;
+      if (textarea) {
+        textarea.focus({ preventScroll: true });
+      }
+    });
+  };
 
   // --- SELECTION POPUP STATE ---
   const [selectionPopup, setSelectionPopup] = useState<{
@@ -2247,6 +2327,53 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                    </div>
                 )}
 
+                {/* Lọc đoạn chưa xong & Nhảy nhanh tới đoạn chưa tick */}
+                {editorViewMode === 'table' && hasSegments && (
+                  <div className="flex items-center gap-1 border-r border-[#D7CCC8] pr-1.5 mr-0.5">
+                    <button
+                      type="button"
+                      onClick={() => setFilterUntickedOnly(prev => !prev)}
+                      title={
+                        untickedIndices.length === 0
+                          ? `Đã hoàn thành ${visibleCompletedCount}/${visibleSegmentIndices.length} đoạn`
+                          : filterUntickedOnly
+                            ? 'Đang lọc các đoạn chưa tick (Bấm để hiện tất cả)'
+                            : `Chỉ hiện ${untickedIndices.length} đoạn chưa tick`
+                      }
+                      className={`h-6 px-1.5 rounded border text-[10px] font-bold flex items-center gap-1 transition-colors whitespace-nowrap cursor-pointer ${
+                        filterUntickedOnly
+                          ? 'bg-[#FFECB3] border-[#FFD54F] text-[#3E2723] shadow-2xs'
+                          : untickedIndices.length === 0
+                            ? 'bg-emerald-50 border-emerald-200 text-emerald-700 hover:bg-emerald-100'
+                            : 'bg-white border-[#D7CCC8] text-[#5D4037] hover:bg-[#D7CCC8]/60'
+                      }`}
+                    >
+                      {untickedIndices.length === 0 ? <CheckCircle2 size={11} /> : <ListFilter size={11} />}
+                      <span>
+                        {untickedIndices.length === 0
+                          ? `Đủ ${visibleCompletedCount}/${visibleSegmentIndices.length}`
+                          : `Chưa xong (${untickedIndices.length})`}
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={handleJumpToNextUnticked}
+                      disabled={untickedIndices.length === 0}
+                      title={
+                        untickedIndices.length === 0
+                          ? 'Không còn đoạn nào chưa tick'
+                          : 'Nhảy tới đoạn chưa tick tiếp theo'
+                      }
+                      className="h-6 px-1.5 rounded border bg-white border-[#D7CCC8] text-[#5D4037] hover:bg-[#D7CCC8]/60 disabled:opacity-35 disabled:cursor-not-allowed text-[10px] font-bold flex items-center gap-1 transition-colors whitespace-nowrap cursor-pointer shadow-2xs"
+                    >
+                      <ArrowDown size={11} />
+                      <span className="hidden sm:inline">Đoạn chưa tick</span>
+                      <span className="sm:hidden">Chưa tick</span>
+                    </button>
+                  </div>
+                )}
+
                 {/* Batch Search and Replace */}
                 <button 
                    onClick={() => setShowSearchReplace(!showSearchReplace)} 
@@ -2417,10 +2544,27 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
             onUpdateAllSegments={onUpdateAllSegments}
           />
         ) : hasSegments ? (
+             filterUntickedOnly && untickedIndices.length === 0 ? (
+               <div className="py-12 px-4 text-center flex flex-col items-center gap-2.5 text-[#5D4037]">
+                 <CheckCircle2 size={24} className="text-emerald-600" />
+                 <div className="text-sm font-bold text-[#3E2723]">
+                   Đã đánh dấu hoàn thành tất cả {visibleSegmentIndices.length}/{visibleSegmentIndices.length} đoạn!
+                 </div>
+                 <button
+                   type="button"
+                   onClick={() => setFilterUntickedOnly(false)}
+                   className="px-3 py-1.5 rounded-lg bg-[#5D4037] hover:bg-[#3E2723] text-white text-xs font-bold transition-colors cursor-pointer"
+                 >
+                   Hiện lại toàn bộ bảng
+                 </button>
+               </div>
+             ) : (
              <div className="w-full text-left m-0 p-0 border-none block lg:table lg:table-fixed border-collapse">
                 <div className="divide-y divide-[#EFEBE9] block lg:table-row-group">
                    {data.segments.map((seg, idx) => {
-                      const isDone = completedSegments.includes(idx);
+                      const isDone = completedSet.has(idx);
+                      if (filterUntickedOnly && isDone) return null;
+
                       const cleanSource = (seg.source || '').trim();
                       const cleanNatural = (seg.natural || '').trim();
                       const cleanDeepl = (seg.deepl || '').trim();
@@ -2449,11 +2593,13 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                             });
                           }}
                           className={`flex flex-col lg:table-row ${isDone ? 'bg-[#EFEBE9]/40 hover:bg-[#D7CCC8]/30' : 'hover:bg-[#F5F5F5]/40'} ${
-                            findText && matchingSegmentIndices[currentMatchIndex] === idx 
-                              ? 'bg-amber-100/70 border-2 border-amber-400 ring-2 ring-amber-400/50 lg:ring-0 lg:border-none' 
-                              : findText && matchingSegmentIndices.includes(idx) 
-                                ? 'bg-amber-50/50' 
-                                : ''
+                            highlightedJumpIdx === idx
+                              ? 'bg-amber-100/80 ring-2 ring-amber-400'
+                              : findText && matchingSegmentIndices[currentMatchIndex] === idx 
+                                ? 'bg-amber-100/70 border-2 border-amber-400 ring-2 ring-amber-400/50 lg:ring-0 lg:border-none' 
+                                : findText && matchingSegmentIndices.includes(idx) 
+                                  ? 'bg-amber-50/50' 
+                                  : ''
                           } transition-all duration-300 group/row border-b border-[#EFEBE9] lg:border-none pb-2.5 lg:pb-0`}
                         >
                            <div className={`py-1.5 lg:py-0.5 px-2 align-top lg:border-r border-[#EFEBE9] relative ${isDone ? 'opacity-80' : 'bg-[#FFFDF7]/30'} block lg:table-cell lg:w-[45%] lg:max-w-0`}>
@@ -2620,6 +2766,7 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                    })}
                 </div>
              </div>
+             )
         ) : (
              <div className="p-3"><p className="text-[15px] leading-[1.2] text-[#3E2723] whitespace-normal">{data.naturalTranslation.trim()}</p></div>
         )}

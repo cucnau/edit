@@ -480,15 +480,30 @@ export const ChapterArchiveModal: React.FC<ChapterArchiveModalProps> = ({
                           )}
                         </span>
                         <span>•</span>
-                        <span>{c.result?.segments?.length || 0} đoạn edit</span>
-                        {c.completedSegments && c.completedSegments.length > 0 && (
-                          <>
-                            <span>•</span>
-                            <span className="text-emerald-700 font-bold bg-emerald-50 px-1 py-0.2 rounded border border-emerald-200">
-                              Đã làm {c.completedSegments.length}/{c.result?.segments?.length || 0}
-                            </span>
-                          </>
-                        )}
+                        {(() => {
+                          const segs = c.result?.segments || [];
+                          const visibleIndices: number[] = [];
+                          segs.forEach((s, sIdx) => {
+                            if ((s.source || '').trim() || (s.natural || '').trim() || (s.quick || '').trim() || (s.deepl || '').trim()) {
+                              visibleIndices.push(sIdx);
+                            }
+                          });
+                          const completedSet = new Set(c.completedSegments || []);
+                          const doneCount = visibleIndices.filter(sIdx => completedSet.has(sIdx)).length;
+                          return (
+                            <>
+                              <span>{visibleIndices.length} đoạn edit</span>
+                              {doneCount > 0 && (
+                                <>
+                                  <span>•</span>
+                                  <span className="text-emerald-700 font-bold bg-emerald-50 px-1 py-0.2 rounded border border-emerald-200">
+                                    Đã làm {doneCount}/{visibleIndices.length}
+                                  </span>
+                                </>
+                              )}
+                            </>
+                          );
+                        })()}
                       </div>
                     </div>
                   </div>

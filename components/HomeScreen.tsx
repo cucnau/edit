@@ -211,6 +211,19 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
     return Math.max(0, 30 - daysPassed);
   };
 
+  const getChapterProgressStats = (chapter: Chapter) => {
+    const segs = chapter.result?.segments || [];
+    const visibleIndices: number[] = [];
+    segs.forEach((s, idx) => {
+      if ((s.source || '').trim() || (s.natural || '').trim() || (s.quick || '').trim() || (s.deepl || '').trim()) {
+        visibleIndices.push(idx);
+      }
+    });
+    const completedSet = new Set(chapter.completedSegments || []);
+    const doneCount = visibleIndices.filter(idx => completedSet.has(idx)).length;
+    return { totalSegs: visibleIndices.length, doneCount };
+  };
+
   const getChapterPreview = (chapter: Chapter) => {
     const segments = chapter.result?.segments || [];
     const lines = segments
@@ -1035,8 +1048,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           /* GRID VIEW (Google Docs Cards) */
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
             {filteredChapters.map(chapter => {
-              const totalSegs = chapter.result?.segments?.length || 0;
-              const doneCount = (chapter.completedSegments || []).filter(idx => idx >= 0 && idx < totalSegs).length;
+              const { totalSegs, doneCount } = getChapterProgressStats(chapter);
               const progressPct = totalSegs > 0 ? Math.round((doneCount / totalSegs) * 100) : 0;
               const novelName = chapter.novelId ? (novelMap.get(chapter.novelId) || 'Truyện khác') : 'Chưa phân loại';
               const isEditing = editingChapterId === chapter.id;
@@ -1216,8 +1228,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               </div>
 
               {filteredChapters.map(chapter => {
-                const totalSegs = chapter.result?.segments?.length || 0;
-                const doneCount = (chapter.completedSegments || []).filter(idx => idx >= 0 && idx < totalSegs).length;
+                const { totalSegs, doneCount } = getChapterProgressStats(chapter);
                 const novelName = chapter.novelId ? (novelMap.get(chapter.novelId) || 'Truyện khác') : 'Chưa phân loại';
                 const isEditing = editingChapterId === chapter.id;
 

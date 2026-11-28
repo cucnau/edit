@@ -1798,7 +1798,7 @@ function AppContent() {
     const nextDone = !isCompleted;
     const newCompleted = isCompleted 
         ? currentCompleted.filter(i => i !== index)
-        : [...currentCompleted, index];
+        : Array.from(new Set([...currentCompleted, index]));
     
     const now = Date.now();
     localCompletedTsRef.current[index] = now;
@@ -1815,7 +1815,7 @@ function AppContent() {
         now
       }).catch(console.warn);
     }
-    scheduleChapterProgressSave();
+    flushChapterProgressNow(undefined, newCompleted).catch(console.warn);
 
     if (session.currentHistoryId) {
       setHistory(prev => prev.map(item => 
@@ -2314,6 +2314,14 @@ function AppContent() {
       const collab = await getDocCollabSessionFromCloud(chapter.id).catch(() => null);
       if (collab) {
         mergedChapter = mergeCollabIntoChapterSnapshot(chapter, collab);
+        const origCompleted = Array.from(new Set(chapter.completedSegments || [])).sort((a, b) => a - b);
+        const nextCompleted = Array.from(new Set(mergedChapter.completedSegments || [])).sort((a, b) => a - b);
+        const completedDiffers =
+          origCompleted.length !== nextCompleted.length ||
+          origCompleted.some((v, idx) => v !== nextCompleted[idx]);
+        if (completedDiffers || mergedChapter.resultUpdatedAt !== chapter.resultUpdatedAt) {
+          saveChapterOfflineSafe(mergedChapter).catch(console.warn);
+        }
       }
     }
 

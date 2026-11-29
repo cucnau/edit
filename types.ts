@@ -112,6 +112,7 @@ export interface EditProductivityStats {
   days: Record<string, DailyEditStats>;
   updatedAt: number;
   legacyBackfilledAt?: number;
+  backfillVersion?: number;
 }
 
 export interface Chapter {

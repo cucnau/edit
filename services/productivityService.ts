@@ -142,7 +142,7 @@ export const recordEditActivity = (
     timestamp?: number;
   }
 ): EditProductivityStats => {
-  const wordsDelta = Math.max(0, Math.round(params.wordsDelta || 0));
+  const wordsDelta = Math.round(params.wordsDelta || 0);
   const segmentsDelta = Math.round(params.segmentsDelta || 0);
   const chapId = (params.chapterId || '').trim();
 
@@ -157,7 +157,7 @@ export const recordEditActivity = (
   const { nextStats, bucket } = ensureDeviceBucket(stats || createEmptyEditStats(), dateKey, devId);
   bucket.wordsEdited = Math.max(0, (bucket.wordsEdited || 0) + wordsDelta);
   bucket.segmentsDone = Math.max(0, (bucket.segmentsDone || 0) + segmentsDelta);
-  if (chapId && !bucket.chapterIds.includes(chapId)) {
+  if ((segmentsDelta > 0 || wordsDelta > 0) && chapId && !bucket.chapterIds.includes(chapId)) {
     bucket.chapterIds.push(chapId);
   }
   bucket.updatedAt = now;
@@ -172,6 +172,10 @@ export const mergeEditStats = (
 ): EditProductivityStats => {
   const a = localStats || createEmptyEditStats();
   const b = cloudStats || createEmptyEditStats();
+
+  const versionA = a.backfillVersion || 0;
+  const versionB = b.backfillVersion || 0;
+  const targetBackfillVersion = Math.max(versionA, versionB);
 
   const mergedDays: Record<string, DailyEditStats> = {};
   const allDateKeys = new Set<string>([
@@ -188,8 +192,15 @@ export const mergeEditStats = (
     const mergedByDevice: Record<string, DeviceDailyEditStats> = {};
 
     allDevices.forEach(devId => {
-      const bA = dayA[devId];
-      const bB = dayB[devId];
+      let bA = dayA[devId];
+      let bB = dayB[devId];
+      if (devId === LEGACY_BACKFILL_DEVICE_ID && versionA !== versionB) {
+        if (versionA > versionB) {
+          bB = undefined;
+        } else {
+          bA = undefined;
+        }
+      }
       if (!bA && bB) {
         mergedByDevice[devId] = {
           wordsEdited: bB.wordsEdited || 0,
@@ -210,8 +221,8 @@ export const mergeEditStats = (
         const tsB = bB.updatedAt || 0;
         const newer = tsB >= tsA ? bB : bA;
         mergedByDevice[devId] = {
-          wordsEdited: Math.max(bA.wordsEdited || 0, bB.wordsEdited || 0),
-          segmentsDone: tsB > tsA ? (newer.segmentsDone || 0) : Math.max(bA.segmentsDone || 0, bB.segmentsDone || 0),
+          wordsEdited: tsA !== tsB ? (newer.wordsEdited || 0) : Math.max(bA.wordsEdited || 0, bB.wordsEdited || 0),
+          segmentsDone: tsA !== tsB ? (newer.segmentsDone || 0) : Math.max(bA.segmentsDone || 0, bB.segmentsDone || 0),
           chapterIds: unionChapters,
           updatedAt: Math.max(tsA, tsB)
         };
@@ -221,7 +232,9 @@ export const mergeEditStats = (
       }
     });
 
-    mergedDays[dateKey] = { byDevice: mergedByDevice };
+    if (Object.keys(mergedByDevice).length > 0) {
+      mergedDays[dateKey] = { byDevice: mergedByDevice };
+    }
   });
 
   const legacyBackfilledAt = Math.max(a.legacyBackfilledAt || 0, b.legacyBackfilledAt || 0);
@@ -229,51 +242,58 @@ export const mergeEditStats = (
   return {
     days: mergedDays,
     updatedAt: maxUpdatedAt,
-    ...(legacyBackfilledAt > 0 ? { legacyBackfilledAt } : {})
+    ...(legacyBackfilledAt > 0 ? { legacyBackfilledAt } : {}),
+    ...(targetBackfillVersion > 0 ? { backfillVersion: targetBackfillVersion } : {})
   };
 };
 
 export const LEGACY_BACKFILL_DEVICE_ID = '__legacy_backfill__';
+export const CURRENT_BACKFILL_VERSION = 2;
 
-// Quét dữ liệu các chương cũ 1 lần duy nhất (ghi vào bucket cố định '__legacy_backfill__' để không bao giờ cộng đúp giữa các thiết bị)
+// Quét dữ liệu các chương cũ 1 lần duy nhất (chỉ tính số chữ ở các đoạn đã tick hoàn thành)
 export const backfillLegacyChaptersIntoStats = (
   stats: EditProductivityStats,
   chapters: Chapter[],
   nowTs: number = Date.now()
 ): EditProductivityStats => {
   const base = stats || createEmptyEditStats();
-  if (base.legacyBackfilledAt) return base;
+  if ((base.backfillVersion || 0) >= CURRENT_BACKFILL_VERSION && base.legacyBackfilledAt) return base;
 
   const activeChapters = (chapters || []).filter(c => c && !c.deletedAt);
   if (activeChapters.length === 0) return base;
 
   // Thu thập các chapterId đã được ghi nhận từ tracking mới để tránh cộng trùng
   const alreadyTrackedChapterIds = new Set<string>();
-  Object.values(base.days || {}).forEach(day => {
+  const cleanedDays: Record<string, DailyEditStats> = {};
+  Object.entries(base.days || {}).forEach(([dateKey, day]) => {
+    const byDevice: Record<string, DeviceDailyEditStats> = {};
     Object.entries(day?.byDevice || {}).forEach(([devId, bucket]) => {
       if (devId === LEGACY_BACKFILL_DEVICE_ID) return;
-      (bucket?.chapterIds || []).forEach(id => {
-        if (id) alreadyTrackedChapterIds.add(id);
-      });
+      if (bucket) {
+        byDevice[devId] = bucket;
+        (bucket.chapterIds || []).forEach(id => {
+          if (id) alreadyTrackedChapterIds.add(id);
+        });
+      }
     });
+    if (Object.keys(byDevice).length > 0) {
+      cleanedDays[dateKey] = { byDevice };
+    }
   });
 
   let nextStats: EditProductivityStats = {
-    days: { ...(base.days || {}) },
+    days: cleanedDays,
     updatedAt: base.updatedAt || 0,
-    legacyBackfilledAt: nowTs
+    legacyBackfilledAt: nowTs,
+    backfillVersion: CURRENT_BACKFILL_VERSION
   };
 
-  let changed = false;
+  let changed = Boolean(base.legacyBackfilledAt);
 
   for (const chap of activeChapters) {
     if (!chap.id || alreadyTrackedChapterIds.has(chap.id)) continue;
 
     const segments = Array.isArray(chap.result?.segments) ? chap.result.segments : [];
-    const wordsCount = segments.length > 0
-      ? countSegmentsWords(segments)
-      : countWords(chap.preEditedText || '');
-
     const validCompletedSet = new Set<number>();
     if (segments.length > 0 && Array.isArray(chap.completedSegments)) {
       chap.completedSegments.forEach(idx => {
@@ -283,6 +303,10 @@ export const backfillLegacyChaptersIntoStats = (
       });
     }
     const completedCount = validCompletedSet.size;
+    let wordsCount = 0;
+    validCompletedSet.forEach(idx => {
+      wordsCount += countWords(segments[idx]?.natural || '');
+    });
 
     if (wordsCount === 0 && completedCount === 0) continue;
 
@@ -308,6 +332,7 @@ export const backfillLegacyChaptersIntoStats = (
   return {
     ...nextStats,
     legacyBackfilledAt: nowTs,
+    backfillVersion: CURRENT_BACKFILL_VERSION,
     updatedAt: changed ? Math.max(nextStats.updatedAt || 0, nowTs) : Math.max(base.updatedAt || 0, nowTs)
   };
 };

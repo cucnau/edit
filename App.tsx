@@ -38,10 +38,11 @@ import { vietphraseEngine } from './services/vietphraseService';
 import { db } from './services/db'; // Import db service
 import {
   createEmptyEditStats,
-  computeEditedWordsEffort,
+  countWords,
   recordEditActivity,
   mergeEditStats,
   backfillLegacyChaptersIntoStats,
+  CURRENT_BACKFILL_VERSION,
   createChapterSnapshotObject,
   appendChapterSnapshot
 } from './services/productivityService';
@@ -655,11 +656,11 @@ function AppContent() {
     };
   }, [isSignedIn]);
 
-  // Tự động quét 1 lần duy nhất số liệu từ các chương cũ đã lưu trước khi có tính năng thống kê
+  // Tự động quét 1 lần duy nhất số liệu từ các chương cũ đã lưu (chỉ tính đoạn đã tick)
   useEffect(() => {
     if (!localStatsLoaded) return;
     if (isSignedIn && (!cloudStatsLoaded || isLoadingHomeData)) return;
-    if (editStatsRef.current.legacyBackfilledAt) return;
+    if ((editStatsRef.current.backfillVersion || 0) >= CURRENT_BACKFILL_VERSION && editStatsRef.current.legacyBackfilledAt) return;
 
     const activeChapters = (chapters || []).filter(c => c && !c.deletedAt);
     if (activeChapters.length === 0) return;
@@ -835,9 +836,10 @@ function AppContent() {
           : chap.result;
       const baseSegments = Array.isArray(baseResult?.segments) ? baseResult.segments : [];
       const baseCompleted = isActiveEditing ? (currSession.completedSegments || []) : (chap.completedSegments || []);
+      const completedSet = new Set(baseCompleted);
 
       let chapterReplacedCount = 0;
-      let chapterEffort = 0;
+      let chapterTickedWordsDiff = 0;
       let nextSegments = baseSegments;
       let nextPreEdited = isActiveEditing ? (currSession.preEditedText || '') : (chap.preEditedText || '');
 
@@ -854,7 +856,9 @@ function AppContent() {
           if (updatedNatural === orig) return seg;
 
           chapterReplacedCount += matches.length;
-          chapterEffort += computeEditedWordsEffort(orig, updatedNatural);
+          if (completedSet.has(idx)) {
+            chapterTickedWordsDiff += countWords(updatedNatural) - countWords(orig);
+          }
           return { ...seg, natural: updatedNatural };
         });
 
@@ -867,7 +871,6 @@ function AppContent() {
           const updatedPre = nextPreEdited.replace(regex, () => replaceText);
           if (updatedPre !== nextPreEdited) {
             chapterReplacedCount += matches.length;
-            chapterEffort += computeEditedWordsEffort(nextPreEdited, updatedPre);
             nextPreEdited = updatedPre;
           }
         }
@@ -916,7 +919,9 @@ function AppContent() {
       };
 
       await saveChapterOfflineSafe(updatedChapter);
-      trackEditActivity({ wordsDelta: chapterEffort, chapterId: chap.id });
+      if (chapterTickedWordsDiff !== 0) {
+        trackEditActivity({ wordsDelta: chapterTickedWordsDiff, chapterId: chap.id });
+      }
 
       // Nếu chương vừa thay thế đang mở trên trình soạn thảo, đồng bộ ngay vào session
       if (isActiveEditing) {
@@ -2018,19 +2023,25 @@ function AppContent() {
   };
 
   const handleUpdateSegment = (index: number, newNatural: string) => {
-    if (!session.result) return;
+    const curr = sessionRef.current;
+    if (!curr.result) return;
 
     const cleanNewNatural = newNatural.replace(/\n+$/, "");
-    const currentSegments = session.result.segments;
-    if (currentSegments[index] && currentSegments[index].natural === cleanNewNatural) {
+    const currentSegments = curr.result.segments;
+    const prevNatural = currentSegments[index]?.natural || '';
+    if (currentSegments[index] && prevNatural === cleanNewNatural) {
       return; // No actual change, skip to avoid redundant undo states and clearing redo
     }
 
-    const wordsEffort = computeEditedWordsEffort(currentSegments[index]?.natural || '', cleanNewNatural);
-    trackEditActivity({
-      wordsDelta: wordsEffort,
-      chapterId: session.currentChapterId || session.docKey
-    });
+    if ((curr.completedSegments || []).includes(index)) {
+      const wordsDiff = countWords(cleanNewNatural) - countWords(prevNatural);
+      if (wordsDiff !== 0) {
+        trackEditActivity({
+          wordsDelta: wordsDiff,
+          chapterId: curr.currentChapterId || curr.docKey
+        });
+      }
+    }
 
     // Save undo state
     const currentNaturals = currentSegments.map(s => s.natural);
@@ -2040,21 +2051,22 @@ function AppContent() {
     const newSegments = [...currentSegments];
     newSegments[index] = { ...newSegments[index], natural: cleanNewNatural };
     const newResult = {
-        ...session.result,
+        ...curr.result,
         segments: newSegments,
         naturalTranslation: newSegments.map(s => s.natural).join('\n')
     };
 
     const now = Date.now();
     localSegmentTsRef.current[index] = now;
+    sessionRef.current = { ...curr, result: newResult };
     setSession(prev => ({ ...prev, result: newResult }));
 
-    const docKey = session.currentChapterId || session.docKey || '';
+    const docKey = curr.currentChapterId || curr.docKey || '';
     if (docKey && auth.currentUser) {
       updateDocCollabSegment(docKey, {
-        novelId: session.currentNovelId,
+        novelId: curr.currentNovelId,
         deviceId,
-        currentChapterId: session.currentChapterId,
+        currentChapterId: curr.currentChapterId,
         segmentIndex: index,
         edit: { natural: cleanNewNatural },
         now
@@ -2062,26 +2074,31 @@ function AppContent() {
     }
     scheduleChapterProgressSave();
 
-    if (session.currentHistoryId) {
+    if (curr.currentHistoryId) {
       setHistory(prev => prev.map(item => 
-        item.id === session.currentHistoryId 
-          ? { ...item, result: newResult, completedSegments: session.completedSegments, timestamp: now } 
+        item.id === curr.currentHistoryId 
+          ? { ...item, result: newResult, completedSegments: curr.completedSegments, timestamp: now } 
           : item
       ));
     }
   };
 
   const handleUpdateSegmentData = (index: number, updatedFields: Partial<TranslationSegment>) => {
-    if (!session.result) return;
-    const currentSegments = session.result.segments;
+    const curr = sessionRef.current;
+    if (!curr.result) return;
+    const currentSegments = curr.result.segments;
     if (!currentSegments[index]) return;
 
     if (updatedFields.natural !== undefined && updatedFields.natural !== currentSegments[index].natural) {
-      const wordsEffort = computeEditedWordsEffort(currentSegments[index].natural || '', updatedFields.natural || '');
-      trackEditActivity({
-        wordsDelta: wordsEffort,
-        chapterId: session.currentChapterId || session.docKey
-      });
+      if ((curr.completedSegments || []).includes(index)) {
+        const wordsDiff = countWords(updatedFields.natural || '') - countWords(currentSegments[index].natural || '');
+        if (wordsDiff !== 0) {
+          trackEditActivity({
+            wordsDelta: wordsDiff,
+            chapterId: curr.currentChapterId || curr.docKey
+          });
+        }
+      }
       const currentNaturals = currentSegments.map(s => s.natural);
       setUndoStack(prev => [...prev, currentNaturals].slice(-100));
       setRedoStack([]);
@@ -2091,7 +2108,7 @@ function AppContent() {
     newSegments[index] = { ...newSegments[index], ...updatedFields };
 
     const newResult: TranslationResponse = {
-      ...session.result,
+      ...curr.result,
       segments: newSegments,
       naturalTranslation: newSegments.map(s => s.natural || '').join('\n'),
       quickTrans: newSegments.map(s => s.quick || '').join('\n'),
@@ -2100,14 +2117,15 @@ function AppContent() {
 
     const now = Date.now();
     localSegmentTsRef.current[index] = now;
+    sessionRef.current = { ...curr, result: newResult };
     setSession(prev => ({ ...prev, result: newResult }));
 
-    const docKey = session.currentChapterId || session.docKey || '';
+    const docKey = curr.currentChapterId || curr.docKey || '';
     if (docKey && auth.currentUser) {
       updateDocCollabSegment(docKey, {
-        novelId: session.currentNovelId,
+        novelId: curr.currentNovelId,
         deviceId,
-        currentChapterId: session.currentChapterId,
+        currentChapterId: curr.currentChapterId,
         segmentIndex: index,
         edit: updatedFields,
         now
@@ -2115,19 +2133,30 @@ function AppContent() {
     }
     scheduleChapterProgressSave();
 
-    if (session.currentHistoryId) {
+    if (curr.currentHistoryId) {
       setHistory(prev => prev.map(item => 
-        item.id === session.currentHistoryId 
-          ? { ...item, result: newResult, completedSegments: session.completedSegments, timestamp: now } 
+        item.id === curr.currentHistoryId 
+          ? { ...item, result: newResult, completedSegments: curr.completedSegments, timestamp: now } 
           : item
       ));
     }
   };
 
   const handleDeleteSegment = (index: number) => {
-    if (!session.result) return;
-    const currentSegments = session.result.segments;
+    const curr = sessionRef.current;
+    if (!curr.result) return;
+    const currentSegments = curr.result.segments;
     if (index < 0 || index >= currentSegments.length) return;
+
+    const currentCompleted = curr.completedSegments || [];
+    if (currentCompleted.includes(index)) {
+      const removedWords = countWords(currentSegments[index]?.natural || '');
+      trackEditActivity({
+        wordsDelta: -removedWords,
+        segmentsDelta: -1,
+        chapterId: curr.currentChapterId || curr.docKey
+      });
+    }
 
     // Lưu trạng thái hoàn tác
     const currentNaturals = currentSegments.map(s => s.natural);
@@ -2136,26 +2165,26 @@ function AppContent() {
 
     const newSegments = currentSegments.filter((_, i) => i !== index);
 
-    const currentCompleted = session.completedSegments || [];
     const newCompleted = currentCompleted
       .filter(i => i !== index)
       .map(i => (i > index ? i - 1 : i));
 
     const newResult: TranslationResponse = {
-      ...session.result,
+      ...curr.result,
       segments: newSegments,
       naturalTranslation: newSegments.map(s => s.natural || '').join('\n'),
       quickTrans: newSegments.map(s => s.quick || '').join('\n'),
       deeplTranslation: newSegments.map(s => s.deepl || '').join('\n')
     };
 
+    sessionRef.current = { ...curr, result: newResult, completedSegments: newCompleted };
     setSession(prev => ({ ...prev, result: newResult, completedSegments: newCompleted }));
     pushFullDocCollabToCloud({ result: newResult, completedSegments: newCompleted });
     flushChapterProgressNow(newResult, newCompleted).catch(console.warn);
 
-    if (session.currentHistoryId) {
+    if (curr.currentHistoryId) {
       setHistory(prev => prev.map(item => 
-        item.id === session.currentHistoryId 
+        item.id === curr.currentHistoryId 
           ? { ...item, result: newResult, completedSegments: newCompleted, timestamp: Date.now() } 
           : item
       ));
@@ -2196,9 +2225,10 @@ function AppContent() {
   };
 
   const handleUpdateAllSegments = (newNaturals: string[]) => {
-    if (!session.result) return;
+    const curr = sessionRef.current;
+    if (!curr.result) return;
 
-    const currentSegments = session.result.segments;
+    const currentSegments = curr.result.segments;
     const newSegments = applyNaturalLinesToSegments(currentSegments, newNaturals);
     const hasChanged =
       newSegments.length !== currentSegments.length ||
@@ -2207,25 +2237,29 @@ function AppContent() {
     if (!hasChanged) return; // No actual change
 
     // Tự động lưu mốc phiên bản trước khi thay thế hàng loạt
-    if (session.currentChapterId) {
+    if (curr.currentChapterId) {
       attachSnapshotToChapter(
-        session.currentChapterId,
+        curr.currentChapterId,
         `Trước khi chỉnh/thay thế hàng loạt (${new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })})`,
         'pre-replace',
         currentSegments,
-        session.completedSegments || []
+        curr.completedSegments || []
       ).catch(console.warn);
     }
 
-    let totalEffort = 0;
-    const maxLenCompare = Math.max(currentSegments.length, newSegments.length);
-    for (let i = 0; i < maxLenCompare; i++) {
-      totalEffort += computeEditedWordsEffort(currentSegments[i]?.natural || '', newSegments[i]?.natural || '');
-    }
-    trackEditActivity({
-      wordsDelta: totalEffort,
-      chapterId: session.currentChapterId || session.docKey
+    const completedSet = new Set(curr.completedSegments || []);
+    let tickedWordsDiff = 0;
+    completedSet.forEach(idx => {
+      const prevW = countWords(currentSegments[idx]?.natural || '');
+      const nextW = countWords(newSegments[idx]?.natural || '');
+      tickedWordsDiff += nextW - prevW;
     });
+    if (tickedWordsDiff !== 0) {
+      trackEditActivity({
+        wordsDelta: tickedWordsDiff,
+        chapterId: curr.currentChapterId || curr.docKey
+      });
+    }
 
     // Save undo state
     const currentNaturals = currentSegments.map(s => s.natural);
@@ -2233,19 +2267,20 @@ function AppContent() {
     setRedoStack([]);
 
     const newResult = {
-        ...session.result,
+        ...curr.result,
         segments: newSegments,
         naturalTranslation: newSegments.map(s => s.natural).join('\n')
     };
     
+    sessionRef.current = { ...curr, result: newResult };
     setSession(prev => ({ ...prev, result: newResult }));
     pushFullDocCollabToCloud({ result: newResult });
     flushChapterProgressNow(newResult).catch(console.warn);
 
-    if (session.currentHistoryId) {
+    if (curr.currentHistoryId) {
       setHistory(prev => prev.map(item => 
-        item.id === session.currentHistoryId 
-          ? { ...item, result: newResult, completedSegments: session.completedSegments, timestamp: Date.now() } 
+        item.id === curr.currentHistoryId 
+          ? { ...item, result: newResult, completedSegments: curr.completedSegments, timestamp: Date.now() } 
           : item
       ));
     }
@@ -2312,28 +2347,32 @@ function AppContent() {
   };
 
   const handleToggleComplete = (index: number) => {
-    const currentCompleted = session.completedSegments || [];
+    const curr = sessionRef.current;
+    const currentCompleted = curr.completedSegments || [];
     const isCompleted = currentCompleted.includes(index);
     const nextDone = !isCompleted;
     const newCompleted = isCompleted 
         ? currentCompleted.filter(i => i !== index)
         : Array.from(new Set([...currentCompleted, index]));
 
+    const segWords = countWords(curr.result?.segments?.[index]?.natural || '');
     trackEditActivity({
+      wordsDelta: nextDone ? segWords : -segWords,
       segmentsDelta: nextDone ? 1 : -1,
-      chapterId: session.currentChapterId || session.docKey
+      chapterId: curr.currentChapterId || curr.docKey
     });
     
     const now = Date.now();
     localCompletedTsRef.current[index] = now;
+    sessionRef.current = { ...curr, completedSegments: newCompleted };
     setSession(prev => ({ ...prev, completedSegments: newCompleted }));
 
-    const docKey = session.currentChapterId || session.docKey || '';
+    const docKey = curr.currentChapterId || curr.docKey || '';
     if (docKey && auth.currentUser) {
       updateDocCollabCompleted(docKey, {
-        novelId: session.currentNovelId,
+        novelId: curr.currentNovelId,
         deviceId,
-        currentChapterId: session.currentChapterId,
+        currentChapterId: curr.currentChapterId,
         segmentIndex: index,
         done: nextDone,
         now
@@ -2341,9 +2380,9 @@ function AppContent() {
     }
     flushChapterProgressNow(undefined, newCompleted).catch(console.warn);
 
-    if (session.currentHistoryId) {
+    if (curr.currentHistoryId) {
       setHistory(prev => prev.map(item => 
-        item.id === session.currentHistoryId 
+        item.id === curr.currentHistoryId 
           ? { ...item, completedSegments: newCompleted, timestamp: now } 
           : item
       ));

@@ -1,8 +1,10 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { createRoot } from 'react-dom/client';
 import { registerSW } from 'virtual:pwa-register';
 import './index.css';
-import App from './App';
+import { AccessGate } from './components/AccessGate';
+
+const LazyApp = lazy(() => import('./App'));
 
 registerSW({ immediate: true });
 
@@ -14,6 +16,16 @@ if (!rootElement) {
 const root = createRoot(rootElement);
 root.render(
   <React.StrictMode>
-    <App />
+    <AccessGate>
+      <Suspense
+        fallback={
+          <div className="min-h-screen w-full bg-[#F5E6D3] flex items-center justify-center text-sm text-[#5D4037]">
+            Đang tải dữ liệu ứng dụng...
+          </div>
+        }
+      >
+        <LazyApp />
+      </Suspense>
+    </AccessGate>
   </React.StrictMode>
 );

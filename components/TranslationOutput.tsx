@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect, useRef, useMemo } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef, useMemo, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { TranslationResponse, TranslationSegment, VocabItem, CustomTerm, Character, TextShortcut } from '../types';
 import { Copy, TableProperties, FileText, Check, Info, X, Users, ClipboardList, CheckCircle2, FileDown, BookOpen, Undo2, Redo2, Search, Maximize2, Minimize2, ChevronLeft, ChevronRight, Loader2, Pencil, Trash2, Plus, UserPlus, SlidersHorizontal, MoreVertical, RefreshCw, ListFilter, ArrowDown, ScrollText, History } from 'lucide-react';
@@ -104,14 +104,15 @@ const buildSearchRegex = (findText: string, matchCase: boolean, matchDiacritics:
   }
 };
 
-const EditableSegment = ({ 
+const EditableSegment = React.memo(({ 
     text, 
     onUpdate,
     isFocusMode,
     findText,
     matchCase,
     matchDiacritics,
-    novelId,
+    shortcuts,
+    layoutTick,
     segmentIndex,
     onEnterNext
 }: { 
@@ -121,13 +122,13 @@ const EditableSegment = ({
     findText?: string;
     matchCase?: boolean;
     matchDiacritics?: boolean;
-    novelId?: string;
+    shortcuts: TextShortcut[];
+    layoutTick: number;
     segmentIndex?: number;
     onEnterNext?: () => void;
 }) => {
     const [localText, setLocalText] = useState(text);
     const [isFocused, setIsFocused] = useState(false);
-    const [shortcuts, setShortcuts] = useState<TextShortcut[]>(() => getStoredShortcuts(novelId));
     const textareaRef = useRef<HTMLTextAreaElement>(null);
     const debounceTimeout = useRef<NodeJS.Timeout | null>(null);
     const isFocusedRef = useRef(false);
@@ -143,41 +144,17 @@ const EditableSegment = ({
         setLocalText(text);
     }, [text]);
 
-    useEffect(() => {
-        setShortcuts(getStoredShortcuts(novelId));
-    }, [novelId]);
-
-    useEffect(() => {
-        const handleUpdate = () => {
-            setShortcuts(getStoredShortcuts(novelId));
-        };
-        window.addEventListener('shortcuts_updated', handleUpdate);
-        window.addEventListener('shortcuts_toggle', handleUpdate);
-        return () => {
-            window.removeEventListener('shortcuts_updated', handleUpdate);
-            window.removeEventListener('shortcuts_toggle', handleUpdate);
-        };
-    }, [novelId]);
-    
-    const adjustHeight = () => {
-        if (textareaRef.current) {
-            textareaRef.current.style.height = '0px';
-            const scrollHeight = textareaRef.current.scrollHeight;
-            textareaRef.current.style.height = `${scrollHeight}px`;
+    const adjustHeight = useCallback(() => {
+        const el = textareaRef.current;
+        if (el) {
+            el.style.height = '0px';
+            el.style.height = `${el.scrollHeight}px`;
         }
-    };
+    }, []);
 
-    useEffect(() => {
+    useLayoutEffect(() => {
         adjustHeight();
-        const timer = setTimeout(adjustHeight, 10);
-        window.addEventListener('resize', adjustHeight);
-        window.addEventListener('app_font_changed', adjustHeight);
-        return () => {
-            window.removeEventListener('resize', adjustHeight);
-            window.removeEventListener('app_font_changed', adjustHeight);
-            clearTimeout(timer);
-        };
-    }, [localText, isFocusMode, isFocused]);
+    }, [localText, isFocusMode, isFocused, layoutTick, adjustHeight]);
 
     const commitUpdate = (val: string) => {
         hasPendingRef.current = false;
@@ -253,14 +230,20 @@ const EditableSegment = ({
         setIsFocused(true);
     };
 
-    const regex = findText ? buildSearchRegex(findText, matchCase ?? false, matchDiacritics ?? true) : null;
-    const hasSearchMatch = regex ? regex.test(localText) : false;
+    const regex = useMemo(
+        () => (findText ? buildSearchRegex(findText, matchCase ?? false, matchDiacritics ?? true) : null),
+        [findText, matchCase, matchDiacritics]
+    );
+    const hasSearchMatch = useMemo(() => {
+        if (!regex) return false;
+        regex.lastIndex = 0;
+        return regex.test(localText);
+    }, [regex, localText]);
 
     const renderSearchTextHighlight = (plainText: string) => {
         if (!plainText) return "";
-        if (!findText) return plainText;
-        const searchRegex = buildSearchRegex(findText, matchCase ?? false, matchDiacritics ?? true);
-        if (!searchRegex) return plainText;
+        if (!regex) return plainText;
+        const searchRegex = regex;
 
         const parts = plainText.split(searchRegex);
         const matches = plainText.match(searchRegex) || [];
@@ -314,21 +297,24 @@ const EditableSegment = ({
             spellCheck={false}
         />
     );
-};
+});
 
-const EditableRawSegment = ({
+const EditableRawSegment = React.memo(({
   source,
   segmentIndex,
   onUpdate,
   isFocusMode,
-  renderHighlight,
+  renderedNode,
+  focusSeq,
+  layoutTick,
 }: {
   source: string;
   segmentIndex?: number;
   onUpdate: (val: string) => void;
   isFocusMode?: boolean;
-  renderHighlight: () => React.ReactNode;
-  hasHighlight?: boolean;
+  renderedNode: React.ReactNode;
+  focusSeq?: number;
+  layoutTick: number;
 }) => {
   const [localVal, setLocalVal] = useState(source);
   const [isFocused, setIsFocused] = useState(false);
@@ -342,38 +328,33 @@ const EditableRawSegment = ({
     setLocalVal(source);
   }, [source]);
 
-  useEffect(() => {
-    const handleCustomFocus = (e: CustomEvent<{ index: number }>) => {
-      if (e.detail?.index === segmentIndex) {
-        isFocusedRef.current = true;
-        setIsFocused(true);
-        setTimeout(() => {
-          if (textareaRef.current) {
-            textareaRef.current.focus();
-            textareaRef.current.setSelectionRange(textareaRef.current.value.length, textareaRef.current.value.length);
-            adjustHeight();
-          }
-        }, 30);
-      }
-    };
-    window.addEventListener('focus_raw_segment' as any, handleCustomFocus);
-    return () => window.removeEventListener('focus_raw_segment' as any, handleCustomFocus);
-  }, [segmentIndex]);
-
-  const adjustHeight = () => {
-    if (textareaRef.current) {
-      textareaRef.current.style.height = '0px';
-      textareaRef.current.style.height = `${textareaRef.current.scrollHeight}px`;
+  const adjustHeight = useCallback(() => {
+    const el = textareaRef.current;
+    if (el) {
+      el.style.height = '0px';
+      el.style.height = `${el.scrollHeight}px`;
     }
-  };
+  }, []);
 
   useEffect(() => {
+    if (!focusSeq) return;
+    isFocusedRef.current = true;
+    setIsFocused(true);
+    const timer = setTimeout(() => {
+      if (textareaRef.current) {
+        textareaRef.current.focus();
+        textareaRef.current.setSelectionRange(textareaRef.current.value.length, textareaRef.current.value.length);
+        adjustHeight();
+      }
+    }, 30);
+    return () => clearTimeout(timer);
+  }, [focusSeq, adjustHeight]);
+
+  useLayoutEffect(() => {
     if (isFocused) {
       adjustHeight();
-      const timer = setTimeout(adjustHeight, 10);
-      return () => clearTimeout(timer);
     }
-  }, [localVal, isFocusMode, isFocused]);
+  }, [localVal, isFocusMode, isFocused, layoutTick, adjustHeight]);
 
   const handleChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     const val = e.target.value;
@@ -403,7 +384,7 @@ const EditableRawSegment = ({
         } m-0 whitespace-normal break-words select-text min-h-[1.2em]`}
         title="Quét chọn bôi đen để tra từ (Dùng menu 3 chấm hoặc chuột phải để sửa câu gốc)"
       >
-        {renderHighlight()}
+        {renderedNode}
       </div>
     );
   }
@@ -433,18 +414,22 @@ const EditableRawSegment = ({
       } focus:ring-1 focus:ring-[#8D6E63] m-0 block whitespace-normal min-h-0 bg-white/70`}
     />
   );
-};
+});
 
-const EditableVpSegment = ({
+const EditableVpSegment = React.memo(({
   quick,
   segmentIndex,
   onUpdate,
   isFocusMode,
+  focusSeq,
+  layoutTick,
 }: {
   quick: string;
   segmentIndex?: number;
   onUpdate: (val: string) => void;
   isFocusMode?: boolean;
+  focusSeq?: number;
+  layoutTick: number;
 }) => {
   const [localVal, setLocalVal] = useState(quick);
   const [isFocused, setIsFocused] = useState(false);
@@ -458,38 +443,33 @@ const EditableVpSegment = ({
     setLocalVal(quick);
   }, [quick]);
 
-  useEffect(() => {
-    const handleCustomFocus = (e: CustomEvent<{ index: number }>) => {
-      if (e.detail?.index === segmentIndex) {
-        isFocusedRef.current = true;
-        setIsFocused(true);
-        setTimeout(() => {
-          if (textareaRef.current) {
-            textareaRef.current.focus();
-            textareaRef.current.setSelectionRange(textareaRef.current.value.length, textareaRef.current.value.length);
-            adjustHeight();
-          }
-        }, 30);
-      }
-    };
-    window.addEventListener('focus_vp_segment' as any, handleCustomFocus);
-    return () => window.removeEventListener('focus_vp_segment' as any, handleCustomFocus);
-  }, [segmentIndex]);
-
-  const adjustHeight = () => {
-    if (textareaRef.current) {
-      textareaRef.current.style.height = '0px';
-      textareaRef.current.style.height = `${textareaRef.current.scrollHeight}px`;
+  const adjustHeight = useCallback(() => {
+    const el = textareaRef.current;
+    if (el) {
+      el.style.height = '0px';
+      el.style.height = `${el.scrollHeight}px`;
     }
-  };
+  }, []);
 
   useEffect(() => {
+    if (!focusSeq) return;
+    isFocusedRef.current = true;
+    setIsFocused(true);
+    const timer = setTimeout(() => {
+      if (textareaRef.current) {
+        textareaRef.current.focus();
+        textareaRef.current.setSelectionRange(textareaRef.current.value.length, textareaRef.current.value.length);
+        adjustHeight();
+      }
+    }, 30);
+    return () => clearTimeout(timer);
+  }, [focusSeq, adjustHeight]);
+
+  useLayoutEffect(() => {
     if (isFocused) {
       adjustHeight();
-      const timer = setTimeout(adjustHeight, 10);
-      return () => clearTimeout(timer);
     }
-  }, [localVal, isFocusMode, isFocused]);
+  }, [localVal, isFocusMode, isFocused, layoutTick, adjustHeight]);
 
   const handleChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     const val = e.target.value;
@@ -551,18 +531,22 @@ const EditableVpSegment = ({
       } focus:ring-1 focus:ring-[#8D6E63] m-0 block whitespace-normal min-h-0 placeholder:opacity-50 bg-white/70`}
     />
   );
-};
+});
 
-const EditableDeeplSegment = ({
+const EditableDeeplSegment = React.memo(({
   deepl,
   segmentIndex,
   onUpdate,
   isFocusMode,
+  focusSeq,
+  layoutTick,
 }: {
   deepl: string;
   segmentIndex?: number;
   onUpdate: (val: string) => void;
   isFocusMode?: boolean;
+  focusSeq?: number;
+  layoutTick: number;
 }) => {
   const [localVal, setLocalVal] = useState(deepl);
   const [isFocused, setIsFocused] = useState(false);
@@ -576,38 +560,33 @@ const EditableDeeplSegment = ({
     setLocalVal(deepl);
   }, [deepl]);
 
-  useEffect(() => {
-    const handleCustomFocus = (e: CustomEvent<{ index: number }>) => {
-      if (e.detail?.index === segmentIndex) {
-        isFocusedRef.current = true;
-        setIsFocused(true);
-        setTimeout(() => {
-          if (textareaRef.current) {
-            textareaRef.current.focus();
-            textareaRef.current.setSelectionRange(textareaRef.current.value.length, textareaRef.current.value.length);
-            adjustHeight();
-          }
-        }, 30);
-      }
-    };
-    window.addEventListener('focus_deepl_segment' as any, handleCustomFocus);
-    return () => window.removeEventListener('focus_deepl_segment' as any, handleCustomFocus);
-  }, [segmentIndex]);
-
-  const adjustHeight = () => {
-    if (textareaRef.current) {
-      textareaRef.current.style.height = '0px';
-      textareaRef.current.style.height = `${textareaRef.current.scrollHeight}px`;
+  const adjustHeight = useCallback(() => {
+    const el = textareaRef.current;
+    if (el) {
+      el.style.height = '0px';
+      el.style.height = `${el.scrollHeight}px`;
     }
-  };
+  }, []);
 
   useEffect(() => {
+    if (!focusSeq) return;
+    isFocusedRef.current = true;
+    setIsFocused(true);
+    const timer = setTimeout(() => {
+      if (textareaRef.current) {
+        textareaRef.current.focus();
+        textareaRef.current.setSelectionRange(textareaRef.current.value.length, textareaRef.current.value.length);
+        adjustHeight();
+      }
+    }, 30);
+    return () => clearTimeout(timer);
+  }, [focusSeq, adjustHeight]);
+
+  useLayoutEffect(() => {
     if (isFocused) {
       adjustHeight();
-      const timer = setTimeout(adjustHeight, 10);
-      return () => clearTimeout(timer);
     }
-  }, [localVal, isFocusMode, isFocused]);
+  }, [localVal, isFocusMode, isFocused, layoutTick, adjustHeight]);
 
   const handleChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     const val = e.target.value;
@@ -669,16 +648,343 @@ const EditableDeeplSegment = ({
       } focus:ring-1 focus:ring-[#8D6E63] m-0 block whitespace-normal min-h-0 placeholder:opacity-50 mt-0.5 bg-white/70`}
     />
   );
+});
+
+const renderHighlightedSourceText = (
+  text: string,
+  pattern: RegExp | null,
+  termMap: Map<string, VocabItem & { type: 'char' | 'custom' | 'ai'; rawItem?: CustomTerm | Character | VocabItem }>,
+  findText: string,
+  matchCase: boolean,
+  matchDiacritics: boolean,
+  onVocabClick: (
+    event: React.MouseEvent,
+    vocab: VocabItem & { rawItem?: CustomTerm | Character | VocabItem },
+    type: 'char' | 'custom' | 'ai'
+  ) => void
+): React.ReactNode => {
+  const trimmedText = (text || "").trim();
+  if (!trimmedText) return null;
+
+  const searchRegex = findText ? buildSearchRegex(findText, matchCase, matchDiacritics) : null;
+
+  const renderSearchTextHighlight = (plainText: string) => {
+    if (!plainText) return "";
+    if (!searchRegex) return plainText;
+
+    const parts = plainText.split(searchRegex);
+    const matches = plainText.match(searchRegex) || [];
+
+    let matchIdx = 0;
+    return parts.map((part, idx) => {
+      if (idx > 0) {
+        const matched = matches[matchIdx++];
+        return (
+          <React.Fragment key={idx}>
+            <mark className="bg-amber-200 text-amber-950 font-semibold px-0.5 rounded shadow-sm">
+              {matched}
+            </mark>
+            {part}
+          </React.Fragment>
+        );
+      }
+      return part;
+    });
+  };
+
+  if (!pattern) {
+    if (searchRegex) {
+      return <>{renderSearchTextHighlight(trimmedText)}</>;
+    }
+    return trimmedText;
+  }
+
+  return trimmedText.split(pattern).map((part, i) => {
+    if (!part) return null;
+    const match = termMap.get(part);
+
+    if (match) {
+      if (match.type === 'char') {
+        return <span key={i} data-vocab-item="true" onClick={(e) => onVocabClick(e, match, 'char')} className="border-b border-dashed border-[#5D4037] bg-[#EFEBE9] cursor-pointer hover:bg-[#D7CCC8] transition-colors rounded-sm px-0.5 text-[#3E2723] font-bold leading-none inline-block">{part}</span>;
+      } else if (match.type === 'custom') {
+        return <span key={i} data-vocab-item="true" onClick={(e) => onVocabClick(e, match, 'custom')} className="border-b border-dashed border-[#5D4037] bg-[#EFEBE9] cursor-pointer hover:bg-[#D7CCC8] transition-colors rounded-sm px-0.5 text-[#3E2723] font-bold leading-none inline-block">{part}</span>;
+      } else if (match.type === 'ai') {
+        return <span key={i} data-vocab-item="true" onClick={(e) => onVocabClick(e, match, 'ai')} className="border-b-2 border-dashed border-[#FBC02D] bg-[#FFF9C4] cursor-pointer hover:bg-[#FFF176] transition-colors rounded-sm px-0.5 text-[#3E2723] font-bold leading-none inline-block shadow-[inset_0_-2px_0_rgba(251,192,45,0.2)]">{part}</span>;
+      }
+    }
+
+    if (searchRegex) {
+      searchRegex.lastIndex = 0;
+      if (searchRegex.test(part)) {
+        return <React.Fragment key={i}>{renderSearchTextHighlight(part)}</React.Fragment>;
+      }
+    }
+
+    return part;
+  });
 };
 
+interface SegmentRowProps {
+  idx: number;
+  cleanSource: string;
+  cleanNatural: string;
+  cleanQuick: string;
+  cleanDeepl: string;
+  isDone: boolean;
+  isFocusMode?: boolean;
+  isHighlightedJump: boolean;
+  isActiveSearchMatch: boolean;
+  isSearchMatch: boolean;
+  findText: string;
+  matchCase: boolean;
+  matchDiacritics: boolean;
+  shortcuts: TextShortcut[];
+  layoutTick: number;
+  isConfirmDelete: boolean;
+  pattern: RegExp | null;
+  termMap: Map<string, VocabItem & { type: 'char' | 'custom' | 'ai'; rawItem?: CustomTerm | Character | VocabItem }>;
+  rawFocusSeq: number;
+  vpFocusSeq: number;
+  deeplFocusSeq: number;
+  onUpdateSegment: (index: number, val: string) => void;
+  onUpdateSegmentData: (index: number, updated: Partial<TranslationSegment>) => void;
+  onToggleComplete: (index: number) => void;
+  onDeleteSegment: (index: number) => void;
+  onSetConfirmDeleteIndex: (index: number | null) => void;
+  onOpenRowMenu: (index: number, x: number, y: number) => void;
+  onEnterNext: (index: number, isDone: boolean) => void;
+  onVocabClick: (
+    event: React.MouseEvent,
+    vocab: VocabItem & { rawItem?: CustomTerm | Character | VocabItem },
+    type: 'char' | 'custom' | 'ai'
+  ) => void;
+}
 
+const SegmentRow = React.memo<SegmentRowProps>(({
+  idx,
+  cleanSource,
+  cleanNatural,
+  cleanQuick,
+  cleanDeepl,
+  isDone,
+  isFocusMode,
+  isHighlightedJump,
+  isActiveSearchMatch,
+  isSearchMatch,
+  findText,
+  matchCase,
+  matchDiacritics,
+  shortcuts,
+  layoutTick,
+  isConfirmDelete,
+  pattern,
+  termMap,
+  rawFocusSeq,
+  vpFocusSeq,
+  deeplFocusSeq,
+  onUpdateSegment,
+  onUpdateSegmentData,
+  onToggleComplete,
+  onDeleteSegment,
+  onSetConfirmDeleteIndex,
+  onOpenRowMenu,
+  onEnterNext,
+  onVocabClick,
+}) => {
+  const renderedSourceNode = useMemo(
+    () =>
+      renderHighlightedSourceText(
+        cleanSource || '(trống)',
+        pattern,
+        termMap,
+        findText,
+        matchCase,
+        matchDiacritics,
+        onVocabClick
+      ),
+    [cleanSource, pattern, termMap, findText, matchCase, matchDiacritics, onVocabClick]
+  );
+
+  const handleUpdateSource = useCallback((val: string) => onUpdateSegmentData(idx, { source: val }), [idx, onUpdateSegmentData]);
+  const handleUpdateQuick = useCallback((val: string) => onUpdateSegmentData(idx, { quick: val }), [idx, onUpdateSegmentData]);
+  const handleUpdateDeepl = useCallback((val: string) => onUpdateSegmentData(idx, { deepl: val }), [idx, onUpdateSegmentData]);
+  const handleUpdateNatural = useCallback((val: string) => onUpdateSegment(idx, val), [idx, onUpdateSegment]);
+  const handleEnterNextSelf = useCallback(() => onEnterNext(idx, isDone), [idx, isDone, onEnterNext]);
+
+  return (
+    <div
+      id={`segment-row-${idx}`}
+      onContextMenu={(e) => {
+        if ((e.target as HTMLElement)?.tagName === 'TEXTAREA' || (e.target as HTMLElement)?.tagName === 'INPUT') {
+          return;
+        }
+        const isTouchOrMobile = window.matchMedia?.('(pointer: coarse)').matches || window.innerWidth < 1024;
+        if (isTouchOrMobile) {
+          return;
+        }
+        e.preventDefault();
+        onOpenRowMenu(idx, e.clientX, e.clientY);
+      }}
+      className={`flex flex-col lg:table-row ${isDone ? 'bg-[#EFEBE9]/40 hover:bg-[#D7CCC8]/30' : 'hover:bg-[#F5F5F5]/40'} ${
+        isHighlightedJump
+          ? 'bg-amber-100/80 ring-2 ring-amber-400'
+          : isActiveSearchMatch
+            ? 'bg-amber-100/70 border-2 border-amber-400 ring-2 ring-amber-400/50 lg:ring-0 lg:border-none'
+            : isSearchMatch
+              ? 'bg-amber-50/50'
+              : ''
+      } transition-colors duration-150 group/row border-b border-[#EFEBE9] lg:border-none pb-2.5 lg:pb-0`}
+    >
+      <div className={`py-1.5 lg:py-0.5 px-2 align-top lg:border-r border-[#EFEBE9] relative ${isDone ? 'opacity-80' : 'bg-[#FFFDF7]/30'} block lg:table-cell lg:w-[45%] lg:max-w-0`}>
+        <div className="flex flex-col py-0.5">
+          {/* Raw text section */}
+          <div className={`flex items-start ${isFocusMode ? 'text-[14.5px] lg:text-[18.5px]' : 'text-[14.5px]'} font-serif-sc leading-[1.2] text-[#3E2723] m-0 whitespace-normal break-words`}>
+            <span className={`w-5 min-w-[20px] flex items-center justify-center lg:justify-start mr-1 select-none shrink-0 font-bold ${isDone ? 'text-[#3E2723]/70 font-black' : 'text-[#A1887F]/40'} ${isFocusMode ? 'text-[9.5px] lg:text-[11px]' : 'text-[9.5px]'} mt-0.5`}>
+              {idx + 1}.
+            </span>
+            <div className="flex-1 min-w-0">
+              <EditableRawSegment
+                source={cleanSource}
+                segmentIndex={idx}
+                onUpdate={handleUpdateSource}
+                isFocusMode={isFocusMode}
+                renderedNode={renderedSourceNode}
+                focusSeq={rawFocusSeq}
+                layoutTick={layoutTick}
+              />
+            </div>
+          </div>
+
+          {/* Vietphrase section */}
+          <div className="flex items-center pl-[24px] mt-0.5 w-full">
+            <EditableVpSegment
+              quick={cleanQuick}
+              segmentIndex={idx}
+              onUpdate={handleUpdateQuick}
+              isFocusMode={isFocusMode}
+              focusSeq={vpFocusSeq}
+              layoutTick={layoutTick}
+            />
+          </div>
+        </div>
+      </div>
+
+      <div className="py-1 lg:py-0.5 px-2 align-top relative lg:pr-7 border-none block lg:table-cell lg:w-[55%] lg:max-w-0">
+        <div className="flex flex-row lg:flex-col py-0.5 items-start lg:items-stretch w-full">
+          {/* Mobile action buttons - xếp dọc trong đúng cột w-5 mr-1 (24px) để thẳng hàng tuyệt đối với Raw & Vietphrase */}
+          <div className="lg:hidden flex flex-col items-center gap-0.5 w-5 min-w-[20px] mr-1 shrink-0 mt-0.5">
+            <button
+              onClick={() => onToggleComplete(idx)}
+              className={`w-5 h-5 flex items-center justify-center rounded-full transition-colors shrink-0 ${isDone ? 'text-[#5D4037]' : 'text-[#A1887F]/60 hover:text-[#5D4037]'}`}
+              title={isDone ? "Đã hoàn thành" : "Chưa hoàn thành"}
+            >
+              <CheckCircle2 size={14} className={isDone ? "fill-[#D7CCC8]/40" : ""} />
+            </button>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                const rect = e.currentTarget.getBoundingClientRect();
+                onOpenRowMenu(idx, Math.max(10, rect.left), rect.bottom + 4);
+              }}
+              className="w-5 h-5 flex items-center justify-center rounded-full text-[#8D6E63] hover:text-[#3E2723]"
+              title="Tùy chọn hàng"
+            >
+              <MoreVertical size={13} />
+            </button>
+          </div>
+
+          <div className="flex-1 min-w-0">
+            <EditableSegment
+              text={cleanNatural}
+              onUpdate={handleUpdateNatural}
+              isFocusMode={isFocusMode}
+              findText={findText}
+              matchCase={matchCase}
+              matchDiacritics={matchDiacritics}
+              shortcuts={shortcuts}
+              layoutTick={layoutTick}
+              segmentIndex={idx}
+              onEnterNext={handleEnterNextSelf}
+            />
+
+            {/* Deepl Section */}
+            <EditableDeeplSegment
+              deepl={cleanDeepl}
+              segmentIndex={idx}
+              onUpdate={handleUpdateDeepl}
+              isFocusMode={isFocusMode}
+              focusSeq={deeplFocusSeq}
+              layoutTick={layoutTick}
+            />
+          </div>
+
+          {/* Desktop action buttons */}
+          <div className="hidden lg:flex flex-col items-center gap-1 absolute top-1 right-1 z-10">
+            <button
+              type="button"
+              onClick={() => onToggleComplete(idx)}
+              className={`p-1 rounded-full transition-colors shadow-xs border cursor-pointer ${isDone ? 'opacity-100 bg-[#EFEBE9] border-[#D7CCC8] text-[#5D4037] hover:bg-[#D7CCC8]' : 'opacity-0 group-hover/row:opacity-100 bg-white/90 hover:bg-white text-[#A1887F] hover:text-[#3E2723] border-[#D7CCC8]'}`}
+              title={isDone ? "Đã đánh dấu hoàn thành (Click để bỏ)" : "Đánh dấu hoàn thành"}
+            >
+              <CheckCircle2 size={isFocusMode ? 14 : 12} className={isDone ? "fill-[#D7CCC8]/40" : ""} />
+            </button>
+
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                const rect = e.currentTarget.getBoundingClientRect();
+                onOpenRowMenu(idx, Math.max(10, rect.right - 190), rect.bottom + 4);
+              }}
+              className="p-1 rounded-full opacity-0 group-hover/row:opacity-100 bg-white/90 hover:bg-white text-[#8D6E63] hover:text-[#3E2723] border border-[#D7CCC8] transition-colors shadow-xs cursor-pointer"
+              title="Tùy chọn hàng (hoặc click chuột phải)"
+            >
+              <MoreVertical size={isFocusMode ? 13 : 11} />
+            </button>
+          </div>
+        </div>
+
+        {/* Inline delete confirmation banner */}
+        {isConfirmDelete && (
+          <div className="w-full bg-red-50 border border-red-200 text-red-900 px-2.5 py-1.5 rounded-md flex items-center justify-between text-xs my-1 shadow-xs animate-in fade-in">
+            <div className="flex items-center gap-1.5">
+              <Trash2 size={13} className="text-red-600 shrink-0" />
+              <span>Xác nhận xóa <strong>hàng #{idx + 1}</strong>?</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => {
+                  onDeleteSegment(idx);
+                  onSetConfirmDeleteIndex(null);
+                }}
+                className="px-2.5 py-0.5 bg-red-600 hover:bg-red-700 text-white rounded font-bold text-[11px] transition-colors shadow-xs"
+              >
+                Xóa
+              </button>
+              <button
+                type="button"
+                onClick={() => onSetConfirmDeleteIndex(null)}
+                className="px-2 py-0.5 bg-white hover:bg-stone-100 text-stone-700 border border-stone-300 rounded text-[11px] transition-colors"
+              >
+                Hủy
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+});
 
 const OnlyEditDocument: React.FC<{
   segments: TranslationSegment[];
   fallbackText?: string;
   chapterTitle?: string;
   fontSize?: number;
-  novelId?: string;
+  shortcuts: TextShortcut[];
+  shortcutsEnabled: boolean;
   findText?: string;
   matchCase?: boolean;
   matchDiacritics?: boolean;
@@ -689,7 +995,8 @@ const OnlyEditDocument: React.FC<{
   fallbackText = '',
   chapterTitle,
   fontSize = 16,
-  novelId,
+  shortcuts,
+  shortcutsEnabled,
   findText,
   matchCase,
   matchDiacritics,
@@ -721,7 +1028,6 @@ const OnlyEditDocument: React.FC<{
 
   const [paragraphsPreview, setParagraphsPreview] = useState<string[]>(initialParagraphs);
   const [isFocused, setIsFocused] = useState(false);
-  const [shortcuts, setShortcuts] = useState<TextShortcut[]>(() => getStoredShortcuts(novelId));
 
   const editorRef = useRef<HTMLDivElement>(null);
   const debounceTimerRef = useRef<NodeJS.Timeout | null>(null);
@@ -735,20 +1041,6 @@ const OnlyEditDocument: React.FC<{
 
   latestEntriesRef.current = visibleEntries;
   latestSegmentsRef.current = segments;
-
-  useEffect(() => {
-    setShortcuts(getStoredShortcuts(novelId));
-  }, [novelId]);
-
-  useEffect(() => {
-    const handleUpdate = () => setShortcuts(getStoredShortcuts(novelId));
-    window.addEventListener('shortcuts_updated', handleUpdate);
-    window.addEventListener('shortcuts_toggle', handleUpdate);
-    return () => {
-      window.removeEventListener('shortcuts_updated', handleUpdate);
-      window.removeEventListener('shortcuts_toggle', handleUpdate);
-    };
-  }, [novelId]);
 
   const renderParagraphsToDom = (el: HTMLDivElement, paras: string[]) => {
     el.innerHTML = '';
@@ -939,7 +1231,7 @@ const OnlyEditDocument: React.FC<{
     }
 
     const triggerKeys = [' ', 'Enter', 'Tab', ',', '.', '?', '!', ';', ':'];
-    if (triggerKeys.includes(e.key) && isShortcutsEnabled() && shortcuts.length > 0) {
+    if (triggerKeys.includes(e.key) && shortcutsEnabled && shortcuts.length > 0) {
       const sel = window.getSelection();
       if (sel && sel.rangeCount > 0) {
         const range = sel.getRangeAt(0);
@@ -1177,6 +1469,42 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
   const [showSaveArchiveModal, setShowSaveArchiveModal] = useState(false);
   const [archiveChapterName, setArchiveChapterName] = useState('');
   const [vpVersion, setVpVersion] = useState(0);
+  const [sharedShortcuts, setSharedShortcuts] = useState<TextShortcut[]>(() => getStoredShortcuts(currentNovelId));
+  const [sharedShortcutsEnabled, setSharedShortcutsEnabled] = useState<boolean>(() => isShortcutsEnabled());
+  const [layoutTick, setLayoutTick] = useState(0);
+  const [fieldFocusRequest, setFieldFocusRequest] = useState<{ type: 'raw' | 'vp' | 'deepl'; index: number; seq: number } | null>(null);
+
+  useEffect(() => {
+    setSharedShortcuts(getStoredShortcuts(currentNovelId));
+    setSharedShortcutsEnabled(isShortcutsEnabled());
+    const handleUpdate = () => {
+      setSharedShortcuts(getStoredShortcuts(currentNovelId));
+      setSharedShortcutsEnabled(isShortcutsEnabled());
+    };
+    window.addEventListener('shortcuts_updated', handleUpdate);
+    window.addEventListener('shortcuts_toggle', handleUpdate);
+    return () => {
+      window.removeEventListener('shortcuts_updated', handleUpdate);
+      window.removeEventListener('shortcuts_toggle', handleUpdate);
+    };
+  }, [currentNovelId]);
+
+  useEffect(() => {
+    let rafId = 0;
+    const scheduleLayoutTick = () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        setLayoutTick(t => t + 1);
+      });
+    };
+    window.addEventListener('resize', scheduleLayoutTick);
+    window.addEventListener('app_font_changed', scheduleLayoutTick);
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', scheduleLayoutTick);
+      window.removeEventListener('app_font_changed', scheduleLayoutTick);
+    };
+  }, []);
 
   const [confirmDeleteIndex, setConfirmDeleteIndex] = useState<number | null>(null);
   const [rowMenu, setRowMenu] = useState<{
@@ -1374,21 +1702,25 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
 
   const completedSet = useMemo(() => new Set(completedSegments || []), [completedSegments]);
 
-  const visibleSegmentIndices = useMemo(() => {
-    if (!data.segments || data.segments.length === 0) return [] as number[];
-    const indices: number[] = [];
-    data.segments.forEach((seg, idx) => {
+  const processedSegments = useMemo(() => {
+    if (!data.segments || data.segments.length === 0) return [];
+    return data.segments.map((seg, idx) => {
       const cleanSource = (seg.source || '').trim();
       const cleanNatural = (seg.natural || '').trim();
       const cleanDeepl = (seg.deepl || '').trim();
       const rawQuick = cleanSource ? vietphraseEngine.translate(cleanSource, customMap) : (seg.quick || '');
       const cleanQuick = vietphraseEngine.cleanOmittedParticleArtifacts(cleanTextArtifacts(rawQuick));
-      if (cleanSource || cleanNatural || cleanQuick || cleanDeepl) {
-        indices.push(idx);
-      }
+      const isVisible = Boolean(cleanSource || cleanNatural || cleanQuick || cleanDeepl);
+      return { index: idx, cleanSource, cleanNatural, cleanQuick, cleanDeepl, isVisible };
     });
-    return indices;
   }, [data.segments, customMap, vpVersion]);
+
+  const visibleSegmentIndices = useMemo(() => {
+    return processedSegments.filter(s => s.isVisible).map(s => s.index);
+  }, [processedSegments]);
+
+  const matchingSegmentSet = useMemo(() => new Set(matchingSegmentIndices), [matchingSegmentIndices]);
+  const activeMatchSegmentIdx = matchingSegmentIndices[currentMatchIndex] ?? -1;
 
   const visibleCompletedCount = useMemo(() => {
     return visibleSegmentIndices.filter(idx => completedSet.has(idx)).length;
@@ -2004,8 +2336,65 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
        setPopupDescInput(vocab.explanation || '');
      }
 
-     setActiveVocab({ item: vocab, position: { x, y }, side, type, rawItem: vocab.rawItem });
+      setActiveVocab({ item: vocab, position: { x, y }, side, type, rawItem: vocab.rawItem });
   };
+
+  const callbacksRef = useRef({
+    onUpdateSegment,
+    onUpdateSegmentData,
+    onDeleteSegment,
+    onToggleComplete,
+    handleVocabClick,
+  });
+  callbacksRef.current = {
+    onUpdateSegment,
+    onUpdateSegmentData,
+    onDeleteSegment,
+    onToggleComplete,
+    handleVocabClick,
+  };
+
+  const stableUpdateSegment = useCallback((index: number, val: string) => {
+    callbacksRef.current.onUpdateSegment?.(index, val);
+  }, []);
+  const stableUpdateSegmentData = useCallback((index: number, updated: Partial<TranslationSegment>) => {
+    callbacksRef.current.onUpdateSegmentData?.(index, updated);
+  }, []);
+  const stableDeleteSegment = useCallback((index: number) => {
+    callbacksRef.current.onDeleteSegment?.(index);
+  }, []);
+  const stableToggleComplete = useCallback((index: number) => {
+    callbacksRef.current.onToggleComplete?.(index);
+  }, []);
+  const stableOpenRowMenu = useCallback((index: number, x: number, y: number) => {
+    setRowMenu({ index, x, y });
+  }, []);
+  const stableVocabClick = useCallback((
+    event: React.MouseEvent,
+    vocab: VocabItem & { rawItem?: CustomTerm | Character | VocabItem },
+    type: 'char' | 'custom' | 'ai'
+  ) => {
+    callbacksRef.current.handleVocabClick(event, vocab, type);
+  }, []);
+  const stableEnterNext = useCallback((idx: number, isDone: boolean) => {
+    if (!isDone) {
+      callbacksRef.current.onToggleComplete?.(idx);
+    }
+    setTimeout(() => {
+      const allTextareas = Array.from(document.querySelectorAll('textarea[data-segment-index]')) as HTMLTextAreaElement[];
+      const currentPos = allTextareas.findIndex(el => el.getAttribute('data-segment-index') === String(idx));
+      const nextEl = currentPos >= 0 && currentPos < allTextareas.length - 1 ? allTextareas[currentPos + 1] : null;
+
+      if (nextEl) {
+        nextEl.focus({ preventScroll: true });
+        nextEl.setSelectionRange(nextEl.value.length, nextEl.value.length);
+        const nextRow = (nextEl.closest('[id^="segment-row-"]') || nextEl) as HTMLElement;
+        if (nextRow) {
+          nextRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+    }, 30);
+  }, []);
 
   const handleSaveEditVocabPopup = (vocab: NonNullable<typeof activeVocab>) => {
     if (!vocab) return;
@@ -2159,65 +2548,6 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
     
     return { pattern, termMap: map };
   }, [currentCharacters, currentCustomTerms, data.vocabulary]);
-
-  const renderSourceWithHighlight = (text: string) => {
-    const trimmedText = (text || "").trim();
-    if (!trimmedText) return null;
-
-    const searchRegex = findText ? buildSearchRegex(findText, matchCase, matchDiacritics) : null;
-
-    const renderSearchTextHighlight = (plainText: string) => {
-      if (!plainText) return "";
-      if (!searchRegex) return plainText;
-
-      const parts = plainText.split(searchRegex);
-      const matches = plainText.match(searchRegex) || [];
-
-      let matchIdx = 0;
-      return parts.map((part, idx) => {
-        if (idx > 0) {
-          const matched = matches[matchIdx++];
-          return (
-            <React.Fragment key={idx}>
-              <mark className="bg-amber-200 text-amber-950 font-semibold px-0.5 rounded shadow-sm">
-                {matched}
-              </mark>
-              {part}
-            </React.Fragment>
-          );
-        }
-        return part;
-      });
-    };
-
-    if (!pattern) {
-      if (searchRegex) {
-        return <>{renderSearchTextHighlight(trimmedText)}</>;
-      }
-      return trimmedText;
-    }
-
-    return trimmedText.split(pattern).map((part, i) => {
-        if (!part) return null;
-        const match = termMap.get(part);
-
-        if (match) {
-             if (match.type === 'char') {
-                 return <span key={i} data-vocab-item="true" onClick={(e) => handleVocabClick(e, match, 'char')} className="border-b border-dashed border-[#5D4037] bg-[#EFEBE9] cursor-pointer hover:bg-[#D7CCC8] transition-colors rounded-sm px-0.5 text-[#3E2723] font-bold leading-none inline-block">{part}</span>;
-             } else if (match.type === 'custom') {
-                 return <span key={i} data-vocab-item="true" onClick={(e) => handleVocabClick(e, match, 'custom')} className="border-b border-dashed border-[#5D4037] bg-[#EFEBE9] cursor-pointer hover:bg-[#D7CCC8] transition-colors rounded-sm px-0.5 text-[#3E2723] font-bold leading-none inline-block">{part}</span>;
-             } else if (match.type === 'ai') {
-                 return <span key={i} data-vocab-item="true" onClick={(e) => handleVocabClick(e, match, 'ai')} className="border-b-2 border-dashed border-[#FBC02D] bg-[#FFF9C4] cursor-pointer hover:bg-[#FFF176] transition-colors rounded-sm px-0.5 text-[#3E2723] font-bold leading-none inline-block shadow-[inset_0_-2px_0_rgba(251,192,45,0.2)]">{part}</span>;
-             }
-        }
-
-        if (searchRegex && searchRegex.test(part)) {
-          return <React.Fragment key={i}>{renderSearchTextHighlight(part)}</React.Fragment>;
-        }
-
-        return part;
-    });
-  };
 
   return (
     <div className="bg-white flex flex-col h-full overflow-hidden relative border border-[#D7CCC8] rounded-xl shadow-sm">
@@ -2568,7 +2898,8 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
             fallbackText={data.naturalTranslation || ''}
             chapterTitle={chapterTitle}
             fontSize={onlyEditFontSize}
-            novelId={currentNovelId}
+            shortcuts={sharedShortcuts}
+            shortcutsEnabled={sharedShortcutsEnabled}
             findText={findText}
             matchCase={matchCase}
             matchDiacritics={matchDiacritics}
@@ -2593,207 +2924,45 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
              ) : (
              <div className="w-full text-left m-0 p-0 border-none block lg:table lg:table-fixed border-collapse">
                 <div className="divide-y divide-[#EFEBE9] block lg:table-row-group">
-                   {data.segments.map((seg, idx) => {
+                   {processedSegments.map((item) => {
+                      if (!item.isVisible) return null;
+                      const idx = item.index;
                       const isDone = completedSet.has(idx);
                       if (filterUntickedOnly && isDone) return null;
 
-                      const cleanSource = (seg.source || '').trim();
-                      const cleanNatural = (seg.natural || '').trim();
-                      const cleanDeepl = (seg.deepl || '').trim();
-                      const rawQuick = cleanSource ? vietphraseEngine.translate(cleanSource, customMap) : (seg.quick || '');
-                      const cleanQuick = vietphraseEngine.cleanOmittedParticleArtifacts(cleanTextArtifacts(rawQuick));
-
-                      if (!cleanSource && !cleanNatural && !cleanQuick && !cleanDeepl) return null;
-
                       return (
-                         <div 
-                          id={`segment-row-${idx}`}
-                          key={idx} 
-                          onContextMenu={(e) => {
-                            if ((e.target as HTMLElement)?.tagName === 'TEXTAREA' || (e.target as HTMLElement)?.tagName === 'INPUT') {
-                              return;
-                            }
-                            const isTouchOrMobile = window.matchMedia?.('(pointer: coarse)').matches || window.innerWidth < 1024;
-                            if (isTouchOrMobile) {
-                              return;
-                            }
-                            e.preventDefault();
-                            setRowMenu({
-                              index: idx,
-                              x: e.clientX,
-                              y: e.clientY
-                            });
-                          }}
-                          className={`flex flex-col lg:table-row ${isDone ? 'bg-[#EFEBE9]/40 hover:bg-[#D7CCC8]/30' : 'hover:bg-[#F5F5F5]/40'} ${
-                            highlightedJumpIdx === idx
-                              ? 'bg-amber-100/80 ring-2 ring-amber-400'
-                              : findText && matchingSegmentIndices[currentMatchIndex] === idx 
-                                ? 'bg-amber-100/70 border-2 border-amber-400 ring-2 ring-amber-400/50 lg:ring-0 lg:border-none' 
-                                : findText && matchingSegmentIndices.includes(idx) 
-                                  ? 'bg-amber-50/50' 
-                                  : ''
-                          } transition-all duration-300 group/row border-b border-[#EFEBE9] lg:border-none pb-2.5 lg:pb-0`}
-                        >
-                           <div className={`py-1.5 lg:py-0.5 px-2 align-top lg:border-r border-[#EFEBE9] relative ${isDone ? 'opacity-80' : 'bg-[#FFFDF7]/30'} block lg:table-cell lg:w-[45%] lg:max-w-0`}>
-                              <div className="flex flex-col py-0.5">
-                                {/* Raw text section */}
-                                <div className={`flex items-start ${isFocusMode ? 'text-[14.5px] lg:text-[18.5px]' : 'text-[14.5px]'} font-serif-sc leading-[1.2] text-[#3E2723] m-0 whitespace-normal break-words`}>
-                                   <span className={`w-5 min-w-[20px] flex items-center justify-center lg:justify-start mr-1 select-none shrink-0 font-bold ${isDone ? 'text-[#3E2723]/70 font-black' : 'text-[#A1887F]/40'} ${isFocusMode ? 'text-[9.5px] lg:text-[11px]' : 'text-[9.5px]'} mt-0.5`}>
-                                       {idx + 1}.
-                                   </span>
-                                   <div className="flex-1 min-w-0">
-                                     <EditableRawSegment
-                                       source={cleanSource}
-                                       segmentIndex={idx}
-                                       onUpdate={(val) => onUpdateSegmentData?.(idx, { source: val })}
-                                       isFocusMode={isFocusMode}
-                                       renderHighlight={() => renderSourceWithHighlight(cleanSource || '(trống)')}
-                                       hasHighlight={Boolean(pattern || (findText && buildSearchRegex(findText, matchCase, matchDiacritics)?.test(cleanSource)))}
-                                     />
-                                   </div>
-                                </div>
-
-                                {/* Vietphrase section */}
-                                <div className="flex items-center pl-[24px] mt-0.5 w-full">
-                                  <EditableVpSegment
-                                    quick={cleanQuick}
-                                    segmentIndex={idx}
-                                    onUpdate={(val) => onUpdateSegmentData?.(idx, { quick: val })}
-                                    isFocusMode={isFocusMode}
-                                  />
-                                </div>
-                              </div>
-                           </div>
-
-                           <div className="py-1 lg:py-0.5 px-2 align-top relative lg:pr-7 border-none block lg:table-cell lg:w-[55%] lg:max-w-0">
-                              <div className="flex flex-row lg:flex-col py-0.5 items-start lg:items-stretch w-full">
-                                  {/* Mobile action buttons - xếp dọc trong đúng cột w-5 mr-1 (24px) để thẳng hàng tuyệt đối với Raw & Vietphrase */}
-                                  <div className="lg:hidden flex flex-col items-center gap-0.5 w-5 min-w-[20px] mr-1 shrink-0 mt-0.5">
-                                      <button
-                                          onClick={() => onToggleComplete?.(idx)}
-                                          className={`w-5 h-5 flex items-center justify-center rounded-full transition-all shrink-0 ${isDone ? 'text-[#5D4037]' : 'text-[#A1887F]/60 hover:text-[#5D4037]'}`}
-                                          title={isDone ? "Đã hoàn thành" : "Chưa hoàn thành"}
-                                       >
-                                          <CheckCircle2 size={14} className={isDone ? "fill-[#D7CCC8]/40" : ""} />
-                                       </button>
-                                       <button
-                                          type="button"
-                                          onClick={(e) => {
-                                            e.stopPropagation();
-                                            const rect = e.currentTarget.getBoundingClientRect();
-                                            setRowMenu({
-                                              index: idx,
-                                              x: Math.max(10, rect.left),
-                                              y: rect.bottom + 4
-                                            });
-                                          }}
-                                          className="w-5 h-5 flex items-center justify-center rounded-full text-[#8D6E63] hover:text-[#3E2723]"
-                                          title="Tùy chọn hàng"
-                                       >
-                                          <MoreVertical size={13} />
-                                       </button>
-                                  </div>
-                                  
-                                  <div className="flex-1 min-w-0">
-                                     <EditableSegment 
-                                       text={cleanNatural} 
-                                       onUpdate={(val) => onUpdateSegment?.(idx, val)} 
-                                       isFocusMode={isFocusMode} 
-                                       findText={findText}
-                                       matchCase={matchCase}
-                                       matchDiacritics={matchDiacritics}
-                                       novelId={currentNovelId}
-                                       segmentIndex={idx}
-                                       onEnterNext={() => {
-                                         if (!isDone) {
-                                           onToggleComplete?.(idx);
-                                         }
-                                         setTimeout(() => {
-                                           const allTextareas = Array.from(document.querySelectorAll('textarea[data-segment-index]')) as HTMLTextAreaElement[];
-                                           const currentPos = allTextareas.findIndex(el => el.getAttribute('data-segment-index') === String(idx));
-                                           const nextEl = currentPos >= 0 && currentPos < allTextareas.length - 1 ? allTextareas[currentPos + 1] : null;
-
-                                           if (nextEl) {
-                                             nextEl.focus({ preventScroll: true });
-                                             nextEl.setSelectionRange(nextEl.value.length, nextEl.value.length);
-                                             const nextRow = (nextEl.closest('[id^="segment-row-"]') || nextEl) as HTMLElement;
-                                             if (nextRow) {
-                                               nextRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                                             }
-                                           }
-                                         }, 30);
-                                       }}
-                                     />
-
-                                     {/* Deepl Section */}
-                                     <EditableDeeplSegment
-                                       deepl={cleanDeepl}
-                                       segmentIndex={idx}
-                                       onUpdate={(val) => onUpdateSegmentData?.(idx, { deepl: val })}
-                                       isFocusMode={isFocusMode}
-                                     />
-                                  </div>
-                                  
-                                  {/* Desktop action buttons */}
-                                  <div className="hidden lg:flex flex-col items-center gap-1 absolute top-1 right-1 z-10">
-                                     <button
-                                        type="button"
-                                        onClick={() => onToggleComplete?.(idx)}
-                                        className={`p-1 rounded-full transition-all shadow-xs border cursor-pointer ${isDone ? 'opacity-100 bg-[#EFEBE9] border-[#D7CCC8] text-[#5D4037] hover:bg-[#D7CCC8]' : 'opacity-0 group-hover/row:opacity-100 bg-white/90 hover:bg-white text-[#A1887F] hover:text-[#3E2723] border-[#D7CCC8]'}`}
-                                        title={isDone ? "Đã đánh dấu hoàn thành (Click để bỏ)" : "Đánh dấu hoàn thành"}
-                                     >
-                                        <CheckCircle2 size={isFocusMode ? 14 : 12} className={isDone ? "fill-[#D7CCC8]/40" : ""} />
-                                     </button>
-
-                                     <button
-                                        type="button"
-                                        onClick={(e) => {
-                                          e.stopPropagation();
-                                          const rect = e.currentTarget.getBoundingClientRect();
-                                          setRowMenu({
-                                            index: idx,
-                                            x: Math.max(10, rect.right - 190),
-                                            y: rect.bottom + 4
-                                          });
-                                        }}
-                                        className="p-1 rounded-full opacity-0 group-hover/row:opacity-100 bg-white/90 hover:bg-white text-[#8D6E63] hover:text-[#3E2723] border border-[#D7CCC8] transition-all shadow-xs cursor-pointer"
-                                        title="Tùy chọn hàng (hoặc click chuột phải)"
-                                     >
-                                        <MoreVertical size={isFocusMode ? 13 : 11} />
-                                     </button>
-                                  </div>
-                             </div>
-
-                             {/* Inline delete confirmation banner */}
-                             {confirmDeleteIndex === idx && (
-                               <div className="w-full bg-red-50 border border-red-200 text-red-900 px-2.5 py-1.5 rounded-md flex items-center justify-between text-xs my-1 shadow-xs animate-in fade-in">
-                                 <div className="flex items-center gap-1.5">
-                                   <Trash2 size={13} className="text-red-600 shrink-0" />
-                                   <span>Xác nhận xóa <strong>hàng #{idx + 1}</strong>?</span>
-                                 </div>
-                                 <div className="flex items-center gap-1.5">
-                                   <button
-                                     type="button"
-                                     onClick={() => {
-                                       onDeleteSegment?.(idx);
-                                       setConfirmDeleteIndex(null);
-                                     }}
-                                     className="px-2.5 py-0.5 bg-red-600 hover:bg-red-700 text-white rounded font-bold text-[11px] transition-colors shadow-xs"
-                                   >
-                                     Xóa
-                                   </button>
-                                   <button
-                                     type="button"
-                                     onClick={() => setConfirmDeleteIndex(null)}
-                                     className="px-2 py-0.5 bg-white hover:bg-stone-100 text-stone-700 border border-stone-300 rounded text-[11px] transition-colors"
-                                   >
-                                     Hủy
-                                   </button>
-                                 </div>
-                               </div>
-                             )}
-                          </div>
-                        </div>
+                        <SegmentRow
+                          key={idx}
+                          idx={idx}
+                          cleanSource={item.cleanSource}
+                          cleanNatural={item.cleanNatural}
+                          cleanQuick={item.cleanQuick}
+                          cleanDeepl={item.cleanDeepl}
+                          isDone={isDone}
+                          isFocusMode={isFocusMode}
+                          isHighlightedJump={highlightedJumpIdx === idx}
+                          isActiveSearchMatch={Boolean(findText && activeMatchSegmentIdx === idx)}
+                          isSearchMatch={Boolean(findText && matchingSegmentSet.has(idx))}
+                          findText={findText}
+                          matchCase={matchCase}
+                          matchDiacritics={matchDiacritics}
+                          shortcuts={sharedShortcuts}
+                          layoutTick={layoutTick}
+                          isConfirmDelete={confirmDeleteIndex === idx}
+                          pattern={pattern}
+                          termMap={termMap}
+                          rawFocusSeq={fieldFocusRequest?.type === 'raw' && fieldFocusRequest.index === idx ? fieldFocusRequest.seq : 0}
+                          vpFocusSeq={fieldFocusRequest?.type === 'vp' && fieldFocusRequest.index === idx ? fieldFocusRequest.seq : 0}
+                          deeplFocusSeq={fieldFocusRequest?.type === 'deepl' && fieldFocusRequest.index === idx ? fieldFocusRequest.seq : 0}
+                          onUpdateSegment={stableUpdateSegment}
+                          onUpdateSegmentData={stableUpdateSegmentData}
+                          onToggleComplete={stableToggleComplete}
+                          onDeleteSegment={stableDeleteSegment}
+                          onSetConfirmDeleteIndex={setConfirmDeleteIndex}
+                          onOpenRowMenu={stableOpenRowMenu}
+                          onEnterNext={stableEnterNext}
+                          onVocabClick={stableVocabClick}
+                        />
                       );
                    })}
                 </div>
@@ -3633,7 +3802,7 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
               onClick={() => {
                 const targetIdx = rowMenu.index;
                 setRowMenu(null);
-                window.dispatchEvent(new CustomEvent('focus_raw_segment', { detail: { index: targetIdx } }));
+                setFieldFocusRequest({ type: 'raw', index: targetIdx, seq: Date.now() });
               }}
               className="w-full text-left px-3 py-1.5 hover:bg-[#F5E6D3]/60 flex items-center gap-2 cursor-pointer transition-colors"
             >
@@ -3645,7 +3814,7 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
               onClick={() => {
                 const targetIdx = rowMenu.index;
                 setRowMenu(null);
-                window.dispatchEvent(new CustomEvent('focus_vp_segment', { detail: { index: targetIdx } }));
+                setFieldFocusRequest({ type: 'vp', index: targetIdx, seq: Date.now() });
               }}
               className="w-full text-left px-3 py-1.5 hover:bg-[#F5E6D3]/60 flex items-center gap-2 cursor-pointer transition-colors"
             >
@@ -3657,7 +3826,7 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
               onClick={() => {
                 const targetIdx = rowMenu.index;
                 setRowMenu(null);
-                window.dispatchEvent(new CustomEvent('focus_deepl_segment', { detail: { index: targetIdx } }));
+                setFieldFocusRequest({ type: 'deepl', index: targetIdx, seq: Date.now() });
               }}
               className="w-full text-left px-3 py-1.5 hover:bg-[#F5E6D3]/60 flex items-center gap-2 cursor-pointer transition-colors"
             >

@@ -1,5 +1,6 @@
 import { GoogleGenAI, Type, HarmCategory, HarmBlockThreshold } from '@google/genai';
 import { TranslationResponse, CustomTerm, Character, Relationship, VocabItem } from '../types';
+import { getAuthHeaders, notifyAuthExpired } from './authService';
 
 const getClientApiKey = (): string => {
   return (import.meta.env.VITE_GEMINI_API_KEY || '').trim();
@@ -470,7 +471,10 @@ export const translateText = async (
 
   const response = await fetch('/api/gemini/translate', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      ...getAuthHeaders(),
+    },
     body: JSON.stringify({
       text,
       customDictionary,
@@ -478,6 +482,10 @@ export const translateText = async (
       relationships,
     }),
   });
+
+  if (response.status === 401) {
+    notifyAuthExpired();
+  }
 
   const payload = (await response.json().catch(() => ({}))) as
     | (TranslationResponse & { modelUsed: string })
@@ -551,9 +559,17 @@ export const quickLookup = async (
   try {
     const response = await fetch('/api/gemini/quick-lookup', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        ...getAuthHeaders(),
+      },
       body: JSON.stringify({ term }),
     });
+
+    if (response.status === 401) {
+      notifyAuthExpired();
+      return { pinyin: '', hanViet: '', meaning: 'Lỗi' };
+    }
 
     if (!response.ok) {
       return { pinyin: '', hanViet: '', meaning: 'Lỗi' };
@@ -682,13 +698,21 @@ Hãy trả về một danh sách các chuỗi, trong đó mỗi chuỗi tương 
   try {
     const response = await fetch('/api/gemini/align', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        ...getAuthHeaders(),
+      },
       body: JSON.stringify({
         rawLines,
         pastedText,
         forceFastAlign,
       }),
     });
+
+    if (response.status === 401) {
+      notifyAuthExpired();
+      return new Array(rawLines.length).fill('');
+    }
 
     if (!response.ok) {
       return new Array(rawLines.length).fill('');

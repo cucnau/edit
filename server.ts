@@ -1,6 +1,8 @@
-import express, { type Request, type Response } from 'express';
+import express, { type NextFunction, type Request, type Response } from 'express';
+import crypto from 'crypto';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { promisify } from 'util';
 import { GoogleGenAI, Type, HarmCategory, HarmBlockThreshold } from '@google/genai';
 
 try {
@@ -13,6 +15,117 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT) || 3000;
+const scryptAsync = promisify(crypto.scrypt);
+const SESSION_SECRET =
+  (process.env.AUTH_SESSION_SECRET || '').trim() || crypto.randomBytes(32).toString('hex');
+const ENV_VERIFY_SALT = crypto.randomBytes(16);
+const SESSION_TTL_MS = 12 * 60 * 60 * 1000;
+const MAX_LOGIN_ATTEMPTS = 5;
+const LOGIN_WINDOW_MS = 60 * 1000;
+
+let claimedPasswordHash: string | null = null;
+let isClaimingSetup = false;
+const revokedTokenJtis = new Map<string, number>();
+const loginAttempts = new Map<string, { count: number; resetAt: number }>();
+
+const getConfiguredEnvPassword = (): string => (process.env.APP_ACCESS_PASSWORD || '').trim();
+const isPasswordConfigured = (): boolean => Boolean(getConfiguredEnvPassword() || claimedPasswordHash);
+
+const pruneAuthMaps = () => {
+  const now = Date.now();
+  for (const [jti, exp] of revokedTokenJtis.entries()) {
+    if (exp <= now) revokedTokenJtis.delete(jti);
+  }
+  for (const [ip, record] of loginAttempts.entries()) {
+    if (record.resetAt <= now) loginAttempts.delete(ip);
+  }
+};
+
+const verifyPasswordCandidate = async (candidate: string): Promise<boolean> => {
+  const envPassword = getConfiguredEnvPassword();
+  if (envPassword) {
+    const expectedDigest = crypto.createHmac('sha256', ENV_VERIFY_SALT).update(envPassword, 'utf8').digest();
+    const candidateDigest = crypto.createHmac('sha256', ENV_VERIFY_SALT).update(candidate, 'utf8').digest();
+    return crypto.timingSafeEqual(expectedDigest, candidateDigest);
+  }
+  if (!claimedPasswordHash) return false;
+  const parts = claimedPasswordHash.split(':');
+  if (parts.length !== 2) return false;
+  const [saltHex, hashHex] = parts;
+  const expectedBuf = Buffer.from(hashHex, 'hex');
+  if (expectedBuf.length === 0) return false;
+  const derived = (await scryptAsync(candidate, saltHex, expectedBuf.length)) as Buffer;
+  return derived.length === expectedBuf.length && crypto.timingSafeEqual(expectedBuf, derived);
+};
+
+interface SessionTokenPayload {
+  iat: number;
+  exp: number;
+  jti: string;
+}
+
+const signSessionToken = (): string => {
+  const now = Date.now();
+  const payload: SessionTokenPayload = {
+    iat: now,
+    exp: now + SESSION_TTL_MS,
+    jti: crypto.randomBytes(16).toString('hex'),
+  };
+  const payloadB64 = Buffer.from(JSON.stringify(payload), 'utf8').toString('base64url');
+  const sigB64 = crypto.createHmac('sha256', SESSION_SECRET).update(payloadB64).digest('base64url');
+  return `${payloadB64}.${sigB64}`;
+};
+
+const verifySessionToken = (token: string): SessionTokenPayload | null => {
+  if (!token || typeof token !== 'string') return null;
+  const parts = token.split('.');
+  if (parts.length !== 2) return null;
+  const [payloadB64, sigB64] = parts;
+  if (!payloadB64 || !sigB64) return null;
+
+  const expectedSigB64 = crypto.createHmac('sha256', SESSION_SECRET).update(payloadB64).digest('base64url');
+  const expectedBuf = Buffer.from(expectedSigB64, 'utf8');
+  const actualBuf = Buffer.from(sigB64, 'utf8');
+  if (expectedBuf.length !== actualBuf.length || !crypto.timingSafeEqual(expectedBuf, actualBuf)) {
+    return null;
+  }
+
+  try {
+    const parsed = JSON.parse(Buffer.from(payloadB64, 'base64url').toString('utf8')) as Partial<SessionTokenPayload>;
+    if (
+      typeof parsed.exp !== 'number' ||
+      typeof parsed.iat !== 'number' ||
+      typeof parsed.jti !== 'string' ||
+      parsed.exp <= Date.now()
+    ) {
+      return null;
+    }
+    if (revokedTokenJtis.has(parsed.jti)) {
+      return null;
+    }
+    return parsed as SessionTokenPayload;
+  } catch {
+    return null;
+  }
+};
+
+const extractBearerToken = (req: Request): string => {
+  const authHeader = req.headers.authorization;
+  if (!authHeader || typeof authHeader !== 'string') return '';
+  if (!authHeader.startsWith('Bearer ')) return '';
+  return authHeader.slice(7).trim();
+};
+
+const requireAuth = (req: Request, res: Response, next: NextFunction): void => {
+  res.setHeader('Cache-Control', 'no-store');
+  const token = extractBearerToken(req);
+  const payload = verifySessionToken(token);
+  if (!payload) {
+    res.status(401).json({ error: 'Phiên truy cập không hợp lệ hoặc đã hết hạn. Vui lòng nhập mật khẩu.' });
+    return;
+  }
+  next();
+};
 
 interface CustomTerm {
   id: string;
@@ -682,9 +795,98 @@ Hãy trả về một danh sách các chuỗi, trong đó mỗi chuỗi tương 
 
 async function startServer() {
   const app = express();
+  app.set('trust proxy', 1);
   app.use(express.json({ limit: '10mb' }));
 
-  app.post('/api/gemini/translate', async (req: Request, res: Response) => {
+  app.get('/api/auth/status', (req: Request, res: Response) => {
+    res.setHeader('Cache-Control', 'no-store');
+    pruneAuthMaps();
+    const token = extractBearerToken(req);
+    const verified = isPasswordConfigured() && Boolean(verifySessionToken(token));
+    res.json({
+      configured: isPasswordConfigured(),
+      authenticated: verified,
+    });
+  });
+
+  app.post('/api/auth/setup', async (req: Request, res: Response) => {
+    res.setHeader('Cache-Control', 'no-store');
+    if (isPasswordConfigured() || isClaimingSetup) {
+      res.status(403).json({ error: 'Mật khẩu truy cập đã được thiết lập trước đó.' });
+      return;
+    }
+
+    const body = (req.body || {}) as { password?: unknown };
+    if (typeof body.password !== 'string' || body.password.length < 4 || body.password.length > 256) {
+      res.status(400).json({ error: 'Mật khẩu phải từ 4 đến 256 ký tự.' });
+      return;
+    }
+
+    isClaimingSetup = true;
+    try {
+      const saltHex = crypto.randomBytes(16).toString('hex');
+      const derived = (await scryptAsync(body.password, saltHex, 64)) as Buffer;
+      claimedPasswordHash = `${saltHex}:${derived.toString('hex')}`;
+      const token = signSessionToken();
+      res.json({ token, configured: true });
+    } catch {
+      res.status(500).json({ error: 'Không thể thiết lập mật khẩu lúc này.' });
+    } finally {
+      isClaimingSetup = false;
+    }
+  });
+
+  app.post('/api/auth/login', async (req: Request, res: Response) => {
+    res.setHeader('Cache-Control', 'no-store');
+    pruneAuthMaps();
+
+    if (!isPasswordConfigured()) {
+      res.status(409).json({ error: 'Hệ thống chưa được thiết lập mật khẩu truy cập.' });
+      return;
+    }
+
+    const clientIp = req.ip || 'unknown';
+    const attemptInfo = loginAttempts.get(clientIp);
+    const now = Date.now();
+    if (attemptInfo && attemptInfo.resetAt > now && attemptInfo.count >= MAX_LOGIN_ATTEMPTS) {
+      const waitSec = Math.ceil((attemptInfo.resetAt - now) / 1000);
+      res.status(429).json({ error: `Bạn đã nhập sai quá nhiều lần. Vui lòng thử lại sau ${waitSec} giây.` });
+      return;
+    }
+
+    const body = (req.body || {}) as { password?: unknown };
+    if (typeof body.password !== 'string' || body.password.length === 0 || body.password.length > 256) {
+      res.status(400).json({ error: 'Vui lòng nhập mật khẩu hợp lệ.' });
+      return;
+    }
+
+    const valid = await verifyPasswordCandidate(body.password);
+    if (!valid) {
+      const current = attemptInfo && attemptInfo.resetAt > now
+        ? attemptInfo
+        : { count: 0, resetAt: now + LOGIN_WINDOW_MS };
+      current.count += 1;
+      loginAttempts.set(clientIp, current);
+      res.status(401).json({ error: 'Mật khẩu không đúng.' });
+      return;
+    }
+
+    loginAttempts.delete(clientIp);
+    const token = signSessionToken();
+    res.json({ token });
+  });
+
+  app.post('/api/auth/logout', (req: Request, res: Response) => {
+    res.setHeader('Cache-Control', 'no-store');
+    const token = extractBearerToken(req);
+    const payload = verifySessionToken(token);
+    if (payload) {
+      revokedTokenJtis.set(payload.jti, payload.exp);
+    }
+    res.json({ ok: true });
+  });
+
+  app.post('/api/gemini/translate', requireAuth, async (req: Request, res: Response) => {
     try {
       const body = (req.body || {}) as {
         text?: unknown;
@@ -711,7 +913,7 @@ async function startServer() {
     }
   });
 
-  app.post('/api/gemini/quick-lookup', async (req: Request, res: Response) => {
+  app.post('/api/gemini/quick-lookup', requireAuth, async (req: Request, res: Response) => {
     try {
       const body = (req.body || {}) as { term?: unknown };
       if (typeof body.term !== 'string' || !body.term.trim()) {
@@ -728,7 +930,7 @@ async function startServer() {
     }
   });
 
-  app.post('/api/gemini/align', async (req: Request, res: Response) => {
+  app.post('/api/gemini/align', requireAuth, async (req: Request, res: Response) => {
     try {
       const body = (req.body || {}) as {
         rawLines?: unknown;
@@ -814,6 +1016,14 @@ export function injectQuery(url, queryToInject) {
 const BaseHTMLElement = typeof HTMLElement !== "undefined" ? HTMLElement : class {};
 export class ErrorOverlay extends BaseHTMLElement {}
 `);
+    });
+
+    app.use((req: Request, res: Response, next: NextFunction) => {
+      if (/^\/(server\.ts|\.env(\..*)?|[^/]+\.py|test[^/]*\.js|get_old_novels\.js)$/i.test(req.path)) {
+        res.status(404).end();
+        return;
+      }
+      next();
     });
 
     app.use(vite.middlewares);

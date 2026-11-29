@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect, useRef, useMemo } from 'react';
+import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { AppStatus, TranslationSession, HistoryItem, TranslationResponse, Chapter, CustomTerm, Character, Relationship, TranslationSegment, Novel, ChapterSnapshot, ChapterSnapshotReason, EditProductivityStats } from './types';
 import { translateText } from './services/geminiService';
 import { alignTextWithAI } from './services/geminiService';
@@ -546,6 +546,8 @@ function AppContent() {
   sessionRef.current = session;
   const chaptersRef = useRef(chapters);
   chaptersRef.current = chapters;
+  const historyRef = useRef(history);
+  historyRef.current = history;
 
   // Level 2 timestamp tracking (per-document, per-segment, per-field)
   const localResultResetAtRef = useRef<number>(0);
@@ -1296,9 +1298,26 @@ function AppContent() {
         const cloudMap = new Map<string, Chapter>();
         (cloudChapters || []).forEach(c => { if (c?.id) cloudMap.set(c.id, c); });
 
+        const localMap = new Map<string, Chapter>();
+        (localChapters || []).forEach(c => { if (c?.id) localMap.set(c.id, c); });
+
         const initialMerged = mergeChaptersSafely(localChapters, cloudChapters);
         setChapters(initialMerged);
-        initialMerged.forEach(c => db.saveChapter(c).catch(console.warn));
+        initialMerged.forEach(c => {
+          const localChap = localMap.get(c.id);
+          const mergedTs = Math.max(c.timestamp || 0, c.resultUpdatedAt || 0);
+          const localTs = localChap ? Math.max(localChap.timestamp || 0, localChap.resultUpdatedAt || 0) : -1;
+          const changed =
+            !localChap ||
+            mergedTs > localTs ||
+            localChap.pendingSync !== c.pendingSync ||
+            localChap.name !== c.name ||
+            localChap.deletedAt !== c.deletedAt ||
+            (c.snapshots?.length || 0) !== (localChap.snapshots?.length || 0);
+          if (changed) {
+            db.saveChapter(c).catch(console.warn);
+          }
+        });
 
         // Đẩy các chương mới tạo cục bộ hoặc các chương edit ngoại tuyến mới hơn Cloud lên Cloud
         const toPushToCloud = initialMerged.filter(c => {
@@ -1330,11 +1349,23 @@ function AppContent() {
 
       unsubAllChapters = listenToAllChaptersRealtime((liveChapters) => {
         if (liveChapters.length === 0 && typeof navigator !== 'undefined' && !navigator.onLine) return;
+        const prevLocalMap = new Map<string, Chapter>();
+        chaptersRef.current.forEach(lc => { if (lc?.id) prevLocalMap.set(lc.id, lc); });
+
         const mergedLive = mergeChaptersSafely(chaptersRef.current, liveChapters);
         setChapters(mergedLive);
         liveChapters.forEach(c => {
-          const currentLocal = chaptersRef.current.find(lc => lc.id === c.id);
-          if (!currentLocal?.pendingSync) {
+          const currentLocal = prevLocalMap.get(c.id);
+          if (currentLocal?.pendingSync) return;
+          const cloudTs = Math.max(c.timestamp || 0, c.resultUpdatedAt || 0);
+          const localTs = currentLocal ? Math.max(currentLocal.timestamp || 0, currentLocal.resultUpdatedAt || 0) : -1;
+          const needsDbWrite =
+            !currentLocal ||
+            cloudTs > localTs ||
+            currentLocal.name !== c.name ||
+            currentLocal.deletedAt !== c.deletedAt ||
+            (c.snapshots?.length || 0) !== (currentLocal.snapshots?.length || 0);
+          if (needsDbWrite) {
             db.saveChapter({ ...c, pendingSync: false }).catch(console.warn);
           }
         });
@@ -1384,6 +1415,17 @@ function AppContent() {
   const currentNovelChapters = useMemo(() => {
     return chapters.filter(c => !c.deletedAt && (!session.currentNovelId || c.novelId === session.currentNovelId || !c.novelId));
   }, [chapters, session.currentNovelId]);
+
+  const existingChapterNames = useMemo(() => {
+    return currentNovelChapters.map(c => c.name);
+  }, [currentNovelChapters]);
+
+  const handleToggleFocusMode = useCallback(() => setIsFocusMode(prev => !prev), []);
+  const handleOpenMobileDict = useCallback(() => setShowMobileDict(true), []);
+  const handleOpenMobileWorld = useCallback(() => setShowMobileWorld(true), []);
+  const handleOpenQuickContext = useCallback(() => setShowQuickContext(true), []);
+  const handleOpenVersionHistory = useCallback(() => setShowChapterVersions(true), []);
+  const handleOpenProductivityStats = useCallback(() => setShowProductivityStats(true), []);
 
   const matchedDraft = useMemo(() => {
     if (session.result?.segments && session.result.segments.length > 0) return null;
@@ -1480,64 +1522,95 @@ function AppContent() {
     };
   }, []);
 
-  // Lưu snapshot phiên làm việc riêng cho từng tab vào sessionStorage (không ghi đè giữa các tab)
-  useEffect(() => {
-    const sessionToSave = { ...session, customTerms: [], characters: [], relationships: [] };
+  const persistSessionSnapshot = useCallback((currSession: TranslationSession) => {
+    const sessionToSave = { ...currSession, customTerms: [], characters: [], relationships: [] };
     try {
       setScopedSessionItem('tab_session_snapshot', JSON.stringify(sessionToSave));
     } catch {
       try {
         setScopedSessionItem('tab_session_snapshot', JSON.stringify({
-          id: session.id,
-          docKey: session.docKey,
-          currentChapterId: session.currentChapterId,
-          currentNovelId: session.currentNovelId,
-          status: session.status
+          id: currSession.id,
+          docKey: currSession.docKey,
+          currentChapterId: currSession.currentChapterId,
+          currentNovelId: currSession.currentNovelId,
+          status: currSession.status
         }));
       } catch {}
     }
-  }, [session]);
+  }, []);
 
-  // Lưu History song song vào IndexedDB & localStorage
-  useEffect(() => {
-    if (history.length > 0) {
-      // 1. Luôn lưu trọn vẹn history vào IndexedDB
-      db.saveHistory(history).catch(console.warn);
+  const persistHistoryStorage = useCallback((currHistory: HistoryItem[]) => {
+    if (currHistory.length > 0) {
+      db.saveHistory(currHistory).catch(console.warn);
     }
 
     try {
-        setScopedStorageItem('app_history', JSON.stringify(history));
-    } catch (e) {
+      setScopedStorageItem('app_history', JSON.stringify(currHistory));
+    } catch {
+      try {
+        const leanHistory = currHistory.slice(0, 15).map((item, idx) => {
+          if (idx >= 2 && item.result) {
+            return {
+              ...item,
+              result: {
+                ...item.result,
+                segments: []
+              }
+            };
+          }
+          return item;
+        });
+        setScopedStorageItem('app_history', JSON.stringify(leanHistory));
+      } catch {
         try {
-            const leanHistory = history.slice(0, 15).map((item, idx) => {
-                if (idx >= 2 && item.result) {
-                    return {
-                        ...item,
-                        result: {
-                            ...item.result,
-                            segments: []
-                        }
-                    };
-                }
-                return item;
-            });
-            setScopedStorageItem('app_history', JSON.stringify(leanHistory));
-        } catch (innerE) {
-            try {
-                const superLeanHistory = history.slice(0, 5).map(item => ({
-                    ...item,
-                    result: item.result ? {
-                        ...item.result,
-                        segments: []
-                    } : null
-                }));
-                setScopedStorageItem('app_history', JSON.stringify(superLeanHistory));
-            } catch (lastE) {
-                console.warn("Storage Quota Exceeded for History in LocalStorage");
-            }
+          const superLeanHistory = currHistory.slice(0, 5).map(item => ({
+            ...item,
+            result: item.result ? {
+              ...item.result,
+              segments: []
+            } : null
+          }));
+          setScopedStorageItem('app_history', JSON.stringify(superLeanHistory));
+        } catch {
+          console.warn("Storage Quota Exceeded for History in LocalStorage");
         }
+      }
     }
-  }, [history]);
+  }, []);
+
+  // Lưu snapshot phiên làm việc riêng cho từng tab vào sessionStorage (debounce để gõ/tick mượt, flush ngay khi rời trang)
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      persistSessionSnapshot(session);
+    }, 450);
+    return () => clearTimeout(timer);
+  }, [session, persistSessionSnapshot]);
+
+  // Lưu History song song vào IndexedDB & localStorage (debounce để tránh JSON.stringify lặp lại mỗi lần gõ)
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      persistHistoryStorage(history);
+    }, 900);
+    return () => clearTimeout(timer);
+  }, [history, persistHistoryStorage]);
+
+  useEffect(() => {
+    const flushPendingSnapshots = () => {
+      persistSessionSnapshot(sessionRef.current);
+      persistHistoryStorage(historyRef.current);
+    };
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'hidden') {
+        flushPendingSnapshots();
+      }
+    };
+    window.addEventListener('pagehide', flushPendingSnapshots);
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    return () => {
+      window.removeEventListener('pagehide', flushPendingSnapshots);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+    };
+  }, [persistSessionSnapshot, persistHistoryStorage]);
 
   // Reset undo/redo stacks when loading a new chapter or starting a new translation
   useEffect(() => {
@@ -3013,13 +3086,15 @@ function AppContent() {
           onEmptyTrash={() => handleEmptyTrash(true, homeNovelFilter)}
           isLoadingData={isLoadingHomeData}
           isSignedIn={isSignedIn}
-          onOpenProductivityStats={() => setShowProductivityStats(true)}
+          onOpenProductivityStats={handleOpenProductivityStats}
         />
-        <ProductivityStatsModal
-          isOpen={showProductivityStats}
-          onClose={() => setShowProductivityStats(false)}
-          stats={editStats}
-        />
+        {showProductivityStats && (
+          <ProductivityStatsModal
+            isOpen={showProductivityStats}
+            onClose={() => setShowProductivityStats(false)}
+            stats={editStats}
+          />
+        )}
         <OfflineIndicator />
       </>
     );
@@ -3401,20 +3476,20 @@ function AppContent() {
                                 onDeleteSegment={handleDeleteSegment}
                                 onToggleComplete={handleToggleComplete}
                                 onSaveChapter={handleSaveChapter}
-                                existingChapterNames={currentNovelChapters.map(c => c.name)}
+                                existingChapterNames={existingChapterNames}
                                 onUndo={handleUndo}
                                 onRedo={handleRedo}
                                 canUndo={undoStack.length > 0}
                                 canRedo={redoStack.length > 0}
                                 isFocusMode={isFocusMode}
-                                onToggleFocusMode={() => setIsFocusMode(!isFocusMode)}
+                                onToggleFocusMode={handleToggleFocusMode}
                                 onUpdateTerms={handleUpdateTerms}
                                 onUpdateCharacters={handleUpdateCharacters}
                                 currentNovelId={session.currentNovelId || ''}
-                                onOpenDictionary={() => setShowMobileDict(true)}
-                                onOpenWorldInfo={() => setShowMobileWorld(true)}
-                                onOpenQuickContext={() => setShowQuickContext(true)}
-                                onOpenVersionHistory={() => setShowChapterVersions(true)}
+                                onOpenDictionary={handleOpenMobileDict}
+                                onOpenWorldInfo={handleOpenMobileWorld}
+                                onOpenQuickContext={handleOpenQuickContext}
+                                onOpenVersionHistory={handleOpenVersionHistory}
                                 versionCount={activeChapterObj?.snapshots?.length || 0}
                             />
                         </div>
@@ -3503,54 +3578,73 @@ function AppContent() {
         </div>
       )}
 
-      <HistoryModal isOpen={showHistory} onClose={() => setShowHistory(false)} history={history} onSelect={handleRestoreHistory} onDelete={deleteHistoryItem} onClearAll={() => setHistory([])} />
+      {showHistory && (
+        <HistoryModal
+          isOpen={showHistory}
+          onClose={() => setShowHistory(false)}
+          history={history}
+          onSelect={handleRestoreHistory}
+          onDelete={deleteHistoryItem}
+          onClearAll={() => setHistory([])}
+        />
+      )}
 
-      <ChapterArchiveModal 
-        isOpen={showChapters} 
-        onClose={() => setShowChapters(false)} 
-        chapters={novelArchiveChapters} 
-        customTerms={(session.customTerms || []).filter(t => !session.currentNovelId || t.novelId === session.currentNovelId)} 
-        onSelectChapter={handleRestoreChapter} 
-        onMoveToTrash={handleMoveToTrash}
-        onRestoreFromTrash={handleRestoreFromTrash}
-        onPermanentDeleteChapter={handlePermanentDeleteChapter}
-        onRenameChapter={handleRenameChapter} 
-        onClearAll={handleClearAllChapters} 
-        onEmptyTrash={() => handleEmptyTrash(false)}
-      />
+      {showChapters && (
+        <ChapterArchiveModal 
+          isOpen={showChapters} 
+          onClose={() => setShowChapters(false)} 
+          chapters={novelArchiveChapters} 
+          customTerms={(session.customTerms || []).filter(t => !session.currentNovelId || t.novelId === session.currentNovelId)} 
+          onSelectChapter={handleRestoreChapter} 
+          onMoveToTrash={handleMoveToTrash}
+          onRestoreFromTrash={handleRestoreFromTrash}
+          onPermanentDeleteChapter={handlePermanentDeleteChapter}
+          onRenameChapter={handleRenameChapter} 
+          onClearAll={handleClearAllChapters} 
+          onEmptyTrash={() => handleEmptyTrash(false)}
+        />
+      )}
 
-      <ShortcutModal 
-        isOpen={showShortcuts} 
-        onClose={() => setShowShortcuts(false)} 
-        currentNovelId={session.currentNovelId || ''}
-        onSelectNovel={handleSelectNovel}
-      />
+      {showShortcuts && (
+        <ShortcutModal 
+          isOpen={showShortcuts} 
+          onClose={() => setShowShortcuts(false)} 
+          currentNovelId={session.currentNovelId || ''}
+          onSelectNovel={handleSelectNovel}
+        />
+      )}
 
-      <QuickContextModal
-        isOpen={showQuickContext}
-        onClose={() => setShowQuickContext(false)}
-        chapters={currentNovelChapters}
-        currentChapterId={session.currentChapterId}
-        currentNovelName={novels.find(n => n.id === session.currentNovelId)?.name}
-        onReplaceInChapters={handleReplaceInChapters}
-      />
+      {showQuickContext && (
+        <QuickContextModal
+          isOpen={showQuickContext}
+          onClose={() => setShowQuickContext(false)}
+          chapters={currentNovelChapters}
+          currentChapterId={session.currentChapterId}
+          currentNovelName={novels.find(n => n.id === session.currentNovelId)?.name}
+          onReplaceInChapters={handleReplaceInChapters}
+        />
+      )}
 
-      <ProductivityStatsModal
-        isOpen={showProductivityStats}
-        onClose={() => setShowProductivityStats(false)}
-        stats={editStats}
-      />
+      {showProductivityStats && (
+        <ProductivityStatsModal
+          isOpen={showProductivityStats}
+          onClose={() => setShowProductivityStats(false)}
+          stats={editStats}
+        />
+      )}
 
-      <ChapterVersionsModal
-        isOpen={showChapterVersions}
-        onClose={() => setShowChapterVersions(false)}
-        chapter={activeChapterObj}
-        hasUnsavedDraft={Boolean(session.result?.segments?.length)}
-        onCreateManualSnapshot={handleCreateManualSnapshot}
-        onRestoreSnapshot={handleRestoreSnapshot}
-        onDeleteSnapshot={handleDeleteSnapshot}
-        onQuickSaveChapter={handleSaveChapter}
-      />
+      {showChapterVersions && (
+        <ChapterVersionsModal
+          isOpen={showChapterVersions}
+          onClose={() => setShowChapterVersions(false)}
+          chapter={activeChapterObj}
+          hasUnsavedDraft={Boolean(session.result?.segments?.length)}
+          onCreateManualSnapshot={handleCreateManualSnapshot}
+          onRestoreSnapshot={handleRestoreSnapshot}
+          onDeleteSnapshot={handleDeleteSnapshot}
+          onQuickSaveChapter={handleSaveChapter}
+        />
+      )}
 
       <OfflineIndicator />
     </div>

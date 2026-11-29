@@ -69,6 +69,7 @@ export default defineConfig(() => {
             ],
             maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
             navigateFallback: 'index.html',
+            navigateFallbackDenylist: [/^\/api\//],
             runtimeCaching: [
               {
                 urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,

@@ -85,6 +85,35 @@ export interface HistoryItem {
   completedSegments?: number[];
 }
 
+export type ChapterSnapshotReason = 'manual' | 'auto' | 'pre-analyze' | 'pre-replace' | 'pre-restore';
+
+export interface ChapterSnapshot {
+  id: string;
+  timestamp: number;
+  label: string;
+  reason: ChapterSnapshotReason;
+  segments: TranslationSegment[];
+  completedSegments: number[];
+  wordCount: number;
+}
+
+export interface DeviceDailyEditStats {
+  wordsEdited: number;
+  segmentsDone: number;
+  chapterIds: string[];
+  updatedAt: number;
+}
+
+export interface DailyEditStats {
+  byDevice: Record<string, DeviceDailyEditStats>;
+}
+
+export interface EditProductivityStats {
+  days: Record<string, DailyEditStats>;
+  updatedAt: number;
+  legacyBackfilledAt?: number;
+}
+
 export interface Chapter {
   id: string;
   novelId?: string;
@@ -96,6 +125,7 @@ export interface Chapter {
   preEditedText?: string;
   result: TranslationResponse;
   completedSegments?: number[];
+  snapshots?: ChapterSnapshot[];
   deletedAt?: number; // Mốc thời gian khi đưa vào thùng rác (xóa vĩnh viễn sau 30 ngày)
   pendingSync?: boolean; // Đánh dấu chỉnh sửa ngoại tuyến chưa đồng bộ lên Cloud
 }

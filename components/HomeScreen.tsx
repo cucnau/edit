@@ -23,7 +23,8 @@ import {
   FolderDown,
   Loader2,
   ArrowLeft,
-  ChevronRight
+  ChevronRight,
+  BarChart3
 } from 'lucide-react';
 
 interface HomeScreenProps {
@@ -43,6 +44,7 @@ interface HomeScreenProps {
   onEmptyTrash: () => Promise<void>;
   isLoadingData?: boolean;
   isSignedIn: boolean;
+  onOpenProductivityStats?: () => void;
 }
 
 export const HomeScreen: React.FC<HomeScreenProps> = ({
@@ -61,7 +63,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   onPermanentDeleteChapter,
   onEmptyTrash,
   isLoadingData = false,
-  isSignedIn
+  isSignedIn,
+  onOpenProductivityStats
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeTab, setActiveTab] = useState<'active' | 'trash'>('active');
@@ -519,6 +522,17 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
+          {onOpenProductivityStats && (
+            <button
+              type="button"
+              onClick={onOpenProductivityStats}
+              className="h-8 px-2.5 rounded-lg bg-[#3E2723] hover:bg-[#5D4037] border border-[#5D4037] text-[#FFECB3] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer shrink-0"
+              title="Thống kê năng suất edit (Ngày / Tuần / Tháng / Năm)"
+            >
+              <BarChart3 size={14} />
+              <span className="hidden sm:inline">Năng suất</span>
+            </button>
+          )}
           <PWAInstallButton />
           <AuthPanel />
         </div>

@@ -1,5 +1,5 @@
 
-import { CustomTerm, Chapter, VietphraseFile } from '../types';
+import { CustomTerm, Chapter, VietphraseFile, EditProductivityStats } from '../types';
 import {
   getScopedDbName,
   getLegacyDbName,
@@ -20,6 +20,7 @@ export const KEY_VIETPHRASE = 'vietphrase_data';
 export const KEY_VIETPHRASE_FILES = 'vietphrase_files';
 export const KEY_ACTIVE_SESSION = 'active_session_data';
 export const KEY_HISTORY = 'app_history_data';
+export const KEY_EDIT_STATS = 'edit_productivity_stats';
 const KEY_APP_IDENTITY = '__app_identity';
 
 interface DbAppIdentity {
@@ -430,6 +431,37 @@ export const db = {
             });
         } catch (e) {
             console.error("DB Save History Error", e);
+        }
+    },
+
+    async getEditStats(): Promise<EditProductivityStats | null> {
+        try {
+            const db = await dbPromise;
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(STORE_SETTINGS, 'readonly');
+                const store = tx.objectStore(STORE_SETTINGS);
+                const req = store.get(KEY_EDIT_STATS);
+                req.onsuccess = () => resolve(req.result || null);
+                req.onerror = () => reject(req.error);
+            });
+        } catch (e) {
+            console.error("DB Get Edit Stats Error", e);
+            return null;
+        }
+    },
+
+    async saveEditStats(stats: EditProductivityStats): Promise<void> {
+        try {
+            const db = await dbPromise;
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(STORE_SETTINGS, 'readwrite');
+                const store = tx.objectStore(STORE_SETTINGS);
+                const req = store.put(stats, KEY_EDIT_STATS);
+                req.onsuccess = () => resolve();
+                req.onerror = () => reject(req.error);
+            });
+        } catch (e) {
+            console.error("DB Save Edit Stats Error", e);
         }
     }
 };

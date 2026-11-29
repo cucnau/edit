@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect, useRef, useMemo } from 'react';
-import { AppStatus, TranslationSession, HistoryItem, TranslationResponse, Chapter, CustomTerm, Character, Relationship, TranslationSegment, Novel } from './types';
+import { AppStatus, TranslationSession, HistoryItem, TranslationResponse, Chapter, CustomTerm, Character, Relationship, TranslationSegment, Novel, ChapterSnapshot, ChapterSnapshotReason, EditProductivityStats } from './types';
 import { translateText } from './services/geminiService';
 import { alignTextWithAI } from './services/geminiService';
 import { exportToExcel } from './services/excelService';
@@ -27,23 +27,38 @@ import {
   mergeCollabIntoChapterSnapshot,
   DocCollabCloudData,
   getAllUserCustomTermsFromCloud,
-  deleteFirestoreDoc
+  deleteFirestoreDoc,
+  getEditStatsFromCloud,
+  saveEditStatsToCloud,
+  listenToEditStatsRealtime
 } from './services/firestoreService';
 import { auth } from './services/firebase';
 import { onAuthStateChanged } from 'firebase/auth';
 import { vietphraseEngine } from './services/vietphraseService';
 import { db } from './services/db'; // Import db service
+import {
+  createEmptyEditStats,
+  computeEditedWordsEffort,
+  recordEditActivity,
+  mergeEditStats,
+  backfillLegacyChaptersIntoStats,
+  createChapterSnapshotObject,
+  appendChapterSnapshot
+} from './services/productivityService';
 import { TranslationOutput } from './components/TranslationOutput';
 import { DictionarySidebar } from './components/DictionarySidebar';
 import { WorldInfoPanel } from './components/WorldInfoPanel';
 import { HistoryModal } from './components/HistoryModal'; 
 import { ChapterArchiveModal } from './components/ChapterArchiveModal';
 import { ShortcutModal } from './components/ShortcutModal';
+import { QuickContextModal, QuickReplaceParams } from './components/QuickContextModal';
+import { ProductivityStatsModal } from './components/ProductivityStatsModal';
+import { ChapterVersionsModal } from './components/ChapterVersionsModal';
 import { AuthPanel } from './components/AuthPanel';
 import { NovelSelector } from './components/NovelSelector';
 import { HomeScreen } from './components/HomeScreen';
 import { PWAInstallButton, OfflineIndicator } from './components/PWAControls';
-import { BookOpen, Loader2, Eraser, Quote, Layout, History, AlertTriangle, Layers, PenLine, FolderOpen, Keyboard, X, Users, RefreshCw, Smartphone, Laptop, AlignJustify, Type, RotateCcw, ArrowLeft } from 'lucide-react';
+import { BookOpen, Loader2, Eraser, Quote, Layout, History, AlertTriangle, Layers, PenLine, FolderOpen, Keyboard, X, Users, RefreshCw, Smartphone, Laptop, AlignJustify, Type, RotateCcw, ArrowLeft, BarChart3, ScrollText } from 'lucide-react';
 import { checkAndApplyShortcut, getStoredShortcuts, isShortcutsEnabled, syncShortcutsFromCloud, saveStoredShortcuts } from './services/shortcutService';
 import { convertToSmartQuotes, cleanTextArtifacts } from './services/textUtils';
 import { getScopedStorageItem, setScopedStorageItem, getScopedSessionItem, setScopedSessionItem } from './services/storageScope';
@@ -318,6 +333,15 @@ function AppContent() {
   const [chapters, setChapters] = useState<Chapter[]>([]);
   const [showChapters, setShowChapters] = useState(false);
   const [showShortcuts, setShowShortcuts] = useState(false);
+  const [showQuickContext, setShowQuickContext] = useState(false);
+  const [showProductivityStats, setShowProductivityStats] = useState(false);
+  const [showChapterVersions, setShowChapterVersions] = useState(false);
+  const [editStats, setEditStats] = useState<EditProductivityStats>(() => createEmptyEditStats());
+  const editStatsRef = useRef<EditProductivityStats>(editStats);
+  editStatsRef.current = editStats;
+  const statsSyncTimerRef = useRef<any>(null);
+  const [localStatsLoaded, setLocalStatsLoaded] = useState(false);
+  const [cloudStatsLoaded, setCloudStatsLoaded] = useState(false);
   const [showMobileDict, setShowMobileDict] = useState(false);
   const [showMobileWorld, setShowMobileWorld] = useState(false);
   const [shortcuts, setShortcuts] = useState(() => getStoredShortcuts(session.currentNovelId));
@@ -557,6 +581,356 @@ function AppContent() {
         console.warn("Lưu chương lên Cloud thất bại (đã giữ bản ngoại tuyến để đồng bộ lại sau):", err);
       }
     }
+  };
+
+  // --- THEO DÕI & ĐỒNG BỘ THỐNG KÊ NĂNG SUẤT EDIT ---
+  useEffect(() => {
+    db.getEditStats().then(localStats => {
+      if (localStats) {
+        setEditStats(prev => {
+          const merged = mergeEditStats(prev, localStats);
+          editStatsRef.current = merged;
+          return merged;
+        });
+      }
+    }).catch(console.warn).finally(() => {
+      setLocalStatsLoaded(true);
+    });
+  }, []);
+
+  useEffect(() => {
+    if (!isSignedIn || !auth.currentUser) {
+      setCloudStatsLoaded(false);
+      return;
+    }
+    let unsubStats: (() => void) | null = null;
+    setCloudStatsLoaded(false);
+
+    (async () => {
+      try {
+        const [localStats, cloudStats] = await Promise.all([
+          db.getEditStats().catch(() => null),
+          getEditStatsFromCloud().catch(() => null)
+        ]);
+        const baseLocal = mergeEditStats(editStatsRef.current, localStats);
+        const merged = mergeEditStats(baseLocal, cloudStats);
+        editStatsRef.current = merged;
+        setEditStats(merged);
+        db.saveEditStats(merged).catch(console.warn);
+
+        if ((baseLocal.updatedAt || 0) > (cloudStats?.updatedAt || 0)) {
+          saveEditStatsToCloud(merged).catch(console.warn);
+        }
+      } finally {
+        setCloudStatsLoaded(true);
+      }
+    })();
+
+    unsubStats = listenToEditStatsRealtime((cloudStats) => {
+      const merged = mergeEditStats(editStatsRef.current, cloudStats);
+      if (
+        (merged.updatedAt || 0) !== (editStatsRef.current.updatedAt || 0) ||
+        (merged.legacyBackfilledAt || 0) !== (editStatsRef.current.legacyBackfilledAt || 0)
+      ) {
+        editStatsRef.current = merged;
+        setEditStats(merged);
+        db.saveEditStats(merged).catch(console.warn);
+      }
+    });
+
+    return () => {
+      if (unsubStats) unsubStats();
+    };
+  }, [isSignedIn]);
+
+  // Tự động quét 1 lần duy nhất số liệu từ các chương cũ đã lưu trước khi có tính năng thống kê
+  useEffect(() => {
+    if (!localStatsLoaded) return;
+    if (isSignedIn && (!cloudStatsLoaded || isLoadingHomeData)) return;
+    if (editStatsRef.current.legacyBackfilledAt) return;
+
+    const activeChapters = (chapters || []).filter(c => c && !c.deletedAt);
+    if (activeChapters.length === 0) return;
+
+    const backfilled = backfillLegacyChaptersIntoStats(editStatsRef.current, activeChapters);
+    if (backfilled.legacyBackfilledAt) {
+      editStatsRef.current = backfilled;
+      setEditStats(backfilled);
+      db.saveEditStats(backfilled).catch(console.warn);
+      if (auth.currentUser) {
+        saveEditStatsToCloud(backfilled).catch(console.warn);
+      }
+    }
+  }, [localStatsLoaded, isSignedIn, cloudStatsLoaded, isLoadingHomeData, chapters]);
+
+  const trackEditActivity = (params: { wordsDelta?: number; segmentsDelta?: number; chapterId?: string }) => {
+    const nextStats = recordEditActivity(editStatsRef.current, {
+      deviceId,
+      wordsDelta: params.wordsDelta,
+      segmentsDelta: params.segmentsDelta,
+      chapterId: params.chapterId
+    });
+    if (nextStats === editStatsRef.current) return;
+
+    editStatsRef.current = nextStats;
+    setEditStats(nextStats);
+    db.saveEditStats(nextStats).catch(console.warn);
+
+    if (auth.currentUser) {
+      if (statsSyncTimerRef.current) clearTimeout(statsSyncTimerRef.current);
+      statsSyncTimerRef.current = setTimeout(() => {
+        saveEditStatsToCloud(editStatsRef.current).catch(console.warn);
+      }, 1500);
+    }
+  };
+
+  // --- QUẢN LÝ LỊCH SỬ PHIÊN BẢN TỪNG CHƯƠNG ---
+  const attachSnapshotToChapter = async (
+    chapterId: string,
+    label: string,
+    reason: ChapterSnapshotReason,
+    segmentsOverride?: TranslationSegment[],
+    completedOverride?: number[]
+  ) => {
+    const targetChap = chaptersRef.current.find(c => c.id === chapterId && !c.deletedAt);
+    if (!targetChap) return;
+    const segs = segmentsOverride || targetChap.result?.segments || [];
+    if (segs.length === 0) return;
+    const comp = completedOverride !== undefined ? completedOverride : (targetChap.completedSegments || []);
+
+    const newSnap = createChapterSnapshotObject({
+      segments: segs,
+      completedSegments: comp,
+      label,
+      reason
+    });
+    const nextSnapshots = appendChapterSnapshot(targetChap.snapshots, newSnap);
+    if (nextSnapshots === targetChap.snapshots) return;
+
+    const updatedChap: Chapter = {
+      ...targetChap,
+      snapshots: nextSnapshots,
+      timestamp: Date.now()
+    };
+    await saveChapterOfflineSafe(updatedChap);
+  };
+
+  const handleCreateManualSnapshot = async (label: string) => {
+    if (!session.currentChapterId || !session.result?.segments?.length) return;
+    const finalLabel = label.trim() || `Mốc lưu lúc ${new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}`;
+    await attachSnapshotToChapter(
+      session.currentChapterId,
+      finalLabel,
+      'manual',
+      session.result.segments,
+      session.completedSegments || []
+    );
+  };
+
+  const handleDeleteSnapshot = async (snapshotId: string) => {
+    if (!session.currentChapterId) return;
+    const targetChap = chaptersRef.current.find(c => c.id === session.currentChapterId);
+    if (!targetChap) return;
+    const nextSnapshots = (targetChap.snapshots || []).filter(s => s.id !== snapshotId);
+    const updatedChap: Chapter = {
+      ...targetChap,
+      snapshots: nextSnapshots,
+      timestamp: Date.now()
+    };
+    await saveChapterOfflineSafe(updatedChap);
+  };
+
+  const handleRestoreSnapshot = async (snapshot: ChapterSnapshot) => {
+    const curr = sessionRef.current;
+    if (!curr.result) return;
+
+    // Tạo bản sao lưu an toàn của trạng thái hiện tại trước khi khôi phục mốc cũ
+    if (curr.currentChapterId && curr.result.segments?.length) {
+      await attachSnapshotToChapter(
+        curr.currentChapterId,
+        `Trước khi khôi phục "${snapshot.label}"`,
+        'pre-restore',
+        curr.result.segments,
+        curr.completedSegments || []
+      );
+    }
+
+    const currentNaturals = curr.result.segments.map(s => s.natural);
+    setUndoStack(prev => [...prev, currentNaturals].slice(-100));
+    setRedoStack([]);
+
+    const restoredSegments = snapshot.segments.map(s => ({ ...s }));
+    const restoredResult: TranslationResponse = {
+      ...curr.result,
+      segments: restoredSegments,
+      naturalTranslation: restoredSegments.map(s => s.natural || '').join('\n'),
+      quickTrans: restoredSegments.map(s => s.quick || '').join('\n'),
+      deeplTranslation: restoredSegments.map(s => s.deepl || '').join('\n')
+    };
+    const restoredCompleted = [...(snapshot.completedSegments || [])];
+    const now = Date.now();
+    localResultResetAtRef.current = now;
+
+    setSession(prev => ({
+      ...prev,
+      result: restoredResult,
+      completedSegments: restoredCompleted,
+      preEditedText: restoredResult.naturalTranslation,
+      resultUpdatedAt: now
+    }));
+
+    pushFullDocCollabToCloud({
+      result: restoredResult,
+      completedSegments: restoredCompleted,
+      preEditedText: restoredResult.naturalTranslation,
+      resultUpdatedAt: now
+    });
+    await flushChapterProgressNow(restoredResult, restoredCompleted, {
+      preEditedText: restoredResult.naturalTranslation
+    });
+    showSyncToast(`Đã khôi phục mốc "${snapshot.label}"`);
+  };
+
+  // Thay thế nhanh nội dung bản Edit trên 1 đoạn, 1 chương, hoặc nhiều chương từ hộp thoại Xem nhanh
+  const handleReplaceInChapters = async (
+    params: QuickReplaceParams
+  ): Promise<{ updatedChapters: number; replacedCount: number }> => {
+    const { findText, replaceText, matchCase, targetChapterIds, targetSegment } = params;
+    if (!findText) return { updatedChapters: 0, replacedCount: 0 };
+
+    const escaped = findText.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const regex = new RegExp(escaped, matchCase ? 'g' : 'gi');
+
+    const targetIds = targetSegment
+      ? [targetSegment.chapterId]
+      : (targetChapterIds || []);
+
+    if (targetIds.length === 0) return { updatedChapters: 0, replacedCount: 0 };
+
+    let updatedChapters = 0;
+    let totalReplacedCount = 0;
+    const now = Date.now();
+    const currSession = sessionRef.current;
+
+    for (const chapId of targetIds) {
+      const chap = chaptersRef.current.find(c => c.id === chapId && !c.deletedAt);
+      if (!chap) continue;
+
+      const isActiveEditing = currSession.currentChapterId === chap.id;
+      const baseResult =
+        isActiveEditing && currSession.result?.segments?.length
+          ? currSession.result
+          : chap.result;
+      const baseSegments = Array.isArray(baseResult?.segments) ? baseResult.segments : [];
+      const baseCompleted = isActiveEditing ? (currSession.completedSegments || []) : (chap.completedSegments || []);
+
+      let chapterReplacedCount = 0;
+      let chapterEffort = 0;
+      let nextSegments = baseSegments;
+      let nextPreEdited = isActiveEditing ? (currSession.preEditedText || '') : (chap.preEditedText || '');
+
+      if (baseSegments.length > 0) {
+        nextSegments = baseSegments.map((seg, idx) => {
+          if (targetSegment && idx !== targetSegment.segmentIndex) {
+            return seg;
+          }
+          const orig = seg.natural || '';
+          const matches = orig.match(regex);
+          if (!matches || matches.length === 0) return seg;
+
+          const updatedNatural = orig.replace(regex, () => replaceText);
+          if (updatedNatural === orig) return seg;
+
+          chapterReplacedCount += matches.length;
+          chapterEffort += computeEditedWordsEffort(orig, updatedNatural);
+          return { ...seg, natural: updatedNatural };
+        });
+
+        if (chapterReplacedCount > 0) {
+          nextPreEdited = nextSegments.map(s => s.natural || '').join('\n');
+        }
+      } else if (nextPreEdited) {
+        const matches = nextPreEdited.match(regex);
+        if (matches && matches.length > 0) {
+          const updatedPre = nextPreEdited.replace(regex, () => replaceText);
+          if (updatedPre !== nextPreEdited) {
+            chapterReplacedCount += matches.length;
+            chapterEffort += computeEditedWordsEffort(nextPreEdited, updatedPre);
+            nextPreEdited = updatedPre;
+          }
+        }
+      }
+
+      if (chapterReplacedCount === 0) continue;
+
+      // Lưu mốc phiên bản trước khi thay thế hàng loạt ở chương này
+      let nextSnapshots = chap.snapshots;
+      if (baseSegments.length > 0) {
+        const preSnap = createChapterSnapshotObject({
+          segments: baseSegments,
+          completedSegments: baseCompleted,
+          label: `Trước thay thế "${findText}" (${new Date(now).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })})`,
+          reason: 'pre-replace',
+          timestamp: now
+        });
+        nextSnapshots = appendChapterSnapshot(nextSnapshots, preSnap);
+      }
+
+      const nextResult: TranslationResponse = baseResult
+        ? {
+            ...baseResult,
+            segments: nextSegments,
+            naturalTranslation: nextSegments.length > 0
+              ? nextSegments.map(s => s.natural || '').join('\n')
+              : nextPreEdited
+          }
+        : {
+            naturalTranslation: nextPreEdited,
+            quickTrans: '',
+            sinoVietnamese: '',
+            deeplTranslation: '',
+            segments: [],
+            vocabulary: []
+          };
+
+      const updatedChapter: Chapter = {
+        ...chap,
+        result: nextResult,
+        preEditedText: nextPreEdited,
+        completedSegments: baseCompleted,
+        resultUpdatedAt: now,
+        timestamp: now,
+        ...(nextSnapshots ? { snapshots: nextSnapshots } : {})
+      };
+
+      await saveChapterOfflineSafe(updatedChapter);
+      trackEditActivity({ wordsDelta: chapterEffort, chapterId: chap.id });
+
+      // Nếu chương vừa thay thế đang mở trên trình soạn thảo, đồng bộ ngay vào session
+      if (isActiveEditing) {
+        if (baseSegments.length > 0) {
+          setUndoStack(prev => [...prev, baseSegments.map(s => s.natural || '')].slice(-100));
+          setRedoStack([]);
+        }
+        localResultResetAtRef.current = now;
+        setSession(prev => ({
+          ...prev,
+          result: nextResult,
+          preEditedText: nextPreEdited,
+          resultUpdatedAt: now
+        }));
+        pushFullDocCollabToCloud({
+          result: nextResult,
+          preEditedText: nextPreEdited,
+          resultUpdatedAt: now
+        });
+      }
+
+      updatedChapters += 1;
+      totalReplacedCount += chapterReplacedCount;
+    }
+
+    return { updatedChapters, replacedCount: totalReplacedCount };
   };
 
   // Đồng bộ chương hiện tại vào IndexedDB & Cloud dựa trên trạng thái đã hợp nhất mới nhất
@@ -1539,6 +1913,12 @@ function AppContent() {
       return; // No actual change, skip to avoid redundant undo states and clearing redo
     }
 
+    const wordsEffort = computeEditedWordsEffort(currentSegments[index]?.natural || '', cleanNewNatural);
+    trackEditActivity({
+      wordsDelta: wordsEffort,
+      chapterId: session.currentChapterId || session.docKey
+    });
+
     // Save undo state
     const currentNaturals = currentSegments.map(s => s.natural);
     setUndoStack(prev => [...prev, currentNaturals].slice(-100));
@@ -1584,6 +1964,11 @@ function AppContent() {
     if (!currentSegments[index]) return;
 
     if (updatedFields.natural !== undefined && updatedFields.natural !== currentSegments[index].natural) {
+      const wordsEffort = computeEditedWordsEffort(currentSegments[index].natural || '', updatedFields.natural || '');
+      trackEditActivity({
+        wordsDelta: wordsEffort,
+        chapterId: session.currentChapterId || session.docKey
+      });
       const currentNaturals = currentSegments.map(s => s.natural);
       setUndoStack(prev => [...prev, currentNaturals].slice(-100));
       setRedoStack([]);
@@ -1708,6 +2093,27 @@ function AppContent() {
 
     if (!hasChanged) return; // No actual change
 
+    // Tự động lưu mốc phiên bản trước khi thay thế hàng loạt
+    if (session.currentChapterId) {
+      attachSnapshotToChapter(
+        session.currentChapterId,
+        `Trước khi chỉnh/thay thế hàng loạt (${new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })})`,
+        'pre-replace',
+        currentSegments,
+        session.completedSegments || []
+      ).catch(console.warn);
+    }
+
+    let totalEffort = 0;
+    const maxLenCompare = Math.max(currentSegments.length, newSegments.length);
+    for (let i = 0; i < maxLenCompare; i++) {
+      totalEffort += computeEditedWordsEffort(currentSegments[i]?.natural || '', newSegments[i]?.natural || '');
+    }
+    trackEditActivity({
+      wordsDelta: totalEffort,
+      chapterId: session.currentChapterId || session.docKey
+    });
+
     // Save undo state
     const currentNaturals = currentSegments.map(s => s.natural);
     setUndoStack(prev => [...prev, currentNaturals].slice(-100));
@@ -1799,6 +2205,11 @@ function AppContent() {
     const newCompleted = isCompleted 
         ? currentCompleted.filter(i => i !== index)
         : Array.from(new Set([...currentCompleted, index]));
+
+    trackEditActivity({
+      segmentsDelta: nextDone ? 1 : -1,
+      chapterId: session.currentChapterId || session.docKey
+    });
     
     const now = Date.now();
     localCompletedTsRef.current[index] = now;
@@ -1992,8 +2403,17 @@ function AppContent() {
   const handleTranslate = async (forceFastAlign = false) => {
     if (!session.inputText.trim()) return;
 
-    // Trước khi phân tích văn bản mới, nếu phiên hiện tại có kết quả chưa lưu thì tự động bảo vệ vào kho
+    // Trước khi phân tích văn bản mới, lưu mốc phiên bản nếu đang mở chương cũ và tự động bảo vệ vào kho
     if (session.result?.segments && session.result.segments.length > 0) {
+      if (session.currentChapterId) {
+        await attachSnapshotToChapter(
+          session.currentChapterId,
+          `Trước khi phân tích lại (${new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })})`,
+          'pre-analyze',
+          session.result.segments,
+          session.completedSegments || []
+        ).catch(console.warn);
+      }
       if (mode === 'beta') {
         autoSaveIfUnsaved(session).catch(console.warn);
       } else {
@@ -2289,6 +2709,18 @@ function AppContent() {
       : `chap_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`;
 
     const now = Date.now();
+    let nextSnapshots = isSameChapter ? existingChap?.snapshots : undefined;
+    if (session.result.segments?.length) {
+      const autoSnap = createChapterSnapshotObject({
+        segments: session.result.segments,
+        completedSegments: session.completedSegments || [],
+        label: `Lưu chương lúc ${new Date(now).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}`,
+        reason: 'auto',
+        timestamp: now
+      });
+      nextSnapshots = appendChapterSnapshot(nextSnapshots, autoSnap);
+    }
+
     const newChapter: Chapter = {
       id: chapterId,
       novelId: session.currentNovelId,
@@ -2299,7 +2731,8 @@ function AppContent() {
       deeplText: session.deeplText,
       preEditedText: session.preEditedText,
       result: session.result,
-      completedSegments: session.completedSegments
+      completedSegments: session.completedSegments,
+      ...(nextSnapshots && nextSnapshots.length > 0 ? { snapshots: nextSnapshots } : {})
     };
 
     await saveChapterOfflineSafe(newChapter);
@@ -2580,6 +3013,12 @@ function AppContent() {
           onEmptyTrash={() => handleEmptyTrash(true, homeNovelFilter)}
           isLoadingData={isLoadingHomeData}
           isSignedIn={isSignedIn}
+          onOpenProductivityStats={() => setShowProductivityStats(true)}
+        />
+        <ProductivityStatsModal
+          isOpen={showProductivityStats}
+          onClose={() => setShowProductivityStats(false)}
+          stats={editStats}
         />
         <OfflineIndicator />
       </>
@@ -2702,6 +3141,10 @@ function AppContent() {
                <span className="hidden sm:inline">Kho chương</span>
                <span className="font-mono text-[9px] font-bold">({activeNovelChaptersCount})</span>
             </button>
+            <button onClick={() => setShowProductivityStats(true)} className="flex items-center justify-center gap-1 text-[10px] font-medium text-[#FFECB3] hover:text-white hover:bg-[#5D4037] h-8 px-2 sm:px-2.5 rounded-full border border-[#5D4037] transition-colors shrink-0 cursor-pointer" title="Thống kê năng suất edit (Ngày / Tuần / Tháng / Năm)">
+               <BarChart3 size={12} />
+               <span className="hidden xl:inline">Năng suất</span>
+            </button>
             <button onClick={() => setShowHistory(true)} className="flex items-center justify-center gap-1 text-[10px] font-medium text-[#D7CCC8] hover:text-white hover:bg-[#5D4037] h-8 px-2 sm:px-2.5 rounded-full border border-[#5D4037] transition-colors shrink-0">
                <History size={12} />
                <span className="hidden sm:inline">Lịch sử</span>
@@ -2762,6 +3205,14 @@ function AppContent() {
                               </div>
                           </div>
                           <div className="flex gap-2">
+                              <button
+                                  type="button"
+                                  onClick={() => setShowQuickContext(true)}
+                                  className="text-[10px] text-[#5D4037] hover:text-[#3E2723] px-2 py-1 rounded hover:bg-[#D7CCC8] flex items-center gap-1 font-medium cursor-pointer"
+                                  title="Xem nhanh chương trước để đối chiếu mạch truyện / xưng hô"
+                              >
+                                  <ScrollText size={10} /> Chương trước
+                              </button>
                               <button 
                                   onClick={handleRemoveAllEmptyLines} 
                                   disabled={!session.inputText && !session.deeplText && !session.preEditedText} 
@@ -2962,6 +3413,9 @@ function AppContent() {
                                 currentNovelId={session.currentNovelId || ''}
                                 onOpenDictionary={() => setShowMobileDict(true)}
                                 onOpenWorldInfo={() => setShowMobileWorld(true)}
+                                onOpenQuickContext={() => setShowQuickContext(true)}
+                                onOpenVersionHistory={() => setShowChapterVersions(true)}
+                                versionCount={activeChapterObj?.snapshots?.length || 0}
                             />
                         </div>
                     </div>
@@ -3071,6 +3525,33 @@ function AppContent() {
         currentNovelId={session.currentNovelId || ''}
         onSelectNovel={handleSelectNovel}
       />
+
+      <QuickContextModal
+        isOpen={showQuickContext}
+        onClose={() => setShowQuickContext(false)}
+        chapters={currentNovelChapters}
+        currentChapterId={session.currentChapterId}
+        currentNovelName={novels.find(n => n.id === session.currentNovelId)?.name}
+        onReplaceInChapters={handleReplaceInChapters}
+      />
+
+      <ProductivityStatsModal
+        isOpen={showProductivityStats}
+        onClose={() => setShowProductivityStats(false)}
+        stats={editStats}
+      />
+
+      <ChapterVersionsModal
+        isOpen={showChapterVersions}
+        onClose={() => setShowChapterVersions(false)}
+        chapter={activeChapterObj}
+        hasUnsavedDraft={Boolean(session.result?.segments?.length)}
+        onCreateManualSnapshot={handleCreateManualSnapshot}
+        onRestoreSnapshot={handleRestoreSnapshot}
+        onDeleteSnapshot={handleDeleteSnapshot}
+        onQuickSaveChapter={handleSaveChapter}
+      />
+
       <OfflineIndicator />
     </div>
   );

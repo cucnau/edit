@@ -2,7 +2,7 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { createPortal } from 'react-dom';
 import { TranslationResponse, TranslationSegment, VocabItem, CustomTerm, Character, TextShortcut } from '../types';
-import { Copy, TableProperties, FileText, Check, Info, X, Users, ClipboardList, CheckCircle2, FileDown, BookOpen, Undo2, Redo2, Search, Maximize2, Minimize2, ChevronLeft, ChevronRight, Loader2, Pencil, Trash2, Plus, UserPlus, SlidersHorizontal, MoreVertical, RefreshCw, ListFilter, ArrowDown } from 'lucide-react';
+import { Copy, TableProperties, FileText, Check, Info, X, Users, ClipboardList, CheckCircle2, FileDown, BookOpen, Undo2, Redo2, Search, Maximize2, Minimize2, ChevronLeft, ChevronRight, Loader2, Pencil, Trash2, Plus, UserPlus, SlidersHorizontal, MoreVertical, RefreshCw, ListFilter, ArrowDown, ScrollText, History } from 'lucide-react';
 import { vietphraseEngine, LacVietLookupResult } from '../services/vietphraseService';
 import { checkAndApplyShortcut, formatWithCaseMatch, getStoredShortcuts, isShortcutsEnabled } from '../services/shortcutService';
 import { convertToSmartQuotes, cleanTextArtifacts, formatDictionaryDefinition, cleanMeaningForVocab } from '../services/textUtils';
@@ -33,6 +33,9 @@ interface TranslationOutputProps {
   currentNovelId?: string;
   onOpenDictionary?: () => void;
   onOpenWorldInfo?: () => void;
+  onOpenQuickContext?: () => void;
+  onOpenVersionHistory?: () => void;
+  versionCount?: number;
 }
 
 const escapeRegExp = (string: string) => {
@@ -1134,7 +1137,10 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
     onUpdateCharacters,
     currentNovelId,
     onOpenDictionary,
-    onOpenWorldInfo
+    onOpenWorldInfo,
+    onOpenQuickContext,
+    onOpenVersionHistory,
+    versionCount = 0
 }) => {
   const [editorViewMode, setEditorViewMode] = useState<'table' | 'only-edit'>(() => {
     try {
@@ -2221,28 +2227,28 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                 <button
                   type="button"
                   onClick={() => setEditorViewMode('table')}
-                  className={`px-2 py-0.5 rounded text-[10px] font-bold flex items-center gap-1 transition-all whitespace-nowrap cursor-pointer ${
+                  className={`p-1 rounded flex items-center justify-center transition-all cursor-pointer ${
                     editorViewMode === 'table'
                       ? 'bg-white text-[#3E2723] shadow-2xs'
                       : 'text-[#6D4C41] hover:text-[#3E2723]'
                   }`}
-                  title="Xem bảng đối chiếu Raw / Vietphrase / DeepL / Edit"
+                  title="Chế độ Đối chiếu (Raw / Vietphrase / DeepL / Edit)"
+                  aria-label="Chế độ Đối chiếu"
                 >
-                  <TableProperties size={11} />
-                  <span>Đối chiếu</span>
+                  <TableProperties size={12} />
                 </button>
                 <button
                   type="button"
                   onClick={() => setEditorViewMode('only-edit')}
-                  className={`px-2 py-0.5 rounded text-[10px] font-bold flex items-center gap-1 transition-all whitespace-nowrap cursor-pointer ${
+                  className={`p-1 rounded flex items-center justify-center transition-all cursor-pointer ${
                     editorViewMode === 'only-edit'
                       ? 'bg-white text-[#3E2723] shadow-2xs'
                       : 'text-[#6D4C41] hover:text-[#3E2723]'
                   }`}
-                  title="Chế độ Only Edit như soạn truyện trên Google Docs"
+                  title="Chế độ Only Edit (Soạn thảo tập trung như Google Docs)"
+                  aria-label="Chế độ Only Edit"
                 >
-                  <FileText size={11} />
-                  <span>Only Edit</span>
+                  <FileText size={12} />
                 </button>
              </div>
 
@@ -2337,10 +2343,11 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                         untickedIndices.length === 0
                           ? `Đã hoàn thành ${visibleCompletedCount}/${visibleSegmentIndices.length} đoạn`
                           : filterUntickedOnly
-                            ? 'Đang lọc các đoạn chưa tick (Bấm để hiện tất cả)'
+                            ? `Đang lọc ${untickedIndices.length} đoạn chưa tick (Bấm để hiện tất cả)`
                             : `Chỉ hiện ${untickedIndices.length} đoạn chưa tick`
                       }
-                      className={`h-6 px-1.5 rounded border text-[10px] font-bold flex items-center gap-1 transition-colors whitespace-nowrap cursor-pointer ${
+                      aria-label="Lọc đoạn chưa tick"
+                      className={`p-1 rounded border flex items-center justify-center transition-colors cursor-pointer ${
                         filterUntickedOnly
                           ? 'bg-[#FFECB3] border-[#FFD54F] text-[#3E2723] shadow-2xs'
                           : untickedIndices.length === 0
@@ -2349,11 +2356,6 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                       }`}
                     >
                       {untickedIndices.length === 0 ? <CheckCircle2 size={11} /> : <ListFilter size={11} />}
-                      <span>
-                        {untickedIndices.length === 0
-                          ? `Đủ ${visibleCompletedCount}/${visibleSegmentIndices.length}`
-                          : `Chưa xong (${untickedIndices.length})`}
-                      </span>
                     </button>
 
                     <button
@@ -2363,13 +2365,12 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                       title={
                         untickedIndices.length === 0
                           ? 'Không còn đoạn nào chưa tick'
-                          : 'Nhảy tới đoạn chưa tick tiếp theo'
+                          : `Nhảy tới đoạn chưa tick tiếp theo (còn ${untickedIndices.length})`
                       }
-                      className="h-6 px-1.5 rounded border bg-white border-[#D7CCC8] text-[#5D4037] hover:bg-[#D7CCC8]/60 disabled:opacity-35 disabled:cursor-not-allowed text-[10px] font-bold flex items-center gap-1 transition-colors whitespace-nowrap cursor-pointer shadow-2xs"
+                      aria-label="Nhảy tới đoạn chưa tick tiếp theo"
+                      className="p-1 rounded border bg-white border-[#D7CCC8] text-[#5D4037] hover:bg-[#D7CCC8]/60 disabled:opacity-35 disabled:cursor-not-allowed flex items-center justify-center transition-colors cursor-pointer shadow-2xs"
                     >
                       <ArrowDown size={11} />
-                      <span className="hidden sm:inline">Đoạn chưa tick</span>
-                      <span className="sm:hidden">Chưa tick</span>
                     </button>
                   </div>
                 )}
@@ -2418,6 +2419,37 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                 >
                    <FileDown size={11} />
                 </button>
+
+                {/* Xem nhanh chương trước */}
+                {onOpenQuickContext && (
+                   <button
+                      type="button"
+                      onClick={onOpenQuickContext}
+                      title="Xem nhanh chương trước (đối chiếu mạch truyện / xưng hô)"
+                      aria-label="Xem nhanh chương trước"
+                      className="p-1 rounded text-[#5D4037] hover:text-[#3E2723] bg-white border border-[#D7CCC8] hover:bg-[#D7CCC8] transition-colors shadow-sm mr-1 cursor-pointer"
+                   >
+                      <ScrollText size={11} />
+                   </button>
+                )}
+
+                {/* Lịch sử phiên bản từng chương */}
+                {onOpenVersionHistory && (
+                   <button
+                      type="button"
+                      onClick={onOpenVersionHistory}
+                      title={versionCount > 0 ? `Lịch sử phiên bản chương (${versionCount} mốc đã lưu)` : 'Lịch sử phiên bản chương (Lưu mốc / Khôi phục)'}
+                      aria-label="Lịch sử phiên bản chương"
+                      className="relative p-1 rounded text-[#5D4037] hover:text-[#3E2723] bg-white border border-[#D7CCC8] hover:bg-[#D7CCC8] transition-colors shadow-sm mr-1 cursor-pointer"
+                   >
+                      <History size={11} />
+                      {versionCount > 0 && (
+                        <span className="absolute -top-1 -right-1 min-w-[12px] h-[12px] px-0.5 rounded-full bg-[#4E342E] text-[#FFECB3] text-[8px] font-bold leading-[12px] text-center">
+                          {versionCount > 9 ? '9+' : versionCount}
+                        </span>
+                      )}
+                   </button>
+                )}
 
                 {/* Save chapter button */}
                 {onSaveChapter && (

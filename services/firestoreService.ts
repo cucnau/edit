@@ -1,7 +1,7 @@
 import { db, auth } from './firebase';
 import { getAppScope, APP_SIGNATURE } from './storageScope';
 import { collection, doc, setDoc, getDoc, getDocs, deleteDoc, writeBatch, query, where, Timestamp, onSnapshot, Unsubscribe } from 'firebase/firestore';
-import { CustomTerm, Character, Relationship, Novel, Chapter, TextShortcut, TranslationResponse } from '../types';
+import { CustomTerm, Character, Relationship, Novel, Chapter, TextShortcut, TranslationResponse, EditProductivityStats } from '../types';
 
 export enum OperationType {
   CREATE = 'create',
@@ -1053,6 +1053,57 @@ export const mergeCollabIntoChapterSnapshot = (
     resultUpdatedAt: Math.max(chapterBaseTs, effectiveResultTs),
     timestamp: Math.max(chapter.timestamp || 0, collab.updatedAt || 0)
   };
+};
+
+// --- ĐỒNG BỘ THỐNG KÊ NĂNG SUẤT EDIT (users/{userId}) ---
+export const getEditStatsFromCloud = async (): Promise<EditProductivityStats | null> => {
+  const user = auth.currentUser;
+  if (!user) return null;
+  const docRef = doc(db, 'users', user.uid);
+  try {
+    const snap = await getDoc(docRef);
+    if (!snap.exists()) return null;
+    const data = snap.data();
+    return (data?.editStats as EditProductivityStats) || null;
+  } catch (error) {
+    console.warn("Lỗi tải thống kê năng suất từ đám mây:", error);
+    return null;
+  }
+};
+
+export const saveEditStatsToCloud = async (stats: EditProductivityStats): Promise<void> => {
+  const user = auth.currentUser;
+  if (!user) return;
+  const path = `users/${user.uid}`;
+  try {
+    const payload = sanitizeData({
+      userId: user.uid,
+      editStats: stats
+    });
+    await setDoc(doc(db, 'users', user.uid), payload, { merge: true });
+  } catch (error) {
+    if (error instanceof Error && error.message.toLowerCase().includes('permission')) {
+      handleFirestoreError(error, OperationType.WRITE, path);
+    }
+    console.warn("Lỗi lưu thống kê năng suất lên đám mây:", error);
+  }
+};
+
+export const listenToEditStatsRealtime = (
+  onUpdate: (stats: EditProductivityStats) => void
+): Unsubscribe | null => {
+  const user = auth.currentUser;
+  if (!user) return null;
+  const docRef = doc(db, 'users', user.uid);
+  return onSnapshot(docRef, (docSnap) => {
+    if (!docSnap.exists()) return;
+    const data = docSnap.data();
+    if (data?.editStats) {
+      onUpdate(data.editStats as EditProductivityStats);
+    }
+  }, (error) => {
+    console.warn("Lỗi lắng nghe thống kê năng suất realtime:", error);
+  });
 };
 
 

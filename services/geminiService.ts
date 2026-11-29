@@ -1,6 +1,17 @@
 import { GoogleGenAI, Type, HarmCategory, HarmBlockThreshold } from '@google/genai';
 import { TranslationResponse, CustomTerm, Character, Relationship, VocabItem } from '../types';
-import { getAuthHeaders, notifyAuthExpired } from './authService';
+import { auth } from './firebase';
+
+const getFirebaseAuthHeaders = async (): Promise<Record<string, string>> => {
+  const currentUser = auth.currentUser;
+  if (!currentUser) return {};
+  try {
+    const token = await currentUser.getIdToken();
+    return token ? { Authorization: `Bearer ${token}` } : {};
+  } catch {
+    return {};
+  }
+};
 
 const getClientApiKey = (): string => {
   return (import.meta.env.VITE_GEMINI_API_KEY || '').trim();
@@ -469,11 +480,12 @@ export const translateText = async (
     return translateTextBrowser(text, customDictionary, characters, relationships);
   }
 
+  const authHeaders = await getFirebaseAuthHeaders();
   const response = await fetch('/api/gemini/translate', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      ...getAuthHeaders(),
+      ...authHeaders,
     },
     body: JSON.stringify({
       text,
@@ -482,10 +494,6 @@ export const translateText = async (
       relationships,
     }),
   });
-
-  if (response.status === 401) {
-    notifyAuthExpired();
-  }
 
   const payload = (await response.json().catch(() => ({}))) as
     | (TranslationResponse & { modelUsed: string })
@@ -557,19 +565,15 @@ export const quickLookup = async (
   }
 
   try {
+    const authHeaders = await getFirebaseAuthHeaders();
     const response = await fetch('/api/gemini/quick-lookup', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        ...getAuthHeaders(),
+        ...authHeaders,
       },
       body: JSON.stringify({ term }),
     });
-
-    if (response.status === 401) {
-      notifyAuthExpired();
-      return { pinyin: '', hanViet: '', meaning: 'Lỗi' };
-    }
 
     if (!response.ok) {
       return { pinyin: '', hanViet: '', meaning: 'Lỗi' };
@@ -696,11 +700,12 @@ Hãy trả về một danh sách các chuỗi, trong đó mỗi chuỗi tương 
   }
 
   try {
+    const authHeaders = await getFirebaseAuthHeaders();
     const response = await fetch('/api/gemini/align', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        ...getAuthHeaders(),
+        ...authHeaders,
       },
       body: JSON.stringify({
         rawLines,
@@ -708,11 +713,6 @@ Hãy trả về một danh sách các chuỗi, trong đó mỗi chuỗi tương 
         forceFastAlign,
       }),
     });
-
-    if (response.status === 401) {
-      notifyAuthExpired();
-      return new Array(rawLines.length).fill('');
-    }
 
     if (!response.ok) {
       return new Array(rawLines.length).fill('');

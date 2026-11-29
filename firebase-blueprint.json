@@ -1,114 +1,314 @@
 {
-  "project_name": "Translation App",
-  "collections": [
-    {
-      "name": "users",
-      "purpose": "Stores user profiles",
-      "access_pattern": "Users can only read and write their own documents.",
-      "document_schema": {
-        "email": "string"
-      }
+  "entities": {
+    "AccessApproval": {
+      "title": "AccessApproval",
+      "description": "Access approval request and permission state for a Firebase authenticated user",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Normalized lowercase verified email address of the user",
+          "maxLength": 254
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name of the user",
+          "maxLength": 120
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Profile avatar URL of the user",
+          "maxLength": 500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected"],
+          "description": "Approval state controlled by the admin approver"
+        },
+        "requestedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when access was first requested"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest status update"
+        },
+        "reviewedBy": {
+          "type": "string",
+          "description": "Email of the admin who approved or rejected the request",
+          "maxLength": 254
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional admin note",
+          "maxLength": 300
+        }
+      },
+      "required": ["uid", "email", "status", "requestedAt", "updatedAt"]
     },
-    {
-      "name": "customTerms",
-      "purpose": "Stores custom vocabulary terms for translation mapping",
-      "access_pattern": "Users can read and write only their own terms.",
-      "document_schema": {
-        "userId": "string",
-        "term": "string",
-        "meaning": "string",
-        "createdAt": "timestamp"
-      }
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Per-user workspace settings and productivity statistics",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "editStats": {
+          "type": "object"
+        }
+      },
+      "required": ["userId"]
     },
-    {
-      "name": "characters",
-      "purpose": "Stores character information for novels",
-      "access_pattern": "Users can read and write only their own characters.",
-      "document_schema": {
-        "userId": "string",
-        "chineseName": "string",
-        "vietName": "string",
-        "pronouns": "string",
-        "description": "string",
-        "createdAt": "timestamp"
-      }
+    "Novel": {
+      "title": "Novel",
+      "description": "Novel project owned by an approved user",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "name"]
     },
-    {
-      "name": "relationships",
-      "purpose": "Stores relationships between characters",
-      "access_pattern": "Users can read and write only their own relationships.",
-      "document_schema": {
-        "userId": "string",
-        "charA": "string",
-        "charB": "string",
-        "callAtoB": "string",
-        "callBtoA": "string",
-        "note": "string",
-        "createdAt": "timestamp"
-      }
+    "Chapter": {
+      "title": "Chapter",
+      "description": "Saved chapter and translation segments owned by an approved user",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "novelId": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "timestamp": {
+          "type": "number"
+        },
+        "resultUpdatedAt": {
+          "type": "number"
+        },
+        "inputText": {
+          "type": "string",
+          "maxLength": 500000
+        },
+        "deeplText": {
+          "type": "string",
+          "maxLength": 500000
+        },
+        "preEditedText": {
+          "type": "string",
+          "maxLength": 500000
+        },
+        "result": {
+          "type": "object"
+        },
+        "completedSegments": {
+          "type": "array"
+        },
+        "deletedAt": {
+          "type": "number"
+        },
+        "snapshots": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "name"]
     },
-    {
-      "name": "novels",
-      "purpose": "Stores novels created by users",
-      "access_pattern": "Users can read and write only their own novels.",
-      "document_schema": {
-        "userId": "string",
-        "name": "string",
-        "createdAt": "timestamp"
-      }
+    "DataBundle": {
+      "title": "DataBundle",
+      "description": "Chunked array bundle for custom terms, characters, relationships, or shortcuts per novel",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "novelId": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "items": {
+          "type": "array"
+        },
+        "updatedAt": {
+          "type": "number"
+        },
+        "chunkIndex": {
+          "type": "number"
+        }
+      },
+      "required": ["userId", "novelId", "items", "updatedAt", "chunkIndex"]
     },
-    {
-      "name": "chapters",
-      "purpose": "Stores chapter archives and translated content for novels",
-      "access_pattern": "Users can read and write only their own chapters.",
-      "document_schema": {
-        "userId": "string",
-        "novelId": "string",
-        "name": "string",
-        "timestamp": "number",
-        "resultUpdatedAt": "number",
-        "inputText": "string",
-        "deeplText": "string",
-        "preEditedText": "string",
-        "createdAt": "timestamp"
-      }
+    "LegacyItem": {
+      "title": "LegacyItem",
+      "description": "Legacy single-document item for backward-compatible reads and cleanup",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128
+        }
+      },
+      "required": ["userId"]
     },
-    {
-      "name": "shortcuts",
-      "purpose": "Stores text shortcuts for typing expansions per novel",
-      "access_pattern": "Users can read and write only their own shortcuts.",
-      "document_schema": {
-        "userId": "string",
-        "novelId": "string",
-        "shortcut": "string",
-        "expansion": "string",
-        "enabled": "boolean",
-        "createdAt": "timestamp"
-      }
-    },
-    {
-      "name": "activeSessions",
-      "purpose": "Stores real-time active editing session state per document/chapter for multi-tab and multi-device collaborative synchronization",
-      "access_pattern": "Users can read and write only their own active sessions.",
-      "document_schema": {
-        "userId": "string",
-        "docKey": "string",
-        "novelId": "string",
-        "updatedAt": "number",
-        "resultUpdatedAt": "number",
-        "deviceId": "string",
-        "currentChapterId": "string",
-        "inputText": "string",
-        "deeplText": "string",
-        "preEditedText": "string",
-        "fieldsUpdatedAt": "object",
-        "status": "string",
-        "completedSegments": "array",
-        "result": "object",
-        "segmentEdits": "object",
-        "completedEdits": "object"
-      }
+    "ActiveSession": {
+      "title": "ActiveSession",
+      "description": "Real-time multi-device collaboration and editing session state",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "docKey": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "novelId": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "updatedAt": {
+          "type": "number"
+        },
+        "resultUpdatedAt": {
+          "type": "number"
+        },
+        "deviceId": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "currentChapterId": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "currentHistoryId": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "inputText": {
+          "type": "string",
+          "maxLength": 500000
+        },
+        "deeplText": {
+          "type": "string",
+          "maxLength": 500000
+        },
+        "preEditedText": {
+          "type": "string",
+          "maxLength": 500000
+        },
+        "fieldsUpdatedAt": {
+          "type": "object"
+        },
+        "status": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "completedSegments": {
+          "type": "array"
+        },
+        "result": {
+          "type": "object"
+        },
+        "segmentEdits": {
+          "type": "object"
+        },
+        "completedEdits": {
+          "type": "object"
+        }
+      },
+      "required": ["userId", "updatedAt", "deviceId"]
     }
-  ],
-  "auth_required": true
+  },
+  "firestore": {
+    "/accessApprovals/{userId}": {
+      "schema": { "$ref": "#/entities/AccessApproval" },
+      "description": "User access requests and approval statuses managed by cucnau01@gmail.com"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Approved user settings and edit productivity stats"
+    },
+    "/novels/{novelId}": {
+      "schema": { "$ref": "#/entities/Novel" },
+      "description": "Novels owned by approved users"
+    },
+    "/chapters/{chapterId}": {
+      "schema": { "$ref": "#/entities/Chapter" },
+      "description": "Novel chapters owned by approved users"
+    },
+    "/customTerms_bundles/{bundleId}": {
+      "schema": { "$ref": "#/entities/DataBundle" },
+      "description": "Bundled custom vocabulary terms per novel"
+    },
+    "/characters_bundles/{bundleId}": {
+      "schema": { "$ref": "#/entities/DataBundle" },
+      "description": "Bundled novel characters per novel"
+    },
+    "/relationships_bundles/{bundleId}": {
+      "schema": { "$ref": "#/entities/DataBundle" },
+      "description": "Bundled character relationships per novel"
+    },
+    "/shortcuts_bundles/{bundleId}": {
+      "schema": { "$ref": "#/entities/DataBundle" },
+      "description": "Bundled text shortcuts per novel"
+    },
+    "/customTerms/{termId}": {
+      "schema": { "$ref": "#/entities/LegacyItem" },
+      "description": "Legacy single custom term documents"
+    },
+    "/characters/{characterId}": {
+      "schema": { "$ref": "#/entities/LegacyItem" },
+      "description": "Legacy single character documents"
+    },
+    "/relationships/{relationshipId}": {
+      "schema": { "$ref": "#/entities/LegacyItem" },
+      "description": "Legacy single relationship documents"
+    },
+    "/shortcuts/{shortcutId}": {
+      "schema": { "$ref": "#/entities/LegacyItem" },
+      "description": "Legacy single shortcut documents"
+    },
+    "/activeSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/ActiveSession" },
+      "description": "Active multi-tab and multi-device editing sessions"
+    }
+  }
 }

@@ -1,47 +1,332 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    function isAuthenticated() {
-      return request.auth != null;
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
     }
 
-    match /novels/{novelId} {
-      allow read, write: if isAuthenticated();
+    // --- GLOBAL HELPERS ---
+    function incoming() {
+      return request.resource.data;
     }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidDocId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 160 && id.matches('^[a-zA-Z0-9_\\.\\-]+$');
+    }
+
+    function isSignedIn() {
+      return request.auth != null
+        && request.auth.token.email is string
+        && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && request.auth.token.email.lower() == 'cucnau01@gmail.com';
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isApprovedUser() {
+      return isAdmin() || (
+        isSignedIn() &&
+        exists(/databases/$(database)/documents/accessApprovals/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/accessApprovals/$(request.auth.uid)).data.status == 'approved'
+      );
+    }
+
+    // --- ENTITY VALIDATION BLUEPRINTS ---
+    function isValidAccessApprovalCreate(userId) {
+      return incoming().keys().hasAll(['uid', 'email', 'status', 'requestedAt', 'updatedAt'])
+        && incoming().keys().hasOnly([
+          'uid', 'email', 'displayName', 'photoURL',
+          'status', 'requestedAt', 'updatedAt', 'reviewedBy', 'note'
+        ])
+        && incoming().uid == userId
+        && incoming().email is string && incoming().email.size() >= 3 && incoming().email.size() <= 254
+        && (!('displayName' in incoming()) || (incoming().displayName is string && incoming().displayName.size() <= 120))
+        && (!('photoURL' in incoming()) || (incoming().photoURL is string && incoming().photoURL.size() <= 500))
+        && (!('note' in incoming()) || (incoming().note is string && incoming().note.size() <= 300))
+        && (!('reviewedBy' in incoming()) || (incoming().reviewedBy is string && incoming().reviewedBy.size() <= 254))
+        && incoming().requestedAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin()
+            ? incoming().status in ['pending', 'approved', 'rejected']
+            : (
+                incoming().uid == request.auth.uid
+                && incoming().email.lower() == request.auth.token.email.lower()
+                && incoming().status == 'pending'
+                && !('reviewedBy' in incoming())
+              )
+        );
+    }
+
+    function isValidAccessApprovalUpdate() {
+      return incoming().keys().hasAll(['uid', 'email', 'status', 'requestedAt', 'updatedAt'])
+        && incoming().keys().hasOnly([
+          'uid', 'email', 'displayName', 'photoURL',
+          'status', 'requestedAt', 'updatedAt', 'reviewedBy', 'note'
+        ])
+        && incoming().uid == existing().uid
+        && incoming().email == existing().email
+        && incoming().requestedAt == existing().requestedAt
+        && incoming().updatedAt == request.time
+        && incoming().status in ['pending', 'approved', 'rejected']
+        && (!('displayName' in incoming()) || (incoming().displayName is string && incoming().displayName.size() <= 120))
+        && (!('photoURL' in incoming()) || (incoming().photoURL is string && incoming().photoURL.size() <= 500))
+        && (!('note' in incoming()) || (incoming().note is string && incoming().note.size() <= 300))
+        && (!('reviewedBy' in incoming()) || (incoming().reviewedBy is string && incoming().reviewedBy.size() <= 254));
+    }
+
+    function isValidUserProfile(userId) {
+      return incoming().keys().hasAll(['userId'])
+        && incoming().keys().hasOnly(['userId', 'editStats'])
+        && incoming().userId == userId
+        && (!('editStats' in incoming()) || incoming().editStats is map);
+    }
+
+    function isValidNovel() {
+      return incoming().keys().hasAll(['userId', 'name'])
+        && incoming().keys().hasOnly(['userId', 'name', 'createdAt'])
+        && incoming().userId == request.auth.uid
+        && incoming().name is string && incoming().name.size() >= 1 && incoming().name.size() <= 200
+        && (!('createdAt' in incoming()) || incoming().createdAt is timestamp);
+    }
+
+    function isValidChapter() {
+      return incoming().keys().hasAll(['userId', 'name'])
+        && incoming().keys().hasOnly([
+          'id', 'userId', 'novelId', 'name', 'timestamp', 'resultUpdatedAt',
+          'inputText', 'deeplText', 'preEditedText', 'result',
+          'completedSegments', 'deletedAt', 'snapshots', 'createdAt'
+        ])
+        && incoming().userId == request.auth.uid
+        && (!('id' in incoming()) || (incoming().id is string && incoming().id.size() <= 160))
+        && (!('novelId' in incoming()) || (incoming().novelId is string && incoming().novelId.size() <= 160))
+        && incoming().name is string && incoming().name.size() >= 1 && incoming().name.size() <= 300
+        && (!('timestamp' in incoming()) || incoming().timestamp is number)
+        && (!('resultUpdatedAt' in incoming()) || incoming().resultUpdatedAt is number)
+        && (!('inputText' in incoming()) || (incoming().inputText is string && incoming().inputText.size() <= 500000))
+        && (!('deeplText' in incoming()) || (incoming().deeplText is string && incoming().deeplText.size() <= 500000))
+        && (!('preEditedText' in incoming()) || (incoming().preEditedText is string && incoming().preEditedText.size() <= 500000))
+        && (!('result' in incoming()) || incoming().result is map)
+        && (!('completedSegments' in incoming()) || (incoming().completedSegments is list && incoming().completedSegments.size() <= 10000 && (incoming().completedSegments.size() == 0 || incoming().completedSegments[0] is number)))
+        && (!('deletedAt' in incoming()) || incoming().deletedAt is number)
+        && (!('snapshots' in incoming()) || (incoming().snapshots is list && incoming().snapshots.size() <= 100 && (incoming().snapshots.size() == 0 || incoming().snapshots[0] is map)))
+        && (!('createdAt' in incoming()) || incoming().createdAt is timestamp);
+    }
+
+    function isValidBundle() {
+      return incoming().keys().hasAll(['userId', 'novelId', 'items', 'updatedAt', 'chunkIndex'])
+        && incoming().keys().hasOnly(['userId', 'novelId', 'items', 'updatedAt', 'chunkIndex'])
+        && incoming().userId == request.auth.uid
+        && incoming().novelId is string && incoming().novelId.size() <= 160
+        && incoming().items is list && incoming().items.size() <= 1500
+        && (incoming().items.size() == 0 || incoming().items[0] is map)
+        && incoming().updatedAt is number
+        && incoming().chunkIndex is number && incoming().chunkIndex >= 0;
+    }
+
+    function isValidActiveSession() {
+      return incoming().keys().hasAll(['userId', 'updatedAt', 'deviceId'])
+        && incoming().keys().hasOnly([
+          'userId', 'docKey', 'novelId', 'updatedAt', 'resultUpdatedAt',
+          'deviceId', 'currentChapterId', 'currentHistoryId',
+          'inputText', 'deeplText', 'preEditedText', 'fieldsUpdatedAt',
+          'status', 'completedSegments', 'result', 'segmentEdits', 'completedEdits'
+        ])
+        && incoming().userId == request.auth.uid
+        && incoming().updatedAt is number
+        && incoming().deviceId is string && incoming().deviceId.size() <= 160
+        && (!('docKey' in incoming()) || (incoming().docKey is string && incoming().docKey.size() <= 200))
+        && (!('novelId' in incoming()) || (incoming().novelId is string && incoming().novelId.size() <= 160))
+        && (!('resultUpdatedAt' in incoming()) || incoming().resultUpdatedAt is number)
+        && (!('currentChapterId' in incoming()) || (incoming().currentChapterId is string && incoming().currentChapterId.size() <= 160))
+        && (!('currentHistoryId' in incoming()) || (incoming().currentHistoryId is string && incoming().currentHistoryId.size() <= 160))
+        && (!('inputText' in incoming()) || (incoming().inputText is string && incoming().inputText.size() <= 500000))
+        && (!('deeplText' in incoming()) || (incoming().deeplText is string && incoming().deeplText.size() <= 500000))
+        && (!('preEditedText' in incoming()) || (incoming().preEditedText is string && incoming().preEditedText.size() <= 500000))
+        && (!('fieldsUpdatedAt' in incoming()) || incoming().fieldsUpdatedAt is map)
+        && (!('status' in incoming()) || (incoming().status is string && incoming().status.size() <= 64))
+        && (!('completedSegments' in incoming()) || (incoming().completedSegments is list && incoming().completedSegments.size() <= 10000 && (incoming().completedSegments.size() == 0 || incoming().completedSegments[0] is number)))
+        && (!('result' in incoming()) || incoming().result is map)
+        && (!('segmentEdits' in incoming()) || incoming().segmentEdits is map)
+        && (!('completedEdits' in incoming()) || incoming().completedEdits is map);
+    }
+
+    // --- ACCESS APPROVAL GATE COLLECTION ---
+    match /accessApprovals/{userId} {
+      allow get: if isValidId(userId) && (isAdmin() || isOwner(userId));
+      allow list: if isAdmin();
+      allow create: if isValidId(userId)
+        && isSignedIn()
+        && (isOwner(userId) || isAdmin())
+        && isValidAccessApprovalCreate(userId);
+      allow update: if isValidId(userId)
+        && isAdmin()
+        && isValidAccessApprovalUpdate()
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'status', 'updatedAt', 'reviewedBy', 'note', 'displayName', 'photoURL'
+        ]);
+      allow delete: if isValidId(userId) && isAdmin();
+    }
+
+    // --- USER PROFILE & STATS ---
     match /users/{userId} {
-      allow read, write: if isAuthenticated() && request.auth.uid == userId;
+      allow get: if isValidId(userId) && isOwner(userId) && isApprovedUser();
+      allow list: if false;
+      allow create: if isValidId(userId) && isOwner(userId) && isApprovedUser() && isValidUserProfile(userId);
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isApprovedUser()
+        && isValidUserProfile(userId)
+        && incoming().userId == existing().userId
+        && incoming().diff(existing()).affectedKeys().hasOnly(['editStats']);
+      allow delete: if false;
     }
-    match /customTerms/{termId} {
-      allow read, write: if isAuthenticated();
+
+    // --- NOVELS ---
+    match /novels/{novelId} {
+      allow get: if isValidDocId(novelId) && isApprovedUser() && existing().userId == request.auth.uid;
+      allow list: if isApprovedUser() && existing().userId == request.auth.uid;
+      allow create: if isValidDocId(novelId) && isApprovedUser() && isValidNovel();
+      allow update: if isValidDocId(novelId)
+        && isApprovedUser()
+        && existing().userId == request.auth.uid
+        && isValidNovel()
+        && incoming().userId == existing().userId
+        && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'createdAt']);
+      allow delete: if isValidDocId(novelId) && isApprovedUser() && existing().userId == request.auth.uid;
     }
-    match /customTerms_bundles/{bundleId} {
-      allow read, write: if isAuthenticated();
-    }
-    match /characters/{characterId} {
-      allow read, write: if isAuthenticated();
-    }
-    match /characters_bundles/{bundleId} {
-      allow read, write: if isAuthenticated();
-    }
-    match /relationships/{relationshipId} {
-      allow read, write: if isAuthenticated();
-    }
-    match /relationships_bundles/{bundleId} {
-      allow read, write: if isAuthenticated();
-    }
+
+    // --- CHAPTERS ---
     match /chapters/{chapterId} {
-      allow read, write: if isAuthenticated();
+      allow get: if isValidDocId(chapterId) && isApprovedUser() && existing().userId == request.auth.uid;
+      allow list: if isApprovedUser() && existing().userId == request.auth.uid;
+      allow create: if isValidDocId(chapterId) && isApprovedUser() && isValidChapter();
+      allow update: if isValidDocId(chapterId)
+        && isApprovedUser()
+        && existing().userId == request.auth.uid
+        && isValidChapter()
+        && incoming().userId == existing().userId
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'id', 'novelId', 'name', 'timestamp', 'resultUpdatedAt',
+          'inputText', 'deeplText', 'preEditedText', 'result',
+          'completedSegments', 'deletedAt', 'snapshots', 'createdAt'
+        ]);
+      allow delete: if isValidDocId(chapterId) && isApprovedUser() && existing().userId == request.auth.uid;
     }
-    match /shortcuts/{shortcutId} {
-      allow read, write: if isAuthenticated();
+
+    // --- DATA BUNDLES ---
+    match /customTerms_bundles/{bundleId} {
+      allow get: if isValidDocId(bundleId) && isApprovedUser() && existing().userId == request.auth.uid;
+      allow list: if isApprovedUser() && existing().userId == request.auth.uid;
+      allow create: if isValidDocId(bundleId) && isApprovedUser() && isValidBundle();
+      allow update: if isValidDocId(bundleId)
+        && isApprovedUser()
+        && existing().userId == request.auth.uid
+        && isValidBundle()
+        && incoming().userId == existing().userId
+        && incoming().diff(existing()).affectedKeys().hasOnly(['novelId', 'items', 'updatedAt', 'chunkIndex']);
+      allow delete: if isValidDocId(bundleId) && isApprovedUser() && existing().userId == request.auth.uid;
     }
+
+    match /characters_bundles/{bundleId} {
+      allow get: if isValidDocId(bundleId) && isApprovedUser() && existing().userId == request.auth.uid;
+      allow list: if isApprovedUser() && existing().userId == request.auth.uid;
+      allow create: if isValidDocId(bundleId) && isApprovedUser() && isValidBundle();
+      allow update: if isValidDocId(bundleId)
+        && isApprovedUser()
+        && existing().userId == request.auth.uid
+        && isValidBundle()
+        && incoming().userId == existing().userId
+        && incoming().diff(existing()).affectedKeys().hasOnly(['novelId', 'items', 'updatedAt', 'chunkIndex']);
+      allow delete: if isValidDocId(bundleId) && isApprovedUser() && existing().userId == request.auth.uid;
+    }
+
+    match /relationships_bundles/{bundleId} {
+      allow get: if isValidDocId(bundleId) && isApprovedUser() && existing().userId == request.auth.uid;
+      allow list: if isApprovedUser() && existing().userId == request.auth.uid;
+      allow create: if isValidDocId(bundleId) && isApprovedUser() && isValidBundle();
+      allow update: if isValidDocId(bundleId)
+        && isApprovedUser()
+        && existing().userId == request.auth.uid
+        && isValidBundle()
+        && incoming().userId == existing().userId
+        && incoming().diff(existing()).affectedKeys().hasOnly(['novelId', 'items', 'updatedAt', 'chunkIndex']);
+      allow delete: if isValidDocId(bundleId) && isApprovedUser() && existing().userId == request.auth.uid;
+    }
+
     match /shortcuts_bundles/{bundleId} {
-      allow read, write: if isAuthenticated();
+      allow get: if isValidDocId(bundleId) && isApprovedUser() && existing().userId == request.auth.uid;
+      allow list: if isApprovedUser() && existing().userId == request.auth.uid;
+      allow create: if isValidDocId(bundleId) && isApprovedUser() && isValidBundle();
+      allow update: if isValidDocId(bundleId)
+        && isApprovedUser()
+        && existing().userId == request.auth.uid
+        && isValidBundle()
+        && incoming().userId == existing().userId
+        && incoming().diff(existing()).affectedKeys().hasOnly(['novelId', 'items', 'updatedAt', 'chunkIndex']);
+      allow delete: if isValidDocId(bundleId) && isApprovedUser() && existing().userId == request.auth.uid;
     }
+
+    // --- LEGACY SINGLE-DOCUMENT COLLECTIONS (READ & CLEANUP ONLY) ---
+    match /customTerms/{termId} {
+      allow get: if isValidDocId(termId) && isApprovedUser() && existing().userId == request.auth.uid;
+      allow list: if isApprovedUser() && existing().userId == request.auth.uid;
+      allow create, update: if false;
+      allow delete: if isValidDocId(termId) && isApprovedUser() && existing().userId == request.auth.uid;
+    }
+
+    match /characters/{characterId} {
+      allow get: if isValidDocId(characterId) && isApprovedUser() && existing().userId == request.auth.uid;
+      allow list: if isApprovedUser() && existing().userId == request.auth.uid;
+      allow create, update: if false;
+      allow delete: if isValidDocId(characterId) && isApprovedUser() && existing().userId == request.auth.uid;
+    }
+
+    match /relationships/{relationshipId} {
+      allow get: if isValidDocId(relationshipId) && isApprovedUser() && existing().userId == request.auth.uid;
+      allow list: if isApprovedUser() && existing().userId == request.auth.uid;
+      allow create, update: if false;
+      allow delete: if isValidDocId(relationshipId) && isApprovedUser() && existing().userId == request.auth.uid;
+    }
+
+    match /shortcuts/{shortcutId} {
+      allow get: if isValidDocId(shortcutId) && isApprovedUser() && existing().userId == request.auth.uid;
+      allow list: if isApprovedUser() && existing().userId == request.auth.uid;
+      allow create, update: if false;
+      allow delete: if isValidDocId(shortcutId) && isApprovedUser() && existing().userId == request.auth.uid;
+    }
+
+    // --- ACTIVE REALTIME SESSIONS ---
     match /activeSessions/{sessionId} {
-      allow read, write: if isAuthenticated();
+      allow get: if isValidDocId(sessionId) && isApprovedUser() && existing().userId == request.auth.uid;
+      allow list: if isApprovedUser() && existing().userId == request.auth.uid;
+      allow create: if isValidDocId(sessionId) && isApprovedUser() && isValidActiveSession();
+      allow update: if isValidDocId(sessionId)
+        && isApprovedUser()
+        && existing().userId == request.auth.uid
+        && isValidActiveSession()
+        && incoming().userId == existing().userId
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'docKey', 'novelId', 'updatedAt', 'resultUpdatedAt',
+          'deviceId', 'currentChapterId', 'currentHistoryId',
+          'inputText', 'deeplText', 'preEditedText', 'fieldsUpdatedAt',
+          'status', 'completedSegments', 'result', 'segmentEdits', 'completedEdits'
+        ]);
+      allow delete: if isValidDocId(sessionId) && isApprovedUser() && existing().userId == request.auth.uid;
     }
   }
 }
-
-

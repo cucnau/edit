@@ -55,10 +55,16 @@ import { QuickContextModal, QuickReplaceParams } from './components/QuickContext
 import { ProductivityStatsModal } from './components/ProductivityStatsModal';
 import { ChapterVersionsModal } from './components/ChapterVersionsModal';
 import { AuthPanel } from './components/AuthPanel';
+import { AdminApprovalModal } from './components/AdminApprovalModal';
 import { NovelSelector } from './components/NovelSelector';
 import { HomeScreen } from './components/HomeScreen';
 import { PWAInstallButton, OfflineIndicator } from './components/PWAControls';
-import { BookOpen, Loader2, Eraser, Quote, Layout, History, AlertTriangle, Layers, PenLine, FolderOpen, Keyboard, X, Users, RefreshCw, Smartphone, Laptop, AlignJustify, Type, RotateCcw, ArrowLeft, BarChart3, ScrollText } from 'lucide-react';
+import { BookOpen, Loader2, Eraser, Quote, Layout, History, AlertTriangle, Layers, PenLine, FolderOpen, Keyboard, X, Users, RefreshCw, Smartphone, Laptop, AlignJustify, Type, RotateCcw, ArrowLeft, BarChart3, ScrollText, UserCheck } from 'lucide-react';
+import {
+  AccessApprovalRecord,
+  isVerifiedAdminUser,
+  subscribeAllAccessRequests,
+} from './services/accessControlService';
 import { checkAndApplyShortcut, getStoredShortcuts, isShortcutsEnabled, syncShortcutsFromCloud, saveStoredShortcuts } from './services/shortcutService';
 import { convertToSmartQuotes, cleanTextArtifacts } from './services/textUtils';
 import { getScopedStorageItem, setScopedStorageItem, getScopedSessionItem, setScopedSessionItem } from './services/storageScope';
@@ -281,6 +287,10 @@ function AppContent() {
   });
   const [homeNovelFilter, setHomeNovelFilter] = useState<string>('');
   const [isSignedIn, setIsSignedIn] = useState<boolean>(() => !!auth.currentUser);
+  const [isAdminUser, setIsAdminUser] = useState<boolean>(() => isVerifiedAdminUser(auth.currentUser));
+  const [showAdminApprovals, setShowAdminApprovals] = useState<boolean>(false);
+  const [adminAccessRequests, setAdminAccessRequests] = useState<AccessApprovalRecord[]>([]);
+  const [adminApprovalError, setAdminApprovalError] = useState<string | null>(null);
   const [isLoadingHomeData, setIsLoadingHomeData] = useState<boolean>(false);
 
   const [mode, setMode] = useState<'edit' | 'beta'>(() => {
@@ -1382,6 +1392,7 @@ function AppContent() {
 
     const authUnsub = onAuthStateChanged(auth, (user) => {
       setIsSignedIn(!!user);
+      setIsAdminUser(isVerifiedAdminUser(user));
       if (user) {
         setupGlobalLibrarySync();
       } else {
@@ -1397,6 +1408,35 @@ function AppContent() {
       if (unsubAllChapters) unsubAllChapters();
     };
   }, []);
+
+  useEffect(() => {
+    if (!isAdminUser) {
+      setAdminAccessRequests([]);
+      setAdminApprovalError(null);
+      setShowAdminApprovals(false);
+      return;
+    }
+
+    setAdminApprovalError(null);
+    const unsub = subscribeAllAccessRequests(
+      (items) => {
+        setAdminAccessRequests(items);
+        setAdminApprovalError(null);
+      },
+      (err) => {
+        setAdminApprovalError(err?.message || 'Không thể tải danh sách yêu cầu truy cập.');
+      }
+    );
+
+    return () => {
+      unsub();
+    };
+  }, [isAdminUser]);
+
+  const pendingApprovalCount = useMemo(
+    () => adminAccessRequests.filter((r) => r.status === 'pending').length,
+    [adminAccessRequests]
+  );
 
   // --- REFS ---
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -3087,12 +3127,23 @@ function AppContent() {
           isLoadingData={isLoadingHomeData}
           isSignedIn={isSignedIn}
           onOpenProductivityStats={handleOpenProductivityStats}
+          isAdmin={isAdminUser}
+          pendingApprovalCount={pendingApprovalCount}
+          onOpenAdminApprovals={() => setShowAdminApprovals(true)}
         />
         {showProductivityStats && (
           <ProductivityStatsModal
             isOpen={showProductivityStats}
             onClose={() => setShowProductivityStats(false)}
             stats={editStats}
+          />
+        )}
+        {isAdminUser && showAdminApprovals && (
+          <AdminApprovalModal
+            isOpen={showAdminApprovals}
+            onClose={() => setShowAdminApprovals(false)}
+            requests={adminAccessRequests}
+            loadingError={adminApprovalError}
           />
         )}
         <OfflineIndicator />
@@ -3229,6 +3280,22 @@ function AppContent() {
                 <span className="w-1.5 h-1.5 rounded-full bg-[#66BB6A] animate-pulse"></span>
                 <span className="font-semibold text-[#C8E6C9]">Realtime Sync</span>
               </div>
+            )}
+            {isAdminUser && (
+              <button
+                type="button"
+                onClick={() => setShowAdminApprovals(true)}
+                className="relative flex items-center justify-center gap-1 text-[10px] font-medium text-[#FFECB3] hover:text-white bg-[#5D4037]/40 hover:bg-[#5D4037] h-8 px-2 sm:px-2.5 rounded-full border border-[#FFECB3]/25 transition-colors shrink-0 cursor-pointer"
+                title="Duyệt tài khoản người dùng mới"
+              >
+                <UserCheck size={12} />
+                <span className="hidden xl:inline">Duyệt mail</span>
+                {pendingApprovalCount > 0 && (
+                  <span className="px-1.5 py-0.2 rounded-full bg-red-600 text-white text-[9px] font-mono font-bold leading-tight">
+                    {pendingApprovalCount}
+                  </span>
+                )}
+              </button>
             )}
             <PWAInstallButton />
             <AuthPanel />
@@ -3643,6 +3710,15 @@ function AppContent() {
           onRestoreSnapshot={handleRestoreSnapshot}
           onDeleteSnapshot={handleDeleteSnapshot}
           onQuickSaveChapter={handleSaveChapter}
+        />
+      )}
+
+      {isAdminUser && showAdminApprovals && (
+        <AdminApprovalModal
+          isOpen={showAdminApprovals}
+          onClose={() => setShowAdminApprovals(false)}
+          requests={adminAccessRequests}
+          loadingError={adminApprovalError}
         />
       )}
 

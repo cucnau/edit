@@ -1,8 +1,8 @@
 import express, { type NextFunction, type Request, type Response } from 'express';
 import crypto from 'crypto';
+import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { promisify } from 'util';
 import { GoogleGenAI, Type, HarmCategory, HarmBlockThreshold } from '@google/genai';
 
 try {
@@ -15,98 +15,134 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT) || 3000;
-const scryptAsync = promisify(crypto.scrypt);
-const SESSION_SECRET =
-  (process.env.AUTH_SESSION_SECRET || '').trim() || crypto.randomBytes(32).toString('hex');
-const ENV_VERIFY_SALT = crypto.randomBytes(16);
-const SESSION_TTL_MS = 12 * 60 * 60 * 1000;
-const MAX_LOGIN_ATTEMPTS = 5;
-const LOGIN_WINDOW_MS = 60 * 1000;
+const ADMIN_APPROVER_EMAIL = 'cucnau01@gmail.com';
+const GOOGLE_CERTS_URL =
+  'https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com';
 
-let claimedPasswordHash: string | null = null;
-let isClaimingSetup = false;
-const revokedTokenJtis = new Map<string, number>();
-const loginAttempts = new Map<string, { count: number; resetAt: number }>();
-
-const getConfiguredEnvPassword = (): string => (process.env.APP_ACCESS_PASSWORD || '').trim();
-const isPasswordConfigured = (): boolean => Boolean(getConfiguredEnvPassword() || claimedPasswordHash);
-
-const pruneAuthMaps = () => {
-  const now = Date.now();
-  for (const [jti, exp] of revokedTokenJtis.entries()) {
-    if (exp <= now) revokedTokenJtis.delete(jti);
-  }
-  for (const [ip, record] of loginAttempts.entries()) {
-    if (record.resetAt <= now) loginAttempts.delete(ip);
-  }
-};
-
-const verifyPasswordCandidate = async (candidate: string): Promise<boolean> => {
-  const envPassword = getConfiguredEnvPassword();
-  if (envPassword) {
-    const expectedDigest = crypto.createHmac('sha256', ENV_VERIFY_SALT).update(envPassword, 'utf8').digest();
-    const candidateDigest = crypto.createHmac('sha256', ENV_VERIFY_SALT).update(candidate, 'utf8').digest();
-    return crypto.timingSafeEqual(expectedDigest, candidateDigest);
-  }
-  if (!claimedPasswordHash) return false;
-  const parts = claimedPasswordHash.split(':');
-  if (parts.length !== 2) return false;
-  const [saltHex, hashHex] = parts;
-  const expectedBuf = Buffer.from(hashHex, 'hex');
-  if (expectedBuf.length === 0) return false;
-  const derived = (await scryptAsync(candidate, saltHex, expectedBuf.length)) as Buffer;
-  return derived.length === expectedBuf.length && crypto.timingSafeEqual(expectedBuf, derived);
-};
-
-interface SessionTokenPayload {
-  iat: number;
-  exp: number;
-  jti: string;
+interface FirebaseAppletConfig {
+  projectId?: string;
+  firestoreDatabaseId?: string;
 }
 
-const signSessionToken = (): string => {
-  const now = Date.now();
-  const payload: SessionTokenPayload = {
-    iat: now,
-    exp: now + SESSION_TTL_MS,
-    jti: crypto.randomBytes(16).toString('hex'),
-  };
-  const payloadB64 = Buffer.from(JSON.stringify(payload), 'utf8').toString('base64url');
-  const sigB64 = crypto.createHmac('sha256', SESSION_SECRET).update(payloadB64).digest('base64url');
-  return `${payloadB64}.${sigB64}`;
+const loadFirebaseAppletConfig = (): FirebaseAppletConfig => {
+  try {
+    const raw = fs.readFileSync(path.resolve(__dirname, 'firebase-applet-config.json'), 'utf8');
+    return JSON.parse(raw) as FirebaseAppletConfig;
+  } catch {
+    return {};
+  }
 };
 
-const verifySessionToken = (token: string): SessionTokenPayload | null => {
-  if (!token || typeof token !== 'string') return null;
-  const parts = token.split('.');
-  if (parts.length !== 2) return null;
-  const [payloadB64, sigB64] = parts;
-  if (!payloadB64 || !sigB64) return null;
+const firebaseAppletConfig = loadFirebaseAppletConfig();
+const FIREBASE_PROJECT_ID =
+  (process.env.VITE_FIREBASE_PROJECT_ID || firebaseAppletConfig.projectId || '').trim();
+const FIREBASE_DATABASE_ID =
+  (process.env.VITE_FIREBASE_DATABASE_ID || firebaseAppletConfig.firestoreDatabaseId || '(default)').trim();
 
-  const expectedSigB64 = crypto.createHmac('sha256', SESSION_SECRET).update(payloadB64).digest('base64url');
-  const expectedBuf = Buffer.from(expectedSigB64, 'utf8');
-  const actualBuf = Buffer.from(sigB64, 'utf8');
-  if (expectedBuf.length !== actualBuf.length || !crypto.timingSafeEqual(expectedBuf, actualBuf)) {
-    return null;
+let cachedGoogleCerts: Record<string, string> = {};
+let cachedCertsExpiresAt = 0;
+
+const fetchGooglePublicCerts = async (): Promise<Record<string, string>> => {
+  const now = Date.now();
+  if (cachedCertsExpiresAt > now && Object.keys(cachedGoogleCerts).length > 0) {
+    return cachedGoogleCerts;
   }
 
+  const response = await fetch(GOOGLE_CERTS_URL, { method: 'GET' });
+  if (!response.ok) {
+    throw new Error(`Không thể tải chứng chỉ xác thực Google (HTTP ${response.status}).`);
+  }
+
+  const certs = (await response.json()) as Record<string, string>;
+  const cacheControl = response.headers.get('cache-control') || '';
+  const maxAgeMatch = cacheControl.match(/max-age=(\d+)/i);
+  const maxAgeSec = maxAgeMatch ? Math.max(60, parseInt(maxAgeMatch[1], 10)) : 300;
+  cachedGoogleCerts = certs;
+  cachedCertsExpiresAt = now + maxAgeSec * 1000;
+  return certs;
+};
+
+interface VerifiedFirebaseToken {
+  uid: string;
+  email: string;
+  emailVerified: boolean;
+}
+
+const verifyFirebaseIdToken = async (idToken: string): Promise<VerifiedFirebaseToken | null> => {
+  if (!idToken || !FIREBASE_PROJECT_ID) return null;
+  const parts = idToken.split('.');
+  if (parts.length !== 3) return null;
+  const [headerB64, payloadB64, signatureB64] = parts;
+  if (!headerB64 || !payloadB64 || !signatureB64) return null;
+
   try {
-    const parsed = JSON.parse(Buffer.from(payloadB64, 'base64url').toString('utf8')) as Partial<SessionTokenPayload>;
-    if (
-      typeof parsed.exp !== 'number' ||
-      typeof parsed.iat !== 'number' ||
-      typeof parsed.jti !== 'string' ||
-      parsed.exp <= Date.now()
-    ) {
-      return null;
+    const header = JSON.parse(Buffer.from(headerB64, 'base64url').toString('utf8')) as {
+      alg?: string;
+      kid?: string;
+    };
+    if (header.alg !== 'RS256' || !header.kid) return null;
+
+    let certs = await fetchGooglePublicCerts();
+    let pem = certs[header.kid];
+    if (!pem) {
+      cachedCertsExpiresAt = 0;
+      certs = await fetchGooglePublicCerts();
+      pem = certs[header.kid];
     }
-    if (revokedTokenJtis.has(parsed.jti)) {
-      return null;
-    }
-    return parsed as SessionTokenPayload;
+    if (!pem) return null;
+
+    const verifier = crypto.createVerify('RSA-SHA256');
+    verifier.update(`${headerB64}.${payloadB64}`);
+    verifier.end();
+    const signatureValid = verifier.verify(pem, Buffer.from(signatureB64, 'base64url'));
+    if (!signatureValid) return null;
+
+    const payload = JSON.parse(Buffer.from(payloadB64, 'base64url').toString('utf8')) as {
+      aud?: string;
+      iss?: string;
+      sub?: string;
+      exp?: number;
+      iat?: number;
+      auth_time?: number;
+      email?: string;
+      email_verified?: boolean;
+    };
+
+    const nowSec = Math.floor(Date.now() / 1000);
+    if (payload.aud !== FIREBASE_PROJECT_ID) return null;
+    if (payload.iss !== `https://securetoken.google.com/${FIREBASE_PROJECT_ID}`) return null;
+    if (!payload.sub || typeof payload.sub !== 'string' || payload.sub.length > 128) return null;
+    if (typeof payload.exp !== 'number' || payload.exp <= nowSec) return null;
+    if (typeof payload.iat !== 'number' || payload.iat > nowSec + 300) return null;
+    if (typeof payload.auth_time === 'number' && payload.auth_time > nowSec + 300) return null;
+
+    return {
+      uid: payload.sub,
+      email: typeof payload.email === 'string' ? payload.email.trim().toLowerCase() : '',
+      emailVerified: Boolean(payload.email_verified),
+    };
   } catch {
     return null;
   }
+};
+
+const checkUserApprovedInFirestore = async (uid: string, idToken: string): Promise<boolean> => {
+  if (!FIREBASE_PROJECT_ID || !uid || !idToken) return false;
+  const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(
+    FIREBASE_PROJECT_ID
+  )}/databases/${encodeURIComponent(FIREBASE_DATABASE_ID)}/documents/accessApprovals/${encodeURIComponent(uid)}`;
+
+  const response = await fetch(url, {
+    method: 'GET',
+    headers: {
+      Authorization: `Bearer ${idToken}`,
+    },
+  });
+  if (!response.ok) return false;
+  const docData = (await response.json()) as {
+    fields?: { status?: { stringValue?: string } };
+  };
+  return docData?.fields?.status?.stringValue === 'approved';
 };
 
 const extractBearerToken = (req: Request): string => {
@@ -116,14 +152,36 @@ const extractBearerToken = (req: Request): string => {
   return authHeader.slice(7).trim();
 };
 
-const requireAuth = (req: Request, res: Response, next: NextFunction): void => {
+const requireAuth = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   res.setHeader('Cache-Control', 'no-store');
   const token = extractBearerToken(req);
-  const payload = verifySessionToken(token);
-  if (!payload) {
-    res.status(401).json({ error: 'Phiên truy cập không hợp lệ hoặc đã hết hạn. Vui lòng nhập mật khẩu.' });
+  if (!token) {
+    res.status(401).json({ error: 'Bạn cần đăng nhập tài khoản Google để sử dụng tính năng AI.' });
     return;
   }
+
+  const verified = await verifyFirebaseIdToken(token);
+  if (!verified) {
+    res.status(401).json({ error: 'Phiên đăng nhập Firebase không hợp lệ hoặc đã hết hạn.' });
+    return;
+  }
+
+  if (!verified.emailVerified || !verified.email) {
+    res.status(403).json({ error: 'Email tài khoản chưa được xác minh.' });
+    return;
+  }
+
+  if (verified.email === ADMIN_APPROVER_EMAIL) {
+    next();
+    return;
+  }
+
+  const approved = await checkUserApprovedInFirestore(verified.uid, token).catch(() => false);
+  if (!approved) {
+    res.status(403).json({ error: 'Tài khoản chưa được quản trị viên duyệt quyền truy cập.' });
+    return;
+  }
+
   next();
 };
 
@@ -797,94 +855,6 @@ async function startServer() {
   const app = express();
   app.set('trust proxy', 1);
   app.use(express.json({ limit: '10mb' }));
-
-  app.get('/api/auth/status', (req: Request, res: Response) => {
-    res.setHeader('Cache-Control', 'no-store');
-    pruneAuthMaps();
-    const token = extractBearerToken(req);
-    const verified = isPasswordConfigured() && Boolean(verifySessionToken(token));
-    res.json({
-      configured: isPasswordConfigured(),
-      authenticated: verified,
-    });
-  });
-
-  app.post('/api/auth/setup', async (req: Request, res: Response) => {
-    res.setHeader('Cache-Control', 'no-store');
-    if (isPasswordConfigured() || isClaimingSetup) {
-      res.status(403).json({ error: 'Mật khẩu truy cập đã được thiết lập trước đó.' });
-      return;
-    }
-
-    const body = (req.body || {}) as { password?: unknown };
-    if (typeof body.password !== 'string' || body.password.length < 4 || body.password.length > 256) {
-      res.status(400).json({ error: 'Mật khẩu phải từ 4 đến 256 ký tự.' });
-      return;
-    }
-
-    isClaimingSetup = true;
-    try {
-      const saltHex = crypto.randomBytes(16).toString('hex');
-      const derived = (await scryptAsync(body.password, saltHex, 64)) as Buffer;
-      claimedPasswordHash = `${saltHex}:${derived.toString('hex')}`;
-      const token = signSessionToken();
-      res.json({ token, configured: true });
-    } catch {
-      res.status(500).json({ error: 'Không thể thiết lập mật khẩu lúc này.' });
-    } finally {
-      isClaimingSetup = false;
-    }
-  });
-
-  app.post('/api/auth/login', async (req: Request, res: Response) => {
-    res.setHeader('Cache-Control', 'no-store');
-    pruneAuthMaps();
-
-    if (!isPasswordConfigured()) {
-      res.status(409).json({ error: 'Hệ thống chưa được thiết lập mật khẩu truy cập.' });
-      return;
-    }
-
-    const clientIp = req.ip || 'unknown';
-    const attemptInfo = loginAttempts.get(clientIp);
-    const now = Date.now();
-    if (attemptInfo && attemptInfo.resetAt > now && attemptInfo.count >= MAX_LOGIN_ATTEMPTS) {
-      const waitSec = Math.ceil((attemptInfo.resetAt - now) / 1000);
-      res.status(429).json({ error: `Bạn đã nhập sai quá nhiều lần. Vui lòng thử lại sau ${waitSec} giây.` });
-      return;
-    }
-
-    const body = (req.body || {}) as { password?: unknown };
-    if (typeof body.password !== 'string' || body.password.length === 0 || body.password.length > 256) {
-      res.status(400).json({ error: 'Vui lòng nhập mật khẩu hợp lệ.' });
-      return;
-    }
-
-    const valid = await verifyPasswordCandidate(body.password);
-    if (!valid) {
-      const current = attemptInfo && attemptInfo.resetAt > now
-        ? attemptInfo
-        : { count: 0, resetAt: now + LOGIN_WINDOW_MS };
-      current.count += 1;
-      loginAttempts.set(clientIp, current);
-      res.status(401).json({ error: 'Mật khẩu không đúng.' });
-      return;
-    }
-
-    loginAttempts.delete(clientIp);
-    const token = signSessionToken();
-    res.json({ token });
-  });
-
-  app.post('/api/auth/logout', (req: Request, res: Response) => {
-    res.setHeader('Cache-Control', 'no-store');
-    const token = extractBearerToken(req);
-    const payload = verifySessionToken(token);
-    if (payload) {
-      revokedTokenJtis.set(payload.jti, payload.exp);
-    }
-    res.json({ ok: true });
-  });
 
   app.post('/api/gemini/translate', requireAuth, async (req: Request, res: Response) => {
     try {

@@ -8,7 +8,8 @@
     "build": "vite build",
     "start": "node server.ts",
     "preview": "vite preview",
-    "type-check": "tsc --noEmit"
+    "type-check": "tsc --noEmit",
+    "lint": "eslint firestore.rules"
   },
   "dependencies": {
     "@google/genai": "^3.3.0",
@@ -25,11 +26,13 @@
     "xlsx": "^0.18.5"
   },
   "devDependencies": {
+    "@firebase/eslint-plugin-security-rules": "^0.0.2",
     "@tailwindcss/vite": "^4.3.0",
     "@types/node": "^22.14.0",
     "@types/react-dom": "^19.2.3",
     "@types/react-window": "^1.8.8",
     "@vitejs/plugin-react": "^5.0.0",
+    "eslint": "^10.16.0",
     "tailwindcss": "^4.3.0",
     "typescript": "~5.8.2",
     "vite": "^6.2.0",

@@ -4,7 +4,9 @@ import {
   initializeFirestore,
   persistentLocalCache,
   persistentMultipleTabManager,
-  Firestore
+  Firestore,
+  doc,
+  getDocFromServer
 } from 'firebase/firestore';
 import firebaseConfig from '../firebase-applet-config.json';
 
@@ -36,12 +38,13 @@ try {
 export const db = firestoreDb;
 export const auth = getAuth(app);
 
-// Simple connection test
 async function testConnection() {
   try {
-    console.log("Firebase initialized successfully with DB:", databaseId);
-  } catch (e) {
-    console.error("Firebase init error:", e);
+    await getDocFromServer(doc(db, 'test', 'connection'));
+  } catch (error) {
+    if (error instanceof Error && error.message.includes('the client is offline')) {
+      console.error('Vui lòng kiểm tra lại cấu hình kết nối Firebase (Firestore đang offline).');
+    }
   }
 }
 testConnection();

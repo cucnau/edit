@@ -24,8 +24,7 @@ import {
   Loader2,
   ArrowLeft,
   ChevronRight,
-  BarChart3,
-  UserCheck
+  BarChart3
 } from 'lucide-react';
 
 interface HomeScreenProps {
@@ -529,22 +528,6 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
-          {isAdmin && onOpenAdminApprovals && (
-            <button
-              type="button"
-              onClick={onOpenAdminApprovals}
-              className="relative h-8 px-2.5 rounded-lg bg-[#3E2723] hover:bg-[#5D4037] border border-[#5D4037] text-[#FFECB3] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer shrink-0"
-              title="Duyệt tài khoản người dùng mới"
-            >
-              <UserCheck size={14} />
-              <span className="hidden sm:inline">Duyệt mail</span>
-              {pendingApprovalCount > 0 && (
-                <span className="px-1.5 py-0.2 rounded-full bg-red-600 text-white text-[10px] font-mono font-bold leading-tight">
-                  {pendingApprovalCount}
-                </span>
-              )}
-            </button>
-          )}
           {onOpenProductivityStats && (
             <button
               type="button"
@@ -557,7 +540,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             </button>
           )}
           <PWAInstallButton />
-          <AuthPanel />
+          <AuthPanel
+            isAdmin={isAdmin}
+            pendingApprovalCount={pendingApprovalCount}
+            onOpenAdminApprovals={onOpenAdminApprovals}
+          />
         </div>
       </header>
 

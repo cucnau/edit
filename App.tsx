@@ -59,7 +59,7 @@ import { AdminApprovalModal } from './components/AdminApprovalModal';
 import { NovelSelector } from './components/NovelSelector';
 import { HomeScreen } from './components/HomeScreen';
 import { PWAInstallButton, OfflineIndicator } from './components/PWAControls';
-import { BookOpen, Loader2, Eraser, Quote, Layout, History, AlertTriangle, Layers, PenLine, FolderOpen, Keyboard, X, Users, RefreshCw, Smartphone, Laptop, AlignJustify, Type, RotateCcw, ArrowLeft, BarChart3, ScrollText, UserCheck } from 'lucide-react';
+import { BookOpen, Loader2, Eraser, Quote, Layout, History, AlertTriangle, Layers, PenLine, FolderOpen, Keyboard, X, Users, RefreshCw, Smartphone, Laptop, AlignJustify, Type, RotateCcw, ArrowLeft, BarChart3, ScrollText } from 'lucide-react';
 import {
   AccessApprovalRecord,
   isVerifiedAdminUser,
@@ -3275,30 +3275,12 @@ function AppContent() {
                <History size={12} />
                <span className="hidden sm:inline">Lịch sử</span>
             </button>
-            {auth.currentUser && (
-              <div className="hidden md:flex items-center gap-1.5 px-2.5 py-1 bg-[#3E2723]/80 rounded-full border border-[#5D4037] text-[10px] text-[#A5D6A7] shrink-0" title="Đồng bộ thời gian thực hai chiều giữa Laptop và Điện thoại">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#66BB6A] animate-pulse"></span>
-                <span className="font-semibold text-[#C8E6C9]">Realtime Sync</span>
-              </div>
-            )}
-            {isAdminUser && (
-              <button
-                type="button"
-                onClick={() => setShowAdminApprovals(true)}
-                className="relative flex items-center justify-center gap-1 text-[10px] font-medium text-[#FFECB3] hover:text-white bg-[#5D4037]/40 hover:bg-[#5D4037] h-8 px-2 sm:px-2.5 rounded-full border border-[#FFECB3]/25 transition-colors shrink-0 cursor-pointer"
-                title="Duyệt tài khoản người dùng mới"
-              >
-                <UserCheck size={12} />
-                <span className="hidden xl:inline">Duyệt mail</span>
-                {pendingApprovalCount > 0 && (
-                  <span className="px-1.5 py-0.2 rounded-full bg-red-600 text-white text-[9px] font-mono font-bold leading-tight">
-                    {pendingApprovalCount}
-                  </span>
-                )}
-              </button>
-            )}
             <PWAInstallButton />
-            <AuthPanel />
+            <AuthPanel
+              isAdmin={isAdminUser}
+              pendingApprovalCount={pendingApprovalCount}
+              onOpenAdminApprovals={() => setShowAdminApprovals(true)}
+            />
         </div>
       </header>
       )}

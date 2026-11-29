@@ -24,10 +24,21 @@ import {
   AlertCircle, 
   CheckCircle2,
   Link as LinkIcon,
-  Loader2
+  Loader2,
+  UserCheck
 } from 'lucide-react';
 
-export const AuthPanel: React.FC = () => {
+interface AuthPanelProps {
+  isAdmin?: boolean;
+  pendingApprovalCount?: number;
+  onOpenAdminApprovals?: () => void;
+}
+
+export const AuthPanel: React.FC<AuthPanelProps> = ({
+  isAdmin = false,
+  pendingApprovalCount = 0,
+  onOpenAdminApprovals,
+}) => {
   const [user, setUser] = useState<User | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [authMode, setAuthMode] = useState<'signin' | 'register'>('signin');
@@ -226,11 +237,16 @@ export const AuthPanel: React.FC = () => {
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button 
             onClick={handleOpenModal}
-            className="flex items-center justify-center sm:justify-start sm:gap-1.5 text-[10px] font-medium text-[#FFECB3] hover:text-white hover:bg-[#5D4037] bg-[#5D4037]/30 h-8 w-8 sm:w-auto sm:px-2.5 rounded-full border border-[#FFECB3]/20 transition-colors shrink-0"
+            className="relative flex items-center justify-center sm:justify-start sm:gap-1.5 text-[10px] font-medium text-[#FFECB3] hover:text-white hover:bg-[#5D4037] bg-[#5D4037]/30 h-8 w-8 sm:w-auto sm:px-2.5 rounded-full border border-[#FFECB3]/20 transition-colors shrink-0 cursor-pointer"
             title="Quản lý tài khoản"
           >
             <UserIcon size={12} />
             <span className="hidden sm:inline max-w-[80px] sm:max-w-[120px] truncate">{user.displayName || user.email}</span>
+            {isAdmin && pendingApprovalCount > 0 && (
+              <span className="px-1.5 py-0.2 rounded-full bg-red-600 text-white text-[9px] font-mono font-bold leading-tight">
+                {pendingApprovalCount}
+              </span>
+            )}
           </button>
           
           <button 
@@ -402,6 +418,36 @@ export const AuthPanel: React.FC = () => {
                   <div className="text-xs font-bold text-[#3E2723] truncate">{user.displayName || 'Người dùng mới'}</div>
                   <div className="text-[11px] text-[#5D4037] truncate">{user.email || 'Chưa cung cấp email'}</div>
                 </div>
+
+                {isAdmin && onOpenAdminApprovals && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsModalOpen(false);
+                      onOpenAdminApprovals();
+                    }}
+                    className="w-full flex items-center justify-between gap-2 p-3 rounded-xl border border-[#D7CCC8] bg-white hover:bg-[#FAF3E8] text-[#3E2723] transition-colors shadow-xs cursor-pointer"
+                  >
+                    <div className="flex items-center gap-2 min-w-0">
+                      <div className="w-7 h-7 rounded-lg bg-[#4E342E] text-[#FFECB3] flex items-center justify-center shrink-0">
+                        <UserCheck size={14} />
+                      </div>
+                      <div className="text-left min-w-0">
+                        <div className="text-xs font-bold text-[#3E2723]">Duyệt mail truy cập</div>
+                        <div className="text-[10px] text-[#795548] truncate">
+                          Quản lý yêu cầu đăng nhập mới
+                        </div>
+                      </div>
+                    </div>
+                    {pendingApprovalCount > 0 ? (
+                      <span className="px-2 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-mono font-bold shrink-0">
+                        {pendingApprovalCount} chờ
+                      </span>
+                    ) : (
+                      <span className="text-[10px] font-semibold text-[#8D6E63] shrink-0">Mở</span>
+                    )}
+                  </button>
+                )}
 
                 <div className="border-t border-[#D7CCC8]/60 pt-3">
                   <h4 className="text-xs font-bold text-[#5D4037] mb-3 flex items-center gap-1">

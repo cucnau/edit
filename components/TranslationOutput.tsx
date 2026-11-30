@@ -108,6 +108,7 @@ const EditableSegment = React.memo(({
     text, 
     onUpdate,
     isFocusMode,
+    fontSize = 15,
     findText,
     matchCase,
     matchDiacritics,
@@ -119,6 +120,7 @@ const EditableSegment = React.memo(({
     text: string; 
     onUpdate: (val: string) => void;
     isFocusMode?: boolean;
+    fontSize?: number;
     findText?: string;
     matchCase?: boolean;
     matchDiacritics?: boolean;
@@ -154,7 +156,7 @@ const EditableSegment = React.memo(({
 
     useLayoutEffect(() => {
         adjustHeight();
-    }, [localText, isFocusMode, isFocused, layoutTick, adjustHeight]);
+    }, [localText, isFocusMode, fontSize, isFocused, layoutTick, adjustHeight]);
 
     const commitUpdate = (val: string) => {
         hasPendingRef.current = false;
@@ -274,8 +276,8 @@ const EditableSegment = React.memo(({
                     setIsFocused(true);
                     setTimeout(() => textareaRef.current?.focus(), 20);
                 }}
-                className={`w-full bg-transparent border-none p-0 text-[#4E342E] leading-[1.2] ${isFocusMode ? 'text-[15px] lg:text-[19px]' : 'text-[15px]'} m-0 block whitespace-pre-wrap break-words min-h-[1.2em] cursor-text`}
-                style={{ fontWeight: 400, display: 'block', margin: 0 }}
+                className="w-full bg-transparent border-none p-0 text-[#4E342E] leading-[1.2] m-0 block whitespace-pre-wrap break-words min-h-[1.2em] cursor-text"
+                style={{ fontSize: `${fontSize}px`, fontWeight: 400, display: 'block', margin: 0 }}
             >
                 {renderSearchTextHighlight(localText)}
             </div>
@@ -291,8 +293,8 @@ const EditableSegment = React.memo(({
             onKeyDown={handleKeyDown}
             onBlur={handleBlur}
             onFocus={handleFocus}
-            className={`w-full bg-transparent border-none outline-none resize-none overflow-hidden p-0 text-[#4E342E] leading-[1.2] ${isFocusMode ? 'text-[15px] lg:text-[19px]' : 'text-[15px]'} focus:ring-0 m-0 block whitespace-normal min-h-0`}
-            style={{ fontWeight: 400, display: 'block', margin: 0 }}
+            className="w-full bg-transparent border-none outline-none resize-none overflow-hidden p-0 text-[#4E342E] leading-[1.2] focus:ring-0 m-0 block whitespace-normal min-h-0"
+            style={{ fontSize: `${fontSize}px`, fontWeight: 400, display: 'block', margin: 0 }}
             rows={1}
             spellCheck={false}
         />
@@ -304,6 +306,7 @@ const EditableRawSegment = React.memo(({
   segmentIndex,
   onUpdate,
   isFocusMode,
+  fontSize = 14.5,
   renderedNode,
   focusSeq,
   layoutTick,
@@ -312,6 +315,7 @@ const EditableRawSegment = React.memo(({
   segmentIndex?: number;
   onUpdate: (val: string) => void;
   isFocusMode?: boolean;
+  fontSize?: number;
   renderedNode: React.ReactNode;
   focusSeq?: number;
   layoutTick: number;
@@ -354,7 +358,7 @@ const EditableRawSegment = React.memo(({
     if (isFocused) {
       adjustHeight();
     }
-  }, [localVal, isFocusMode, isFocused, layoutTick, adjustHeight]);
+  }, [localVal, isFocusMode, fontSize, isFocused, layoutTick, adjustHeight]);
 
   const handleChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     const val = e.target.value;
@@ -379,9 +383,8 @@ const EditableRawSegment = React.memo(({
     return (
       <div
         data-raw-container={segmentIndex}
-        className={`w-full bg-transparent border-none p-0 text-[#3E2723] font-serif-sc leading-[1.2] ${
-          isFocusMode ? 'text-[14.5px] lg:text-[18.5px]' : 'text-[14.5px]'
-        } m-0 whitespace-normal break-words select-text min-h-[1.2em]`}
+        className="w-full bg-transparent border-none p-0 text-[#3E2723] font-serif-sc leading-[1.2] m-0 whitespace-normal break-words select-text min-h-[1.2em]"
+        style={{ fontSize: `${fontSize}px` }}
         title="Quét chọn bôi đen để tra từ (Dùng menu 3 chấm hoặc chuột phải để sửa câu gốc)"
       >
         {renderedNode}
@@ -409,9 +412,8 @@ const EditableRawSegment = React.memo(({
       rows={1}
       spellCheck={false}
       autoFocus
-      className={`w-full bg-transparent border border-[#8D6E63]/40 rounded-xs outline-none resize-none overflow-hidden p-0.5 text-[#3E2723] font-serif-sc leading-[1.2] ${
-        isFocusMode ? 'text-[14.5px] lg:text-[18.5px]' : 'text-[14.5px]'
-      } focus:ring-1 focus:ring-[#8D6E63] m-0 block whitespace-normal min-h-0 bg-white/70`}
+      style={{ fontSize: `${fontSize}px` }}
+      className="w-full bg-transparent border border-[#8D6E63]/40 rounded-xs outline-none resize-none overflow-hidden p-0.5 text-[#3E2723] font-serif-sc leading-[1.2] focus:ring-1 focus:ring-[#8D6E63] m-0 block whitespace-normal min-h-0 bg-white/70"
     />
   );
 });
@@ -421,6 +423,7 @@ const EditableVpSegment = React.memo(({
   segmentIndex,
   onUpdate,
   isFocusMode,
+  fontSize = 10,
   focusSeq,
   layoutTick,
 }: {
@@ -428,6 +431,7 @@ const EditableVpSegment = React.memo(({
   segmentIndex?: number;
   onUpdate: (val: string) => void;
   isFocusMode?: boolean;
+  fontSize?: number;
   focusSeq?: number;
   layoutTick: number;
 }) => {
@@ -469,7 +473,7 @@ const EditableVpSegment = React.memo(({
     if (isFocused) {
       adjustHeight();
     }
-  }, [localVal, isFocusMode, isFocused, layoutTick, adjustHeight]);
+  }, [localVal, isFocusMode, fontSize, isFocused, layoutTick, adjustHeight]);
 
   const handleChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     const val = e.target.value;
@@ -494,10 +498,8 @@ const EditableVpSegment = React.memo(({
     return (
       <div
         data-vp-container={segmentIndex}
-        className={`w-full bg-transparent border-none p-0 text-[#8D6E63] opacity-75 hover:opacity-100 leading-[1.1] not-italic font-normal ${
-          isFocusMode ? 'text-[10px] lg:text-[13px]' : 'text-[10px]'
-        } m-0 whitespace-normal break-words select-text min-h-[1.1em]`}
-        style={{ fontStyle: 'normal' }}
+        className="w-full bg-transparent border-none p-0 text-[#8D6E63] opacity-75 hover:opacity-100 leading-[1.1] not-italic font-normal m-0 whitespace-normal break-words select-text min-h-[1.1em]"
+        style={{ fontStyle: 'normal', fontSize: `${fontSize}px` }}
         title="Vietphrase đối chiếu (Dùng menu 3 chấm hoặc chuột phải để sửa)"
       >
         {localVal || <span className="opacity-40 text-[9px] not-italic font-normal" style={{ fontStyle: 'normal' }}>(Chưa có Vietphrase)</span>}
@@ -525,10 +527,8 @@ const EditableVpSegment = React.memo(({
       rows={1}
       spellCheck={false}
       autoFocus
-      style={{ fontStyle: 'normal' }}
-      className={`w-full bg-transparent border border-[#8D6E63]/40 rounded-xs outline-none resize-none overflow-hidden p-0.5 text-[#8D6E63] opacity-100 leading-[1.1] not-italic font-normal ${
-        isFocusMode ? 'text-[10px] lg:text-[13px]' : 'text-[10px]'
-      } focus:ring-1 focus:ring-[#8D6E63] m-0 block whitespace-normal min-h-0 placeholder:opacity-50 bg-white/70`}
+      style={{ fontStyle: 'normal', fontSize: `${fontSize}px` }}
+      className="w-full bg-transparent border border-[#8D6E63]/40 rounded-xs outline-none resize-none overflow-hidden p-0.5 text-[#8D6E63] opacity-100 leading-[1.1] not-italic font-normal focus:ring-1 focus:ring-[#8D6E63] m-0 block whitespace-normal min-h-0 placeholder:opacity-50 bg-white/70"
     />
   );
 });
@@ -538,6 +538,7 @@ const EditableDeeplSegment = React.memo(({
   segmentIndex,
   onUpdate,
   isFocusMode,
+  fontSize = 8.5,
   focusSeq,
   layoutTick,
 }: {
@@ -545,6 +546,7 @@ const EditableDeeplSegment = React.memo(({
   segmentIndex?: number;
   onUpdate: (val: string) => void;
   isFocusMode?: boolean;
+  fontSize?: number;
   focusSeq?: number;
   layoutTick: number;
 }) => {
@@ -586,7 +588,7 @@ const EditableDeeplSegment = React.memo(({
     if (isFocused) {
       adjustHeight();
     }
-  }, [localVal, isFocusMode, isFocused, layoutTick, adjustHeight]);
+  }, [localVal, isFocusMode, fontSize, isFocused, layoutTick, adjustHeight]);
 
   const handleChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     const val = e.target.value;
@@ -611,10 +613,8 @@ const EditableDeeplSegment = React.memo(({
     return (
       <div
         data-deepl-container={segmentIndex}
-        className={`w-full bg-transparent border-none p-0 text-[#A1887F] opacity-60 hover:opacity-100 leading-[1.1] not-italic font-normal ${
-          isFocusMode ? 'text-[8.5px] lg:text-[11.5px]' : 'text-[8.5px]'
-        } m-0 whitespace-normal break-words select-text min-h-[1.1em] mt-0.5`}
-        style={{ fontStyle: 'normal' }}
+        className="w-full bg-transparent border-none p-0 text-[#A1887F] opacity-60 hover:opacity-100 leading-[1.1] not-italic font-normal m-0 whitespace-normal break-words select-text min-h-[1.1em] mt-0.5"
+        style={{ fontStyle: 'normal', fontSize: `${fontSize}px` }}
         title="Tham khảo DeepL (Dùng menu 3 chấm hoặc chuột phải để sửa)"
       >
         {localVal || <span className="opacity-40 text-[8.5px] not-italic font-normal" style={{ fontStyle: 'normal' }}>(Chưa có GG/DL)</span>}
@@ -642,10 +642,8 @@ const EditableDeeplSegment = React.memo(({
       rows={1}
       spellCheck={false}
       autoFocus
-      style={{ fontStyle: 'normal' }}
-      className={`w-full bg-transparent border border-[#8D6E63]/40 rounded-xs outline-none resize-none overflow-hidden p-0.5 text-[#A1887F] opacity-100 leading-[1.1] not-italic font-normal ${
-        isFocusMode ? 'text-[8.5px] lg:text-[11.5px]' : 'text-[8.5px]'
-      } focus:ring-1 focus:ring-[#8D6E63] m-0 block whitespace-normal min-h-0 placeholder:opacity-50 mt-0.5 bg-white/70`}
+      style={{ fontStyle: 'normal', fontSize: `${fontSize}px` }}
+      className="w-full bg-transparent border border-[#8D6E63]/40 rounded-xs outline-none resize-none overflow-hidden p-0.5 text-[#A1887F] opacity-100 leading-[1.1] not-italic font-normal focus:ring-1 focus:ring-[#8D6E63] m-0 block whitespace-normal min-h-0 placeholder:opacity-50 mt-0.5 bg-white/70"
     />
   );
 });
@@ -732,6 +730,7 @@ interface SegmentRowProps {
   cleanDeepl: string;
   isDone: boolean;
   isFocusMode?: boolean;
+  fontSize?: number;
   isHighlightedJump: boolean;
   isActiveSearchMatch: boolean;
   isSearchMatch: boolean;
@@ -768,6 +767,7 @@ const SegmentRow = React.memo<SegmentRowProps>(({
   cleanDeepl,
   isDone,
   isFocusMode,
+  fontSize = 15,
   isHighlightedJump,
   isActiveSearchMatch,
   isSearchMatch,
@@ -791,6 +791,12 @@ const SegmentRow = React.memo<SegmentRowProps>(({
   onEnterNext,
   onVocabClick,
 }) => {
+  const editFontSize = fontSize;
+  const rawFontSize = Math.max(11, fontSize - 0.5);
+  const indexFontSize = Math.max(9, Math.round(fontSize * 0.63));
+  const vpFontSize = Math.max(9, Math.round(fontSize * 0.67));
+  const deeplFontSize = Math.max(8, Math.round((fontSize * 0.57) * 2) / 2);
+
   const renderedSourceNode = useMemo(
     () =>
       renderHighlightedSourceText(
@@ -838,8 +844,14 @@ const SegmentRow = React.memo<SegmentRowProps>(({
       <div className={`py-1.5 lg:py-0.5 px-2 align-top lg:border-r border-[#EFEBE9] relative ${isDone ? 'opacity-80' : 'bg-[#FFFDF7]/30'} block lg:table-cell lg:w-[45%] lg:max-w-0`}>
         <div className="flex flex-col py-0.5">
           {/* Raw text section */}
-          <div className={`flex items-start ${isFocusMode ? 'text-[14.5px] lg:text-[18.5px]' : 'text-[14.5px]'} font-serif-sc leading-[1.2] text-[#3E2723] m-0 whitespace-normal break-words`}>
-            <span className={`w-5 min-w-[20px] flex items-center justify-center lg:justify-start mr-1 select-none shrink-0 font-bold ${isDone ? 'text-[#3E2723]/70 font-black' : 'text-[#A1887F]/40'} ${isFocusMode ? 'text-[9.5px] lg:text-[11px]' : 'text-[9.5px]'} mt-0.5`}>
+          <div
+            className="flex items-start font-serif-sc leading-[1.2] text-[#3E2723] m-0 whitespace-normal break-words"
+            style={{ fontSize: `${rawFontSize}px` }}
+          >
+            <span
+              className={`w-5 min-w-[20px] flex items-center justify-center lg:justify-start mr-1 select-none shrink-0 font-bold ${isDone ? 'text-[#3E2723]/70 font-black' : 'text-[#A1887F]/40'} mt-0.5`}
+              style={{ fontSize: `${indexFontSize}px` }}
+            >
               {idx + 1}.
             </span>
             <div className="flex-1 min-w-0">
@@ -848,6 +860,7 @@ const SegmentRow = React.memo<SegmentRowProps>(({
                 segmentIndex={idx}
                 onUpdate={handleUpdateSource}
                 isFocusMode={isFocusMode}
+                fontSize={rawFontSize}
                 renderedNode={renderedSourceNode}
                 focusSeq={rawFocusSeq}
                 layoutTick={layoutTick}
@@ -862,6 +875,7 @@ const SegmentRow = React.memo<SegmentRowProps>(({
               segmentIndex={idx}
               onUpdate={handleUpdateQuick}
               isFocusMode={isFocusMode}
+              fontSize={vpFontSize}
               focusSeq={vpFocusSeq}
               layoutTick={layoutTick}
             />
@@ -899,6 +913,7 @@ const SegmentRow = React.memo<SegmentRowProps>(({
               text={cleanNatural}
               onUpdate={handleUpdateNatural}
               isFocusMode={isFocusMode}
+              fontSize={editFontSize}
               findText={findText}
               matchCase={matchCase}
               matchDiacritics={matchDiacritics}
@@ -914,6 +929,7 @@ const SegmentRow = React.memo<SegmentRowProps>(({
               segmentIndex={idx}
               onUpdate={handleUpdateDeepl}
               isFocusMode={isFocusMode}
+              fontSize={deeplFontSize}
               focusSeq={deeplFocusSeq}
               layoutTick={layoutTick}
             />
@@ -1463,6 +1479,22 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
       localStorage.setItem('only_edit_font_size', String(onlyEditFontSize));
     } catch {}
   }, [onlyEditFontSize]);
+
+  const [tableFontSize, setTableFontSize] = useState<number>(() => {
+    try {
+      const saved = Number(localStorage.getItem('table_edit_font_size'));
+      return Number.isFinite(saved) && saved >= 12 && saved <= 28 ? saved : 15;
+    } catch {
+      return 15;
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('table_edit_font_size', String(tableFontSize));
+    } catch {}
+    setLayoutTick(t => t + 1);
+  }, [tableFontSize]);
 
   const [showNamingModal, setShowNamingModal] = useState(false);
   const [exportFileName, setExportFileName] = useState('');
@@ -2582,43 +2614,60 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                 </button>
              </div>
 
-             {editorViewMode === 'only-edit' && (
-               <div
-                 className="flex items-center bg-white border border-[#D7CCC8] rounded-md px-0.5 py-0.5 shrink-0"
-                 title="Chỉnh cỡ chữ ở chế độ Only Edit"
+             <div
+               className="flex items-center bg-white border border-[#D7CCC8] rounded-md px-0.5 py-0.5 shrink-0"
+               title={editorViewMode === 'only-edit' ? 'Chỉnh cỡ chữ ở chế độ Only Edit' : 'Chỉnh cỡ chữ ở bảng Edit'}
+             >
+               <button
+                 type="button"
+                 onMouseDown={(e) => e.preventDefault()}
+                 onClick={() => {
+                   if (editorViewMode === 'only-edit') {
+                     setOnlyEditFontSize(prev => Math.max(12, prev - 1));
+                   } else {
+                     setTableFontSize(prev => Math.max(12, prev - 1));
+                   }
+                 }}
+                 disabled={(editorViewMode === 'only-edit' ? onlyEditFontSize : tableFontSize) <= 12}
+                 className="w-5 h-4 flex items-center justify-center rounded text-[11px] font-bold text-[#5D4037] hover:bg-[#EFEBE9] disabled:opacity-30 cursor-pointer"
+                 title="Giảm cỡ chữ"
                >
-                 <button
-                   type="button"
-                   onMouseDown={(e) => e.preventDefault()}
-                   onClick={() => setOnlyEditFontSize(prev => Math.max(12, prev - 1))}
-                   disabled={onlyEditFontSize <= 12}
-                   className="w-5 h-4 flex items-center justify-center rounded text-[11px] font-bold text-[#5D4037] hover:bg-[#EFEBE9] disabled:opacity-30 cursor-pointer"
-                   title="Giảm cỡ chữ"
-                 >
-                   -
-                 </button>
-                 <select
-                   value={onlyEditFontSize}
-                   onChange={(e) => setOnlyEditFontSize(Number(e.target.value))}
-                   className="bg-transparent text-[#3E2723] text-[10px] font-bold font-mono tabular-nums outline-none cursor-pointer px-1 text-center"
-                   title="Chọn cỡ chữ"
-                 >
-                   {[12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28].map(sz => (
-                     <option key={sz} value={sz}>{sz}px</option>
-                   ))}
-                 </select>
-                 <button
-                   type="button"
-                   onMouseDown={(e) => e.preventDefault()}
-                   onClick={() => setOnlyEditFontSize(prev => Math.min(28, prev + 1))}
-                   disabled={onlyEditFontSize >= 28}
-                   className="w-5 h-4 flex items-center justify-center rounded text-[11px] font-bold text-[#5D4037] hover:bg-[#EFEBE9] disabled:opacity-30 cursor-pointer"
-                   title="Tăng cỡ chữ"
-                 >
-                   +
-                 </button>
-               </div>
-             )}
+                 -
+               </button>
+               <select
+                 value={editorViewMode === 'only-edit' ? onlyEditFontSize : tableFontSize}
+                 onChange={(e) => {
+                   const nextSize = Number(e.target.value);
+                   if (editorViewMode === 'only-edit') {
+                     setOnlyEditFontSize(nextSize);
+                   } else {
+                     setTableFontSize(nextSize);
+                   }
+                 }}
+                 className="bg-transparent text-[#3E2723] text-[10px] font-bold font-mono tabular-nums outline-none cursor-pointer px-1 text-center"
+                 title="Chọn cỡ chữ"
+               >
+                 {[12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28].map(sz => (
+                   <option key={sz} value={sz}>{sz}px</option>
+                 ))}
+               </select>
+               <button
+                 type="button"
+                 onMouseDown={(e) => e.preventDefault()}
+                 onClick={() => {
+                   if (editorViewMode === 'only-edit') {
+                     setOnlyEditFontSize(prev => Math.min(28, prev + 1));
+                   } else {
+                     setTableFontSize(prev => Math.min(28, prev + 1));
+                   }
+                 }}
+                 disabled={(editorViewMode === 'only-edit' ? onlyEditFontSize : tableFontSize) >= 28}
+                 className="w-5 h-4 flex items-center justify-center rounded text-[11px] font-bold text-[#5D4037] hover:bg-[#EFEBE9] disabled:opacity-30 cursor-pointer"
+                 title="Tăng cỡ chữ"
+               >
+                 +
+               </button>
+             </div>
 
              <div className="flex items-center gap-1 shrink-0">
                 {/* Undo / Redo */}
@@ -2940,6 +2989,7 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                           cleanDeepl={item.cleanDeepl}
                           isDone={isDone}
                           isFocusMode={isFocusMode}
+                          fontSize={tableFontSize}
                           isHighlightedJump={highlightedJumpIdx === idx}
                           isActiveSearchMatch={Boolean(findText && activeMatchSegmentIdx === idx)}
                           isSearchMatch={Boolean(findText && matchingSegmentSet.has(idx))}
@@ -2969,7 +3019,7 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
              </div>
              )
         ) : (
-             <div className="p-3"><p className="text-[15px] leading-[1.2] text-[#3E2723] whitespace-normal">{data.naturalTranslation.trim()}</p></div>
+             <div className="p-3"><p className="leading-[1.2] text-[#3E2723] whitespace-normal" style={{ fontSize: `${tableFontSize}px` }}>{data.naturalTranslation.trim()}</p></div>
         )}
       </div>
 

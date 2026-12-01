@@ -7,7 +7,7 @@
     <title>Edit</title>
     
     <!-- Android / Chrome -->
-    <meta name="theme-color" content="#4E342E">
+    <meta name="theme-color" content="#2B1D18">
     <meta name="mobile-web-app-capable" content="yes">
     
     <!-- iOS / Safari PWA -->
@@ -21,14 +21,25 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..900;1,400..900&family=Dosis:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Mali:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans+Vietnamese:wght@400;500;700&family=Noto+Serif+SC:wght@400;700&family=Nunito:wght@700;800&family=Pacifico&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..900;1,400..900&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Dosis:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=JetBrains+Mono:wght@400;500;600;700&family=Mali:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans+Vietnamese:wght@400;500;700&family=Noto+Serif+SC:wght@400;700&family=Nunito:wght@700;800&family=Pacifico&display=swap" rel="stylesheet">
     <style>
         body {
-            font-family: 'Noto Sans Vietnamese', sans-serif;
+            font-family: 'Be Vietnam Pro', 'Noto Sans Vietnamese', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .font-editorial {
+            font-family: 'Cormorant Garamond', 'EB Garamond', Georgia, serif;
+        }
+        .font-mono {
+            font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
         }
         .font-serif-sc {
             font-family: 'Noto Serif SC', serif !important;
+        }
+        ::selection {
+            background-color: #F3D598;
+            color: #2B1D18;
         }
 
         /* App Font Switcher for the whole website */
@@ -131,7 +142,7 @@
       window.process = window.process || { env: {} };
     </script>
 </head>
-  <body class="bg-[#F5E6D3] text-[#3E2723] min-h-screen" translate="no">
+  <body class="bg-[#F6F2EA] text-[#2B1D18] min-h-screen antialiased" translate="no">
     <div id="root"></div>
     <script type="module" src="/index.tsx"></script>
   </body>

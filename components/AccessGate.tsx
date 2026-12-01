@@ -235,259 +235,276 @@ export const AccessGate: React.FC<AccessGateProps> = ({ children }) => {
   }
 
   return (
-    <div className="min-h-screen w-full bg-[#F5E6D3] text-[#3E2723] flex items-center justify-center p-4 font-sans">
-      <div className="w-full max-w-md bg-[#FFFDF7] border border-[#D7CCC8] rounded-2xl shadow-lg p-6 sm:p-7">
-        {!authReady || (firebaseUser && firebaseUser.emailVerified && checkingAccess) ? (
-          <div className="py-10 flex flex-col items-center justify-center gap-3 text-center">
-            <Loader2 size={26} className="animate-spin text-[#5D4037]" />
-            <div className="text-sm font-bold text-[#3E2723]">
-              {!authReady ? 'Đang khởi tạo bảo mật...' : 'Đang kiểm tra quyền truy cập...'}
-            </div>
-            <p className="text-xs text-[#8D6E63]">Vui lòng chờ trong giây lát.</p>
-          </div>
-        ) : !firebaseUser ? (
-          <div>
-            <div className="flex flex-col items-center text-center mb-5">
-              <div className="w-12 h-12 rounded-2xl bg-[#4E342E] text-[#FFECB3] flex items-center justify-center shadow-sm mb-3">
-                <Lock size={22} />
+    <div className="min-h-screen w-full atelier-backdrop text-[#2B1D18] flex items-center justify-center p-4 sm:p-6">
+      <div className="w-full max-w-[440px] bg-[#FFFEFA] border border-[#DFD5C8] rounded-2xl shadow-[0_24px_60px_-20px_rgba(43,29,24,0.18)] overflow-hidden">
+        <div className="h-1 w-full bg-gradient-to-r from-[#8F5E24] via-[#E5BE78] to-[#2B1D18]" />
+        <div className="p-6 sm:p-8">
+          {!authReady || (firebaseUser && firebaseUser.emailVerified && checkingAccess) ? (
+            <div className="py-12 flex flex-col items-center justify-center gap-3 text-center">
+              <div className="w-11 h-11 rounded-xl bg-[#F3EEE5] border border-[#E3DBD0] flex items-center justify-center text-[#5C4338]">
+                <Loader2 size={22} className="animate-spin" />
               </div>
-              <h1 className="text-lg font-bold text-[#3E2723]">Đăng nhập để truy cập</h1>
-              <p className="text-xs text-[#795548] mt-1.5 leading-relaxed">
-                Tài khoản mới đăng nhập lần đầu sẽ tự động gửi yêu cầu tới{' '}
-                <span className="font-semibold text-[#4E342E]">{ADMIN_APPROVER_EMAIL}</span> để duyệt trước khi vào ứng dụng.
-              </p>
-            </div>
-
-            {authError && (
-              <div className="mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs flex items-start gap-2 leading-relaxed">
-                <AlertCircle size={15} className="shrink-0 mt-0.5 text-red-600" />
-                <span>{authError}</span>
+              <div className="text-sm font-bold text-[#2B1D18]">
+                {!authReady ? 'Đang khởi tạo bảo mật...' : 'Đang kiểm tra quyền truy cập...'}
               </div>
-            )}
-
-            <button
-              type="button"
-              onClick={handleGoogleLogin}
-              disabled={submitting}
-              className="w-full bg-[#4E342E] hover:bg-[#3E2723] disabled:bg-[#A1887F] text-[#FFECB3] font-bold text-sm py-2.5 px-4 rounded-xl transition-colors flex items-center justify-center gap-2.5 shadow-sm cursor-pointer"
-            >
-              {submitting ? (
-                <Loader2 size={16} className="animate-spin" />
-              ) : (
-                <Chrome size={16} />
-              )}
-              <span>Đăng nhập bằng Google</span>
-            </button>
-
-            <div className="mt-4 pt-3 border-t border-[#EFEBE9] text-center">
-              <button
-                type="button"
-                onClick={() => {
-                  setShowEmailForm((v) => !v);
-                  setAuthError(null);
-                }}
-                className="text-xs font-semibold text-[#795548] hover:text-[#3E2723] underline underline-offset-2 cursor-pointer"
-              >
-                {showEmailForm ? 'Ẩn đăng nhập bằng Email' : 'Hoặc đăng nhập bằng Email & Mật khẩu đã liên kết'}
-              </button>
+              <p className="text-xs text-[#7C655A]">Vui lòng chờ trong giây lát.</p>
             </div>
-
-            {showEmailForm && (
-              <form onSubmit={handleEmailLogin} className="mt-3.5 space-y-3">
-                <div>
-                  <label className="block text-[11px] font-bold text-[#5D4037] uppercase tracking-wider mb-1">
-                    Email
-                  </label>
-                  <div className="relative">
-                    <Mail size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#8D6E63]" />
-                    <input
-                      type="email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="ten@gmail.com"
-                      disabled={submitting}
-                      className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-[#D7CCC8] bg-white text-[#3E2723] outline-none focus:border-[#5D4037]"
-                    />
-                  </div>
+          ) : !firebaseUser ? (
+            <div>
+              <div className="flex flex-col items-center text-center mb-6">
+                <div className="w-12 h-12 rounded-xl bg-[#2B1D18] text-[#F3D598] flex items-center justify-center shadow-sm mb-3.5 border border-[#4A352D]">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
+                    <path d="M8 7h6" />
+                    <path d="M8 11h8" />
+                  </svg>
                 </div>
-                <div>
-                  <label className="block text-[11px] font-bold text-[#5D4037] uppercase tracking-wider mb-1">
-                    Mật khẩu
-                  </label>
-                  <input
-                    type="password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="••••••"
-                    disabled={submitting}
-                    className="w-full px-3 py-2 text-xs rounded-lg border border-[#D7CCC8] bg-white text-[#3E2723] outline-none focus:border-[#5D4037]"
-                  />
+                <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#8F5E24] mb-1">
+                  Không gian biên tập &amp; dịch thuật
                 </div>
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="w-full bg-[#5D4037] hover:bg-[#4E342E] disabled:opacity-50 text-white font-bold text-xs py-2.5 rounded-lg transition-colors flex items-center justify-center gap-2 cursor-pointer"
-                >
-                  {submitting ? <Loader2 size={14} className="animate-spin" /> : <ShieldCheck size={14} />}
-                  <span>Đăng nhập bằng Email</span>
-                </button>
-              </form>
-            )}
-          </div>
-        ) : !firebaseUser.emailVerified ? (
-          <div>
-            <div className="flex flex-col items-center text-center mb-5">
-              <div className="w-12 h-12 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center mb-3">
-                <Mail size={22} />
+                <h1 className="font-editorial text-2xl sm:text-[26px] font-bold text-[#2B1D18] leading-tight">
+                  Đăng nhập để truy cập
+                </h1>
+                <p className="text-xs text-[#7C655A] mt-2 leading-relaxed max-w-[34ch]">
+                  Tài khoản mới đăng nhập lần đầu sẽ tự động gửi yêu cầu tới{' '}
+                  <span className="font-semibold text-[#2B1D18]">{ADMIN_APPROVER_EMAIL}</span> để duyệt trước khi vào ứng dụng.
+                </p>
               </div>
-              <h1 className="text-lg font-bold text-[#3E2723]">Cần xác minh địa chỉ Email</h1>
-              <p className="text-xs text-[#795548] mt-1.5 leading-relaxed">
-                Tài khoản <strong className="text-[#3E2723]">{firebaseUser.email}</strong> chưa xác minh email nên hệ thống tạm khóa truy cập để đảm bảo an toàn.
-              </p>
-            </div>
 
-            {authError && (
-              <div className="mb-3 p-2.5 rounded-lg bg-red-50 border border-red-200 text-red-800 text-xs">
-                {authError}
-              </div>
-            )}
-            {infoMsg && (
-              <div className="mb-3 p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-start gap-2">
-                <CheckCircle2 size={14} className="shrink-0 mt-0.5" />
-                <span>{infoMsg}</span>
-              </div>
-            )}
-
-            <div className="space-y-2.5">
-              <button
-                type="button"
-                onClick={handleSendVerification}
-                disabled={submitting}
-                className="w-full bg-[#4E342E] hover:bg-[#3E2723] text-[#FFECB3] font-bold text-xs py-2.5 rounded-xl transition-colors cursor-pointer"
-              >
-                Gửi email xác minh
-              </button>
-              <button
-                type="button"
-                onClick={handleReloadVerification}
-                disabled={submitting}
-                className="w-full bg-[#EFE5D9] hover:bg-[#E6D7C3] text-[#3E2723] font-bold text-xs py-2.5 rounded-xl border border-[#D7CCC8] transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
-              >
-                <RefreshCw size={13} />
-                <span>Tôi đã xác minh, kiểm tra lại</span>
-              </button>
-              <button
-                type="button"
-                onClick={handleSignOut}
-                className="w-full text-xs font-semibold text-red-700 hover:bg-red-50 py-2 rounded-xl border border-red-200 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
-              >
-                <LogOut size={13} />
-                <span>Đăng xuất / Đổi tài khoản Google</span>
-              </button>
-            </div>
-          </div>
-        ) : accessError ? (
-          <div className="text-center">
-            <div className="w-12 h-12 rounded-2xl bg-red-100 text-red-700 flex items-center justify-center mx-auto mb-3">
-              <AlertCircle size={22} />
-            </div>
-            <h1 className="text-lg font-bold text-[#3E2723]">Chưa thể xác minh quyền truy cập</h1>
-            <p className="text-xs text-red-700 bg-red-50 border border-red-200 rounded-xl p-3 mt-3 text-left leading-relaxed">
-              {accessError}
-            </p>
-            <div className="mt-4 flex flex-col gap-2">
-              <button
-                type="button"
-                onClick={() => setRetrySeed((s) => s + 1)}
-                className="w-full bg-[#4E342E] hover:bg-[#3E2723] text-[#FFECB3] font-bold text-xs py-2.5 rounded-xl transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
-              >
-                <RefreshCw size={13} />
-                <span>Thử kiểm tra lại</span>
-              </button>
-              <button
-                type="button"
-                onClick={handleSignOut}
-                className="w-full text-xs font-semibold text-[#5D4037] hover:bg-[#EFE5D9] py-2 rounded-xl border border-[#D7CCC8] transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
-              >
-                <LogOut size={13} />
-                <span>Đăng xuất</span>
-              </button>
-            </div>
-          </div>
-        ) : accessStatus === 'rejected' ? (
-          <div className="text-center">
-            <div className="w-12 h-12 rounded-2xl bg-red-100 text-red-700 flex items-center justify-center mx-auto mb-3">
-              <Ban size={22} />
-            </div>
-            <h1 className="text-lg font-bold text-[#3E2723]">Tài khoản chưa được cấp quyền</h1>
-            <p className="text-xs text-[#795548] mt-1.5 leading-relaxed">
-              Email <strong className="text-[#3E2723]">{firebaseUser.email}</strong> hiện đang ở trạng thái bị từ chối hoặc đã bị thu hồi quyền truy cập bởi{' '}
-              <span className="font-semibold text-[#4E342E]">{ADMIN_APPROVER_EMAIL}</span>.
-            </p>
-            {accessRecord?.note && (
-              <div className="mt-3 p-2.5 rounded-xl bg-[#EFE5D9] border border-[#D7CCC8] text-xs text-[#4E342E] text-left">
-                <span className="font-bold">Ghi chú:</span> {accessRecord.note}
-              </div>
-            )}
-            <button
-              type="button"
-              onClick={handleSignOut}
-              className="mt-5 w-full bg-[#4E342E] hover:bg-[#3E2723] text-[#FFECB3] font-bold text-xs py-2.5 rounded-xl transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
-            >
-              <LogOut size={14} />
-              <span>Đăng xuất / Dùng tài khoản khác</span>
-            </button>
-          </div>
-        ) : (
-          <div className="text-center">
-            <div className="w-12 h-12 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center mx-auto mb-3">
-              <Clock size={22} />
-            </div>
-            <h1 className="text-lg font-bold text-[#3E2723]">Tài khoản đang chờ duyệt</h1>
-            <p className="text-xs text-[#795548] mt-1.5 leading-relaxed">
-              Yêu cầu truy cập cho tài khoản bên dưới đã được ghi nhận. Khi quản trị viên{' '}
-              <strong className="text-[#4E342E]">{ADMIN_APPROVER_EMAIL}</strong> bấm duyệt, trang sẽ tự động mở khóa ngay lập tức.
-            </p>
-
-            <div className="mt-4 p-3 rounded-xl bg-[#EFE5D9] border border-[#D7CCC8] text-left flex items-center gap-3">
-              {firebaseUser.photoURL ? (
-                <img
-                  src={firebaseUser.photoURL}
-                  alt={firebaseUser.displayName || firebaseUser.email || 'User'}
-                  className="w-9 h-9 rounded-full border border-[#D7CCC8] object-cover shrink-0"
-                  referrerPolicy="no-referrer"
-                />
-              ) : (
-                <div className="w-9 h-9 rounded-full bg-[#4E342E] text-[#FFECB3] flex items-center justify-center text-xs font-bold shrink-0">
-                  {(firebaseUser.email || '?').slice(0, 1).toUpperCase()}
+              {authError && (
+                <div className="mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs flex items-start gap-2 leading-relaxed">
+                  <AlertCircle size={15} className="shrink-0 mt-0.5 text-red-600" />
+                  <span>{authError}</span>
                 </div>
               )}
-              <div className="min-w-0 flex-1">
-                {firebaseUser.displayName && (
-                  <div className="text-xs font-bold text-[#3E2723] truncate">{firebaseUser.displayName}</div>
+
+              <button
+                type="button"
+                onClick={handleGoogleLogin}
+                disabled={submitting}
+                className="w-full bg-[#2B1D18] hover:bg-[#3B2821] disabled:bg-[#A8988E] text-[#F3D598] font-semibold text-sm py-2.5 px-4 rounded-xl transition-all flex items-center justify-center gap-2.5 shadow-sm cursor-pointer"
+              >
+                {submitting ? (
+                  <Loader2 size={16} className="animate-spin" />
+                ) : (
+                  <Chrome size={16} />
                 )}
-                <div className="text-[11px] text-[#5D4037] truncate">{firebaseUser.email}</div>
+                <span>Đăng nhập bằng Google</span>
+              </button>
+
+              <div className="mt-5 pt-4 border-t border-[#ECE4D9] text-center">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowEmailForm((v) => !v);
+                    setAuthError(null);
+                  }}
+                  className="text-xs font-medium text-[#7C655A] hover:text-[#2B1D18] transition-colors cursor-pointer"
+                >
+                  {showEmailForm ? 'Ẩn đăng nhập bằng Email' : 'Hoặc đăng nhập bằng Email & Mật khẩu đã liên kết'}
+                </button>
               </div>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 shrink-0">
-                Chờ duyệt
-              </span>
-            </div>
 
-            <div className="mt-4 flex items-center justify-center gap-1.5 text-[11px] text-[#8D6E63]">
-              <Loader2 size={12} className="animate-spin" />
-              <span>Đang lắng nghe trạng thái phê duyệt theo thời gian thực...</span>
+              {showEmailForm && (
+                <form onSubmit={handleEmailLogin} className="mt-4 space-y-3 pt-1">
+                  <div>
+                    <label className="block text-[11px] font-bold text-[#5C4338] uppercase tracking-wider mb-1">
+                      Email
+                    </label>
+                    <div className="relative">
+                      <Mail size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#8E766B]" />
+                      <input
+                        type="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="ten@gmail.com"
+                        disabled={submitting}
+                        className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-[#DED5C9] bg-[#FBF9F4] text-[#2B1D18] outline-none focus:bg-white focus:border-[#8F5E24] transition-colors"
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-bold text-[#5C4338] uppercase tracking-wider mb-1">
+                      Mật khẩu
+                    </label>
+                    <div className="relative">
+                      <Lock size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#8E766B]" />
+                      <input
+                        type="password"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        placeholder="••••••"
+                        disabled={submitting}
+                        className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-[#DED5C9] bg-[#FBF9F4] text-[#2B1D18] outline-none focus:bg-white focus:border-[#8F5E24] transition-colors"
+                      />
+                    </div>
+                  </div>
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="w-full bg-[#4A352D] hover:bg-[#2B1D18] disabled:opacity-50 text-[#FBF6EC] font-semibold text-xs py-2.5 rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    {submitting ? <Loader2 size={14} className="animate-spin" /> : <ShieldCheck size={14} />}
+                    <span>Đăng nhập bằng Email</span>
+                  </button>
+                </form>
+              )}
             </div>
+          ) : !firebaseUser.emailVerified ? (
+            <div>
+              <div className="flex flex-col items-center text-center mb-5">
+                <div className="w-12 h-12 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 flex items-center justify-center mb-3">
+                  <Mail size={22} />
+                </div>
+                <h1 className="font-editorial text-2xl font-bold text-[#2B1D18]">Cần xác minh địa chỉ Email</h1>
+                <p className="text-xs text-[#7C655A] mt-1.5 leading-relaxed">
+                  Tài khoản <strong className="text-[#2B1D18]">{firebaseUser.email}</strong> chưa xác minh email nên hệ thống tạm khóa truy cập để đảm bảo an toàn.
+                </p>
+              </div>
 
-            <button
-              type="button"
-              onClick={handleSignOut}
-              className="mt-5 w-full bg-white hover:bg-[#EFE5D9] text-[#4E342E] font-bold text-xs py-2.5 rounded-xl border border-[#D7CCC8] transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
-            >
-              <LogOut size={14} />
-              <span>Đăng xuất / Đổi tài khoản khác</span>
-            </button>
-          </div>
-        )}
+              {authError && (
+                <div className="mb-3 p-2.5 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs">
+                  {authError}
+                </div>
+              )}
+              {infoMsg && (
+                <div className="mb-3 p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-start gap-2">
+                  <CheckCircle2 size={14} className="shrink-0 mt-0.5" />
+                  <span>{infoMsg}</span>
+                </div>
+              )}
+
+              <div className="space-y-2.5">
+                <button
+                  type="button"
+                  onClick={handleSendVerification}
+                  disabled={submitting}
+                  className="w-full bg-[#2B1D18] hover:bg-[#3B2821] text-[#F3D598] font-bold text-xs py-2.5 rounded-xl transition-colors cursor-pointer"
+                >
+                  Gửi email xác minh
+                </button>
+                <button
+                  type="button"
+                  onClick={handleReloadVerification}
+                  disabled={submitting}
+                  className="w-full bg-[#F3EEE5] hover:bg-[#E9E1D4] text-[#2B1D18] font-bold text-xs py-2.5 rounded-xl border border-[#DFD5C8] transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  <RefreshCw size={13} />
+                  <span>Tôi đã xác minh, kiểm tra lại</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleSignOut}
+                  className="w-full text-xs font-semibold text-red-700 hover:bg-red-50 py-2 rounded-xl border border-red-200 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  <LogOut size={13} />
+                  <span>Đăng xuất / Đổi tài khoản Google</span>
+                </button>
+              </div>
+            </div>
+          ) : accessError ? (
+            <div className="text-center">
+              <div className="w-12 h-12 rounded-xl bg-red-50 border border-red-200 text-red-700 flex items-center justify-center mx-auto mb-3">
+                <AlertCircle size={22} />
+              </div>
+              <h1 className="font-editorial text-2xl font-bold text-[#2B1D18]">Chưa thể xác minh quyền truy cập</h1>
+              <p className="text-xs text-red-700 bg-red-50 border border-red-200 rounded-xl p-3 mt-3 text-left leading-relaxed">
+                {accessError}
+              </p>
+              <div className="mt-4 flex flex-col gap-2">
+                <button
+                  type="button"
+                  onClick={() => setRetrySeed((s) => s + 1)}
+                  className="w-full bg-[#2B1D18] hover:bg-[#3B2821] text-[#F3D598] font-bold text-xs py-2.5 rounded-xl transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  <RefreshCw size={13} />
+                  <span>Thử kiểm tra lại</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleSignOut}
+                  className="w-full text-xs font-semibold text-[#5C4338] hover:bg-[#F3EEE5] py-2 rounded-xl border border-[#DFD5C8] transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  <LogOut size={13} />
+                  <span>Đăng xuất</span>
+                </button>
+              </div>
+            </div>
+          ) : accessStatus === 'rejected' ? (
+            <div className="text-center">
+              <div className="w-12 h-12 rounded-xl bg-red-50 border border-red-200 text-red-700 flex items-center justify-center mx-auto mb-3">
+                <Ban size={22} />
+              </div>
+              <h1 className="font-editorial text-2xl font-bold text-[#2B1D18]">Tài khoản chưa được cấp quyền</h1>
+              <p className="text-xs text-[#7C655A] mt-1.5 leading-relaxed">
+                Email <strong className="text-[#2B1D18]">{firebaseUser.email}</strong> hiện đang ở trạng thái bị từ chối hoặc đã bị thu hồi quyền truy cập bởi{' '}
+                <span className="font-semibold text-[#2B1D18]">{ADMIN_APPROVER_EMAIL}</span>.
+              </p>
+              {accessRecord?.note && (
+                <div className="mt-3 p-2.5 rounded-xl bg-[#F3EEE5] border border-[#DFD5C8] text-xs text-[#4A352D] text-left">
+                  <span className="font-bold">Ghi chú:</span> {accessRecord.note}
+                </div>
+              )}
+              <button
+                type="button"
+                onClick={handleSignOut}
+                className="mt-5 w-full bg-[#2B1D18] hover:bg-[#3B2821] text-[#F3D598] font-bold text-xs py-2.5 rounded-xl transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <LogOut size={14} />
+                <span>Đăng xuất / Dùng tài khoản khác</span>
+              </button>
+            </div>
+          ) : (
+            <div className="text-center">
+              <div className="w-12 h-12 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 flex items-center justify-center mx-auto mb-3">
+                <Clock size={22} />
+              </div>
+              <h1 className="font-editorial text-2xl font-bold text-[#2B1D18]">Tài khoản đang chờ duyệt</h1>
+              <p className="text-xs text-[#7C655A] mt-1.5 leading-relaxed">
+                Yêu cầu truy cập cho tài khoản bên dưới đã được ghi nhận. Khi quản trị viên{' '}
+                <strong className="text-[#2B1D18]">{ADMIN_APPROVER_EMAIL}</strong> bấm duyệt, trang sẽ tự động mở khóa ngay lập tức.
+              </p>
+
+              <div className="mt-4 p-3 rounded-xl bg-[#F6F2EA] border border-[#E3DBD0] text-left flex items-center gap-3">
+                {firebaseUser.photoURL ? (
+                  <img
+                    src={firebaseUser.photoURL}
+                    alt={firebaseUser.displayName || firebaseUser.email || 'User'}
+                    className="w-9 h-9 rounded-full border border-[#DED5C9] object-cover shrink-0"
+                    referrerPolicy="no-referrer"
+                  />
+                ) : (
+                  <div className="w-9 h-9 rounded-full bg-[#2B1D18] text-[#F3D598] flex items-center justify-center text-xs font-bold shrink-0">
+                    {(firebaseUser.email || '?').slice(0, 1).toUpperCase()}
+                  </div>
+                )}
+                <div className="min-w-0 flex-1">
+                  {firebaseUser.displayName && (
+                    <div className="text-xs font-bold text-[#2B1D18] truncate">{firebaseUser.displayName}</div>
+                  )}
+                  <div className="text-[11px] text-[#5C4338] truncate">{firebaseUser.email}</div>
+                </div>
+                <span className="text-[11px] font-semibold text-amber-800 shrink-0">
+                  Chờ duyệt
+                </span>
+              </div>
+
+              <div className="mt-4 flex items-center justify-center gap-1.5 text-[11px] text-[#7C655A]">
+                <Loader2 size={12} className="animate-spin" />
+                <span>Đang lắng nghe trạng thái phê duyệt...</span>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleSignOut}
+                className="mt-5 w-full bg-white hover:bg-[#F3EEE5] text-[#4A352D] font-bold text-xs py-2.5 rounded-xl border border-[#DED5C9] transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <LogOut size={14} />
+                <span>Đăng xuất / Đổi tài khoản khác</span>
+              </button>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );

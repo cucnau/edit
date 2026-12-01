@@ -256,7 +256,7 @@ const EditableSegment = React.memo(({
                 const matched = matches[matchIdx++];
                 return (
                     <React.Fragment key={idx}>
-                        <mark className="bg-amber-200 text-amber-950 font-medium px-0.5 rounded shadow-sm">
+                        <mark className="bg-[#F3D598]/70 text-[#2B1D18] font-medium px-0.5 rounded-xs">
                             {matched}
                         </mark>
                         {part}
@@ -276,7 +276,7 @@ const EditableSegment = React.memo(({
                     setIsFocused(true);
                     setTimeout(() => textareaRef.current?.focus(), 20);
                 }}
-                className="w-full bg-transparent border-none p-0 text-[#4E342E] leading-[1.2] m-0 block whitespace-pre-wrap break-words min-h-[1.2em] cursor-text"
+                className="w-full bg-transparent border-none p-0 text-[#2B1D18] leading-[1.25] m-0 block whitespace-pre-wrap break-words min-h-[1.25em] cursor-text"
                 style={{ fontSize: `${fontSize}px`, fontWeight: 400, display: 'block', margin: 0 }}
             >
                 {renderSearchTextHighlight(localText)}
@@ -293,7 +293,7 @@ const EditableSegment = React.memo(({
             onKeyDown={handleKeyDown}
             onBlur={handleBlur}
             onFocus={handleFocus}
-            className="w-full bg-transparent border-none outline-none resize-none overflow-hidden p-0 text-[#4E342E] leading-[1.2] focus:ring-0 m-0 block whitespace-normal min-h-0"
+            className="w-full bg-transparent border-none outline-none resize-none overflow-hidden p-0 text-[#2B1D18] leading-[1.25] focus:ring-0 m-0 block whitespace-normal min-h-0"
             style={{ fontSize: `${fontSize}px`, fontWeight: 400, display: 'block', margin: 0 }}
             rows={1}
             spellCheck={false}
@@ -383,7 +383,7 @@ const EditableRawSegment = React.memo(({
     return (
       <div
         data-raw-container={segmentIndex}
-        className="w-full bg-transparent border-none p-0 text-[#3E2723] font-serif-sc leading-[1.2] m-0 whitespace-normal break-words select-text min-h-[1.2em]"
+        className="w-full bg-transparent border-none p-0 text-[#2B1D18] font-serif-sc leading-[1.25] m-0 whitespace-normal break-words select-text min-h-[1.25em]"
         style={{ fontSize: `${fontSize}px` }}
         title="Quét chọn bôi đen để tra từ (Dùng menu 3 chấm hoặc chuột phải để sửa câu gốc)"
       >
@@ -413,7 +413,7 @@ const EditableRawSegment = React.memo(({
       spellCheck={false}
       autoFocus
       style={{ fontSize: `${fontSize}px` }}
-      className="w-full bg-transparent border border-[#8D6E63]/40 rounded-xs outline-none resize-none overflow-hidden p-0.5 text-[#3E2723] font-serif-sc leading-[1.2] focus:ring-1 focus:ring-[#8D6E63] m-0 block whitespace-normal min-h-0 bg-white/70"
+      className="w-full border border-[#8F5E24]/50 rounded-md outline-none resize-none overflow-hidden p-1 text-[#2B1D18] font-serif-sc leading-[1.25] focus:ring-1 focus:ring-[#8F5E24] m-0 block whitespace-normal min-h-0 bg-[#FFFEFA]"
     />
   );
 });
@@ -498,7 +498,7 @@ const EditableVpSegment = React.memo(({
     return (
       <div
         data-vp-container={segmentIndex}
-        className="w-full bg-transparent border-none p-0 text-[#8D6E63] opacity-75 hover:opacity-100 leading-[1.1] not-italic font-normal m-0 whitespace-normal break-words select-text min-h-[1.1em]"
+        className="w-full bg-transparent border-none p-0 text-[#7C655A] opacity-85 hover:opacity-100 leading-[1.15] not-italic font-normal m-0 whitespace-normal break-words select-text min-h-[1.15em]"
         style={{ fontStyle: 'normal', fontSize: `${fontSize}px` }}
         title="Vietphrase đối chiếu (Dùng menu 3 chấm hoặc chuột phải để sửa)"
       >
@@ -528,7 +528,7 @@ const EditableVpSegment = React.memo(({
       spellCheck={false}
       autoFocus
       style={{ fontStyle: 'normal', fontSize: `${fontSize}px` }}
-      className="w-full bg-transparent border border-[#8D6E63]/40 rounded-xs outline-none resize-none overflow-hidden p-0.5 text-[#8D6E63] opacity-100 leading-[1.1] not-italic font-normal focus:ring-1 focus:ring-[#8D6E63] m-0 block whitespace-normal min-h-0 placeholder:opacity-50 bg-white/70"
+      className="w-full border border-[#8F5E24]/50 rounded-md outline-none resize-none overflow-hidden p-1 text-[#5C4338] opacity-100 leading-[1.15] not-italic font-normal focus:ring-1 focus:ring-[#8F5E24] m-0 block whitespace-normal min-h-0 placeholder:opacity-50 bg-[#FFFEFA]"
     />
   );
 });
@@ -613,7 +613,7 @@ const EditableDeeplSegment = React.memo(({
     return (
       <div
         data-deepl-container={segmentIndex}
-        className="w-full bg-transparent border-none p-0 text-[#A1887F] opacity-60 hover:opacity-100 leading-[1.1] not-italic font-normal m-0 whitespace-normal break-words select-text min-h-[1.1em] mt-0.5"
+        className="w-full bg-transparent border-none p-0 text-[#9C8A80] opacity-75 hover:opacity-100 leading-[1.15] not-italic font-normal m-0 whitespace-normal break-words select-text min-h-[1.15em] mt-0.5"
         style={{ fontStyle: 'normal', fontSize: `${fontSize}px` }}
         title="Tham khảo DeepL (Dùng menu 3 chấm hoặc chuột phải để sửa)"
       >
@@ -643,7 +643,7 @@ const EditableDeeplSegment = React.memo(({
       spellCheck={false}
       autoFocus
       style={{ fontStyle: 'normal', fontSize: `${fontSize}px` }}
-      className="w-full bg-transparent border border-[#8D6E63]/40 rounded-xs outline-none resize-none overflow-hidden p-0.5 text-[#A1887F] opacity-100 leading-[1.1] not-italic font-normal focus:ring-1 focus:ring-[#8D6E63] m-0 block whitespace-normal min-h-0 placeholder:opacity-50 mt-0.5 bg-white/70"
+      className="w-full border border-[#8F5E24]/50 rounded-md outline-none resize-none overflow-hidden p-1 text-[#7C655A] opacity-100 leading-[1.15] not-italic font-normal focus:ring-1 focus:ring-[#8F5E24] m-0 block whitespace-normal min-h-0 placeholder:opacity-50 mt-0.5 bg-[#FFFEFA]"
     />
   );
 });
@@ -679,7 +679,7 @@ const renderHighlightedSourceText = (
         const matched = matches[matchIdx++];
         return (
           <React.Fragment key={idx}>
-            <mark className="bg-amber-200 text-amber-950 font-semibold px-0.5 rounded shadow-sm">
+            <mark className="bg-[#F3D598]/70 text-[#2B1D18] font-semibold px-0.5 rounded-xs">
               {matched}
             </mark>
             {part}
@@ -703,11 +703,11 @@ const renderHighlightedSourceText = (
 
     if (match) {
       if (match.type === 'char') {
-        return <span key={i} data-vocab-item="true" onClick={(e) => onVocabClick(e, match, 'char')} className="border-b border-dashed border-[#5D4037] bg-[#EFEBE9] cursor-pointer hover:bg-[#D7CCC8] transition-colors rounded-sm px-0.5 text-[#3E2723] font-bold leading-none inline-block">{part}</span>;
+        return <span key={i} data-vocab-item="true" onClick={(e) => onVocabClick(e, match, 'char')} className="border-b border-dashed border-[#8F5E24] bg-[#EFE9DE] cursor-pointer hover:bg-[#E3DBD0] transition-colors rounded-xs px-0.5 text-[#2B1D18] font-bold leading-none inline-block">{part}</span>;
       } else if (match.type === 'custom') {
-        return <span key={i} data-vocab-item="true" onClick={(e) => onVocabClick(e, match, 'custom')} className="border-b border-dashed border-[#5D4037] bg-[#EFEBE9] cursor-pointer hover:bg-[#D7CCC8] transition-colors rounded-sm px-0.5 text-[#3E2723] font-bold leading-none inline-block">{part}</span>;
+        return <span key={i} data-vocab-item="true" onClick={(e) => onVocabClick(e, match, 'custom')} className="border-b border-dashed border-[#8F5E24] bg-[#EFE9DE] cursor-pointer hover:bg-[#E3DBD0] transition-colors rounded-xs px-0.5 text-[#2B1D18] font-bold leading-none inline-block">{part}</span>;
       } else if (match.type === 'ai') {
-        return <span key={i} data-vocab-item="true" onClick={(e) => onVocabClick(e, match, 'ai')} className="border-b-2 border-dashed border-[#FBC02D] bg-[#FFF9C4] cursor-pointer hover:bg-[#FFF176] transition-colors rounded-sm px-0.5 text-[#3E2723] font-bold leading-none inline-block shadow-[inset_0_-2px_0_rgba(251,192,45,0.2)]">{part}</span>;
+        return <span key={i} data-vocab-item="true" onClick={(e) => onVocabClick(e, match, 'ai')} className="border-b border-dashed border-[#8F5E24] bg-amber-100/80 cursor-pointer hover:bg-amber-200/80 transition-colors rounded-xs px-0.5 text-[#2B1D18] font-bold leading-none inline-block">{part}</span>;
       }
     }
 
@@ -831,25 +831,25 @@ const SegmentRow = React.memo<SegmentRowProps>(({
         e.preventDefault();
         onOpenRowMenu(idx, e.clientX, e.clientY);
       }}
-      className={`flex flex-col lg:table-row ${isDone ? 'bg-[#EFEBE9]/40 hover:bg-[#D7CCC8]/30' : 'hover:bg-[#F5F5F5]/40'} ${
+      className={`flex flex-col lg:table-row ${isDone ? 'bg-[#F3EFE7]/75 hover:bg-[#EFE9DE]/85' : 'hover:bg-[#FBF9F4]'} ${
         isHighlightedJump
-          ? 'bg-amber-100/80 ring-2 ring-amber-400'
+          ? 'bg-amber-100/80 ring-2 ring-[#8F5E24]/50'
           : isActiveSearchMatch
-            ? 'bg-amber-100/70 border-2 border-amber-400 ring-2 ring-amber-400/50 lg:ring-0 lg:border-none'
+            ? 'bg-amber-100/70 border-2 border-[#8F5E24]/60 ring-2 ring-[#8F5E24]/30 lg:ring-0 lg:border-none'
             : isSearchMatch
               ? 'bg-amber-50/50'
               : ''
-      } transition-colors duration-150 group/row border-b border-[#EFEBE9] lg:border-none pb-2.5 lg:pb-0`}
+      } transition-colors duration-150 group/row border-b border-[#EFE9DE] lg:border-none pb-2.5 lg:pb-0`}
     >
-      <div className={`py-1.5 lg:py-0.5 px-2 align-top lg:border-r border-[#EFEBE9] relative ${isDone ? 'opacity-80' : 'bg-[#FFFDF7]/30'} block lg:table-cell lg:w-[45%] lg:max-w-0`}>
+      <div className={`py-1.5 lg:py-0.5 px-2 align-top lg:border-r border-[#EFE9DE] relative ${isDone ? '' : 'bg-[#FFFEFA]'} block lg:table-cell lg:w-[45%] lg:max-w-0`}>
         <div className="flex flex-col py-0.5">
           {/* Raw text section */}
           <div
-            className="flex items-start font-serif-sc leading-[1.2] text-[#3E2723] m-0 whitespace-normal break-words"
+            className="flex items-start font-serif-sc leading-[1.25] text-[#2B1D18] m-0 whitespace-normal break-words"
             style={{ fontSize: `${rawFontSize}px` }}
           >
             <span
-              className={`w-5 min-w-[20px] flex items-center justify-center lg:justify-start mr-1 select-none shrink-0 font-bold ${isDone ? 'text-[#3E2723]/70 font-black' : 'text-[#A1887F]/40'} mt-0.5`}
+              className={`w-5 min-w-[20px] flex items-center justify-center lg:justify-start mr-1 select-none shrink-0 font-mono tabular-nums ${isDone ? 'text-[#2B6B4F] font-bold' : 'text-[#B5A89F] font-semibold'} mt-0.5`}
               style={{ fontSize: `${indexFontSize}px` }}
             >
               {idx + 1}.
@@ -889,10 +889,10 @@ const SegmentRow = React.memo<SegmentRowProps>(({
           <div className="lg:hidden flex flex-col items-center gap-0.5 w-5 min-w-[20px] mr-1 shrink-0 mt-0.5">
             <button
               onClick={() => onToggleComplete(idx)}
-              className={`w-5 h-5 flex items-center justify-center rounded-full transition-colors shrink-0 ${isDone ? 'text-[#5D4037]' : 'text-[#A1887F]/60 hover:text-[#5D4037]'}`}
+              className={`w-5 h-5 flex items-center justify-center rounded-lg transition-colors shrink-0 ${isDone ? 'text-[#2B6B4F]' : 'text-[#B5A89F] hover:text-[#2B1D18]'}`}
               title={isDone ? "Đã hoàn thành" : "Chưa hoàn thành"}
             >
-              <CheckCircle2 size={14} className={isDone ? "fill-[#D7CCC8]/40" : ""} />
+              <CheckCircle2 size={14} className={isDone ? "fill-emerald-100" : ""} />
             </button>
             <button
               type="button"
@@ -901,7 +901,7 @@ const SegmentRow = React.memo<SegmentRowProps>(({
                 const rect = e.currentTarget.getBoundingClientRect();
                 onOpenRowMenu(idx, Math.max(10, rect.left), rect.bottom + 4);
               }}
-              className="w-5 h-5 flex items-center justify-center rounded-full text-[#8D6E63] hover:text-[#3E2723]"
+              className="w-5 h-5 flex items-center justify-center rounded-lg text-[#7C655A] hover:text-[#2B1D18]"
               title="Tùy chọn hàng"
             >
               <MoreVertical size={13} />
@@ -940,10 +940,10 @@ const SegmentRow = React.memo<SegmentRowProps>(({
             <button
               type="button"
               onClick={() => onToggleComplete(idx)}
-              className={`p-1 rounded-full transition-colors shadow-xs border cursor-pointer ${isDone ? 'opacity-100 bg-[#EFEBE9] border-[#D7CCC8] text-[#5D4037] hover:bg-[#D7CCC8]' : 'opacity-0 group-hover/row:opacity-100 bg-white/90 hover:bg-white text-[#A1887F] hover:text-[#3E2723] border-[#D7CCC8]'}`}
+              className={`p-1 rounded-lg transition-colors shadow-2xs border cursor-pointer ${isDone ? 'opacity-100 bg-emerald-50 border-emerald-200 text-[#2B6B4F] hover:bg-emerald-100' : 'opacity-0 group-hover/row:opacity-100 bg-[#FFFEFA] hover:bg-[#F3EEE5] text-[#9C8A80] hover:text-[#2B1D18] border-[#DED5C9]'}`}
               title={isDone ? "Đã đánh dấu hoàn thành (Click để bỏ)" : "Đánh dấu hoàn thành"}
             >
-              <CheckCircle2 size={isFocusMode ? 14 : 12} className={isDone ? "fill-[#D7CCC8]/40" : ""} />
+              <CheckCircle2 size={isFocusMode ? 14 : 12} className={isDone ? "fill-emerald-100" : ""} />
             </button>
 
             <button
@@ -953,7 +953,7 @@ const SegmentRow = React.memo<SegmentRowProps>(({
                 const rect = e.currentTarget.getBoundingClientRect();
                 onOpenRowMenu(idx, Math.max(10, rect.right - 190), rect.bottom + 4);
               }}
-              className="p-1 rounded-full opacity-0 group-hover/row:opacity-100 bg-white/90 hover:bg-white text-[#8D6E63] hover:text-[#3E2723] border border-[#D7CCC8] transition-colors shadow-xs cursor-pointer"
+              className="p-1 rounded-lg opacity-0 group-hover/row:opacity-100 bg-[#FFFEFA] hover:bg-[#F3EEE5] text-[#7C655A] hover:text-[#2B1D18] border border-[#DED5C9] transition-colors shadow-2xs cursor-pointer"
               title="Tùy chọn hàng (hoặc click chuột phải)"
             >
               <MoreVertical size={isFocusMode ? 13 : 11} />
@@ -963,7 +963,7 @@ const SegmentRow = React.memo<SegmentRowProps>(({
 
         {/* Inline delete confirmation banner */}
         {isConfirmDelete && (
-          <div className="w-full bg-red-50 border border-red-200 text-red-900 px-2.5 py-1.5 rounded-md flex items-center justify-between text-xs my-1 shadow-xs animate-in fade-in">
+          <div className="w-full bg-red-50 border border-red-200 text-red-900 px-2.5 py-1.5 rounded-lg flex items-center justify-between text-xs my-1 shadow-2xs animate-in fade-in">
             <div className="flex items-center gap-1.5">
               <Trash2 size={13} className="text-red-600 shrink-0" />
               <span>Xác nhận xóa <strong>hàng #{idx + 1}</strong>?</span>
@@ -975,14 +975,14 @@ const SegmentRow = React.memo<SegmentRowProps>(({
                   onDeleteSegment(idx);
                   onSetConfirmDeleteIndex(null);
                 }}
-                className="px-2.5 py-0.5 bg-red-600 hover:bg-red-700 text-white rounded font-bold text-[11px] transition-colors shadow-xs"
+                className="px-2.5 py-0.5 bg-red-600 hover:bg-red-700 text-white rounded-md font-semibold text-[11px] transition-colors shadow-2xs"
               >
                 Xóa
               </button>
               <button
                 type="button"
                 onClick={() => onSetConfirmDeleteIndex(null)}
-                className="px-2 py-0.5 bg-white hover:bg-stone-100 text-stone-700 border border-stone-300 rounded text-[11px] transition-colors"
+                className="px-2 py-0.5 bg-[#FFFEFA] hover:bg-[#EFE9DE] text-[#2B1D18] border border-[#DED5C9] rounded-md text-[11px] transition-colors"
               >
                 Hủy
               </button>
@@ -1337,7 +1337,7 @@ const OnlyEditDocument: React.FC<{
         const matched = matches[matchIdx++];
         return (
           <React.Fragment key={idx}>
-            <mark className="bg-amber-200 text-amber-950 font-medium px-0.5 rounded-xs">
+            <mark className="bg-[#F3D598]/70 text-[#2B1D18] font-medium px-0.5 rounded-xs">
               {matched}
             </mark>
             {part}
@@ -1351,22 +1351,22 @@ const OnlyEditDocument: React.FC<{
   const showHighlightPreview = Boolean(findText && hasSearchMatch && !isFocused);
 
   return (
-    <div className="min-h-full bg-[#EFE5D9]/65 py-4 px-2 sm:py-6 sm:px-5 lg:py-8 lg:px-8">
+    <div className="min-h-full bg-[#EFE9DE]/75 py-4 px-2 sm:py-6 sm:px-5 lg:py-8 lg:px-8">
       <div
         onClick={() => {
           if (!isFocused && !showHighlightPreview) {
             editorRef.current?.focus();
           }
         }}
-        className="max-w-[820px] w-full mx-auto bg-white border border-[#D7CCC8] shadow-[0_2px_10px_rgba(62,39,35,0.07)] rounded-sm px-5 py-6 sm:px-12 sm:py-10 min-h-[calc(100vh-11rem)] flex flex-col cursor-text"
+        className="max-w-[820px] w-full mx-auto bg-[#FFFEFA] border border-[#DED5C9] shadow-[0_8px_28px_-12px_rgba(43,29,24,0.12)] rounded-lg px-5 py-6 sm:px-12 sm:py-10 min-h-[calc(100vh-11rem)] flex flex-col cursor-text"
       >
-        <div className="border-b border-[#EFEBE9] pb-3 mb-5 select-none">
+        <div className="border-b border-[#EFE9DE] pb-3.5 mb-5 select-none">
           {chapterTitle && (
-            <h2 className="text-lg sm:text-xl font-bold text-[#3E2723] tracking-tight mb-1">
+            <h2 className="font-editorial text-xl sm:text-2xl font-semibold text-[#2B1D18] tracking-tight mb-1">
               {chapterTitle}
             </h2>
           )}
-          <div className="flex flex-wrap items-center gap-2 text-[11px] text-[#8D6E63] tabular-nums">
+          <div className="flex flex-wrap items-center gap-2 text-[11px] text-[#7C655A] tabular-nums">
             <span>{paragraphCount} đoạn</span>
             <span aria-hidden="true">·</span>
             <span>{wordCount.toLocaleString('vi-VN')} từ</span>
@@ -1379,7 +1379,7 @@ const OnlyEditDocument: React.FC<{
           {!showHighlightPreview && paragraphCount === 0 && !isFocused && (
             <div
               style={{ fontSize: `${fontSize}px` }}
-              className="pointer-events-none absolute top-0 left-0 text-[#BCAAA4] leading-[1.75]"
+              className="pointer-events-none absolute top-0 left-0 text-[#B5A89F] leading-[1.75]"
             >
               Bắt đầu viết hoặc chỉnh sửa nội dung chương như trong Google Docs...
             </div>
@@ -1395,7 +1395,7 @@ const OnlyEditDocument: React.FC<{
                 requestAnimationFrame(() => editorRef.current?.focus());
               }}
               style={{ fontSize: `${fontSize}px` }}
-              className="w-full text-[#3E2723] leading-[1.75] [&>p]:mb-[0.85em] [&>p:last-child]:mb-0 break-words cursor-text"
+              className="w-full text-[#2B1D18] leading-[1.75] [&>p]:mb-[0.85em] [&>p:last-child]:mb-0 break-words cursor-text"
             >
               {paragraphsPreview.map((para, idx) => (
                 <p key={idx}>{renderHighlightedParagraph(para)}</p>
@@ -1414,7 +1414,7 @@ const OnlyEditDocument: React.FC<{
             onFocus={handleFocus}
             onBlur={handleBlur}
             style={{ fontSize: `${fontSize}px` }}
-            className={`${showHighlightPreview ? 'hidden' : 'block'} w-full min-h-[460px] outline-none text-[#3E2723] leading-[1.75] [&>p]:mb-[0.85em] [&>p:last-child]:mb-0 [&>div]:mb-[0.85em] [&>div:last-child]:mb-0 break-words`}
+            className={`${showHighlightPreview ? 'hidden' : 'block'} w-full min-h-[460px] outline-none text-[#2B1D18] leading-[1.75] [&>p]:mb-[0.85em] [&>p:last-child]:mb-0 [&>div]:mb-[0.85em] [&>div:last-child]:mb-0 break-words`}
           />
         </div>
       </div>
@@ -2582,17 +2582,17 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
   }, [currentCharacters, currentCustomTerms, data.vocabulary]);
 
   return (
-    <div className="bg-white flex flex-col h-full overflow-hidden relative border border-[#D7CCC8] rounded-xl shadow-sm">
-      <div className="shrink-0 bg-white">
-          <div className="flex items-center justify-between gap-2 bg-[#EFEBE9] px-2.5 sm:px-3 py-1 border-b border-[#D7CCC8] overflow-x-auto no-scrollbar">
-             <div className="flex items-center bg-[#EFE5D9] p-0.5 rounded-md border border-[#D7CCC8] shrink-0">
+    <div className="bg-[#FFFEFA] flex flex-col h-full overflow-hidden relative border border-[#DED5C9] rounded-xl shadow-[0_4px_20px_-10px_rgba(43,29,24,0.1)]">
+      <div className="shrink-0 bg-[#FFFEFA]">
+          <div className="flex items-center justify-between gap-2 bg-[#EFE9DE] px-2.5 sm:px-3 py-1.5 border-b border-[#DED5C9] overflow-x-auto no-scrollbar">
+             <div className="flex items-center bg-[#E5DEC9]/65 p-0.5 rounded-lg border border-[#DED5C9] shrink-0">
                 <button
                   type="button"
                   onClick={() => setEditorViewMode('table')}
-                  className={`p-1 rounded flex items-center justify-center transition-all cursor-pointer ${
+                  className={`p-1 rounded-md flex items-center justify-center transition-all cursor-pointer ${
                     editorViewMode === 'table'
-                      ? 'bg-white text-[#3E2723] shadow-2xs'
-                      : 'text-[#6D4C41] hover:text-[#3E2723]'
+                      ? 'bg-[#FFFEFA] text-[#2B1D18] shadow-2xs'
+                      : 'text-[#7C655A] hover:text-[#2B1D18]'
                   }`}
                   title="Chế độ Đối chiếu (Raw / Vietphrase / DeepL / Edit)"
                   aria-label="Chế độ Đối chiếu"
@@ -2602,10 +2602,10 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                 <button
                   type="button"
                   onClick={() => setEditorViewMode('only-edit')}
-                  className={`p-1 rounded flex items-center justify-center transition-all cursor-pointer ${
+                  className={`p-1 rounded-md flex items-center justify-center transition-all cursor-pointer ${
                     editorViewMode === 'only-edit'
-                      ? 'bg-white text-[#3E2723] shadow-2xs'
-                      : 'text-[#6D4C41] hover:text-[#3E2723]'
+                      ? 'bg-[#FFFEFA] text-[#2B1D18] shadow-2xs'
+                      : 'text-[#7C655A] hover:text-[#2B1D18]'
                   }`}
                   title="Chế độ Only Edit (Soạn thảo tập trung như Google Docs)"
                   aria-label="Chế độ Only Edit"
@@ -2615,7 +2615,7 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
              </div>
 
              <div
-               className="flex items-center bg-white border border-[#D7CCC8] rounded-md px-0.5 py-0.5 shrink-0"
+               className="flex items-center bg-[#FFFEFA] border border-[#DED5C9] rounded-lg px-0.5 py-0.5 shrink-0"
                title={editorViewMode === 'only-edit' ? 'Chỉnh cỡ chữ ở chế độ Only Edit' : 'Chỉnh cỡ chữ ở bảng Edit'}
              >
                <button
@@ -2629,7 +2629,7 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                    }
                  }}
                  disabled={(editorViewMode === 'only-edit' ? onlyEditFontSize : tableFontSize) <= 12}
-                 className="w-5 h-4 flex items-center justify-center rounded text-[11px] font-bold text-[#5D4037] hover:bg-[#EFEBE9] disabled:opacity-30 cursor-pointer"
+                 className="w-5 h-4 flex items-center justify-center rounded-md text-[11px] font-bold text-[#5C4338] hover:bg-[#EFE9DE] disabled:opacity-30 cursor-pointer"
                  title="Giảm cỡ chữ"
                >
                  -
@@ -2644,7 +2644,7 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                      setTableFontSize(nextSize);
                    }
                  }}
-                 className="bg-transparent text-[#3E2723] text-[10px] font-bold font-mono tabular-nums outline-none cursor-pointer px-1 text-center"
+                 className="bg-transparent text-[#2B1D18] text-[10px] font-bold font-mono tabular-nums outline-none cursor-pointer px-1 text-center"
                  title="Chọn cỡ chữ"
                >
                  {[12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28].map(sz => (
@@ -2662,7 +2662,7 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                    }
                  }}
                  disabled={(editorViewMode === 'only-edit' ? onlyEditFontSize : tableFontSize) >= 28}
-                 className="w-5 h-4 flex items-center justify-center rounded text-[11px] font-bold text-[#5D4037] hover:bg-[#EFEBE9] disabled:opacity-30 cursor-pointer"
+                 className="w-5 h-4 flex items-center justify-center rounded-md text-[11px] font-bold text-[#5C4338] hover:bg-[#EFE9DE] disabled:opacity-30 cursor-pointer"
                  title="Tăng cỡ chữ"
                >
                  +
@@ -2671,12 +2671,12 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
 
              <div className="flex items-center gap-1 shrink-0">
                 {/* Undo / Redo */}
-                <div className="flex items-center gap-0.5 border-r border-[#D7CCC8] pr-1.5 mr-0.5">
+                <div className="flex items-center gap-0.5 border-r border-[#DED5C9] pr-1.5 mr-0.5">
                    <button 
                       onClick={onUndo} onMouseDown={(e) => e.preventDefault()} 
                       disabled={!canUndo} 
                       title="Hoàn tác (Ctrl+Z)"
-                      className="p-1 rounded text-[#5D4037] hover:bg-[#D7CCC8] disabled:opacity-30 disabled:hover:bg-transparent transition-colors"
+                      className="p-1 rounded-lg text-[#5C4338] hover:bg-[#E3DBD0] disabled:opacity-30 disabled:hover:bg-transparent transition-colors"
                    >
                       <Undo2 size={11} />
                    </button>
@@ -2684,7 +2684,7 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                       onClick={onRedo} onMouseDown={(e) => e.preventDefault()} 
                       disabled={!canRedo} 
                       title="Làm lại (Ctrl+Y)"
-                      className="p-1 rounded text-[#5D4037] hover:bg-[#D7CCC8] disabled:opacity-30 disabled:hover:bg-transparent transition-colors"
+                      className="p-1 rounded-lg text-[#5C4338] hover:bg-[#E3DBD0] disabled:opacity-30 disabled:hover:bg-transparent transition-colors"
                    >
                       <Redo2 size={11} />
                    </button>
@@ -2692,29 +2692,29 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
 
                 {/* Khi vào chế độ tập trung: 2 nút kho từ vựng và bảng nvat/xưng hô hiện bên cạnh nút hoàn tác (chỉ hiện icon) */}
                 {isFocusMode && (
-                   <div className="flex items-center gap-1 border-r border-[#D7CCC8] pr-1.5 mr-0.5">
+                   <div className="flex items-center gap-1 border-r border-[#DED5C9] pr-1.5 mr-0.5">
                       <button 
                          type="button"
                          onClick={onOpenDictionary}
                          title="Mở Kho từ vựng (Tra cứu & Thêm từ)"
-                         className="p-1 rounded text-[#5D4037] bg-white border border-[#D7CCC8] hover:bg-[#D7CCC8] hover:text-[#3E2723] transition-all shadow-2xs cursor-pointer"
+                         className="p-1 rounded-lg text-[#5C4338] bg-[#FFFEFA] border border-[#DED5C9] hover:bg-[#F3EEE5] hover:text-[#2B1D18] transition-all shadow-2xs cursor-pointer"
                       >
-                         <BookOpen size={11} className="text-[#8D6E63]" />
+                         <BookOpen size={11} className="text-[#8F5E24]" />
                       </button>
                       <button 
                          type="button"
                          onClick={onOpenWorldInfo}
                          title="Mở Bảng nhân vật & quan hệ xưng hô"
-                         className="p-1 rounded text-[#5D4037] bg-white border border-[#D7CCC8] hover:bg-[#D7CCC8] hover:text-[#3E2723] transition-all shadow-2xs cursor-pointer"
+                         className="p-1 rounded-lg text-[#5C4338] bg-[#FFFEFA] border border-[#DED5C9] hover:bg-[#F3EEE5] hover:text-[#2B1D18] transition-all shadow-2xs cursor-pointer"
                       >
-                         <Users size={11} className="text-[#8D6E63]" />
+                         <Users size={11} className="text-[#8F5E24]" />
                       </button>
                    </div>
                 )}
 
                 {/* Lọc đoạn chưa xong & Nhảy nhanh tới đoạn chưa tick */}
                 {editorViewMode === 'table' && hasSegments && (
-                  <div className="flex items-center gap-1 border-r border-[#D7CCC8] pr-1.5 mr-0.5">
+                  <div className="flex items-center gap-1 border-r border-[#DED5C9] pr-1.5 mr-0.5">
                     <button
                       type="button"
                       onClick={() => setFilterUntickedOnly(prev => !prev)}
@@ -2726,12 +2726,12 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                             : `Chỉ hiện ${untickedIndices.length} đoạn chưa tick`
                       }
                       aria-label="Lọc đoạn chưa tick"
-                      className={`p-1 rounded border flex items-center justify-center transition-colors cursor-pointer ${
+                      className={`p-1 rounded-lg border flex items-center justify-center transition-colors cursor-pointer ${
                         filterUntickedOnly
-                          ? 'bg-[#FFECB3] border-[#FFD54F] text-[#3E2723] shadow-2xs'
+                          ? 'bg-[#F3D598]/45 border-[#8F5E24]/50 text-[#2B1D18] shadow-2xs'
                           : untickedIndices.length === 0
-                            ? 'bg-emerald-50 border-emerald-200 text-emerald-700 hover:bg-emerald-100'
-                            : 'bg-white border-[#D7CCC8] text-[#5D4037] hover:bg-[#D7CCC8]/60'
+                            ? 'bg-emerald-50 border-emerald-200 text-[#2B6B4F] hover:bg-emerald-100'
+                            : 'bg-[#FFFEFA] border-[#DED5C9] text-[#5C4338] hover:bg-[#F3EEE5]'
                       }`}
                     >
                       {untickedIndices.length === 0 ? <CheckCircle2 size={11} /> : <ListFilter size={11} />}
@@ -2747,7 +2747,7 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                           : `Nhảy tới đoạn chưa tick tiếp theo (còn ${untickedIndices.length})`
                       }
                       aria-label="Nhảy tới đoạn chưa tick tiếp theo"
-                      className="p-1 rounded border bg-white border-[#D7CCC8] text-[#5D4037] hover:bg-[#D7CCC8]/60 disabled:opacity-35 disabled:cursor-not-allowed flex items-center justify-center transition-colors cursor-pointer shadow-2xs"
+                      className="p-1 rounded-lg border bg-[#FFFEFA] border-[#DED5C9] text-[#5C4338] hover:bg-[#F3EEE5] disabled:opacity-35 disabled:cursor-not-allowed flex items-center justify-center transition-colors cursor-pointer shadow-2xs"
                     >
                       <ArrowDown size={11} />
                     </button>
@@ -2758,7 +2758,7 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                 <button 
                    onClick={() => setShowSearchReplace(!showSearchReplace)} 
                    title="Tìm kiếm & Thay thế"
-                   className={`p-1 rounded text-[#5D4037] hover:bg-[#D7CCC8] transition-colors mr-1 ${showSearchReplace ? 'bg-[#D7CCC8]' : ''}`}
+                   className={`p-1 rounded-lg border transition-colors mr-0.5 ${showSearchReplace ? 'bg-[#2B1D18] text-[#F3D598] border-[#2B1D18]' : 'bg-[#FFFEFA] border-[#DED5C9] text-[#5C4338] hover:bg-[#F3EEE5]'}`}
                 >
                    <Search size={11} />
                 </button>
@@ -2767,7 +2767,7 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                 <button 
                    onClick={onToggleFocusMode} 
                    title={isFocusMode ? "Hủy tập trung (Hiện 2 bên)" : "Tập trung (Mở rộng tối đa)"}
-                   className={`p-1 rounded border transition-colors shadow-sm mr-1 ${isFocusMode ? 'bg-[#FFECB3] border-[#FFD54F] text-[#3E2723] hover:bg-[#FFE082]' : 'bg-white border-[#D7CCC8] text-[#5D4037] hover:bg-[#D7CCC8]'}`}
+                   className={`p-1 rounded-lg border transition-colors shadow-2xs mr-0.5 ${isFocusMode ? 'bg-[#F3D598]/50 border-[#8F5E24]/50 text-[#2B1D18] hover:bg-[#F3D598]/70' : 'bg-[#FFFEFA] border-[#DED5C9] text-[#5C4338] hover:bg-[#F3EEE5]'}`}
                 >
                    {isFocusMode ? <Minimize2 size={11} /> : <Maximize2 size={11} />}
                 </button>
@@ -2776,25 +2776,25 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                 <button 
                    onClick={() => copyToClipboard(getParallelText(), 'parallel')} 
                    title="Sao chép Đối chiếu (Gốc & Edit)" 
-                   className="p-1 rounded text-[#5D4037] hover:text-[#3E2723] bg-white border border-[#D7CCC8] hover:bg-[#D7CCC8] transition-colors shadow-sm mr-1"
+                   className="p-1 rounded-lg text-[#5C4338] hover:text-[#2B1D18] bg-[#FFFEFA] border border-[#DED5C9] hover:bg-[#F3EEE5] transition-colors shadow-2xs mr-0.5"
                 >
-                   {copiedMode === 'parallel' ? <Check size={11} className="text-green-600 font-bold" /> : <ClipboardList size={11} />}
+                   {copiedMode === 'parallel' ? <Check size={11} className="text-[#2B6B4F] font-bold" /> : <ClipboardList size={11} />}
                 </button>
 
                 {/* Edit only copy button */}
                 <button 
                    onClick={() => copyToClipboard(getNaturalText(), 'all')} 
                    title="Sao chép Edit" 
-                   className="p-1 rounded text-[#8D6E63] hover:text-[#3E2723] bg-white border border-[#D7CCC8] hover:bg-[#D7CCC8] transition-colors shadow-sm mr-1"
+                   className="p-1 rounded-lg text-[#5C4338] hover:text-[#2B1D18] bg-[#FFFEFA] border border-[#DED5C9] hover:bg-[#F3EEE5] transition-colors shadow-2xs mr-0.5"
                 >
-                   {copiedMode === 'all' ? <Check size={11} className="text-green-600 font-bold" /> : <Copy size={11} />}
+                   {copiedMode === 'all' ? <Check size={11} className="text-[#2B6B4F] font-bold" /> : <Copy size={11} />}
                 </button>
 
                 {/* Export to Word button */}
                 <button 
                    onClick={exportToWord} 
                    title="Xuất file Word (.docx)" 
-                   className="p-1 rounded text-[#3E2723] hover:text-white hover:bg-[#5D4037] bg-white border border-[#D7CCC8] hover:bg-[#5D4037] transition-colors shadow-sm mr-1"
+                   className="p-1 rounded-lg text-[#2B1D18] hover:text-[#F3D598] hover:bg-[#2B1D18] bg-[#FFFEFA] border border-[#DED5C9] transition-colors shadow-2xs mr-0.5"
                 >
                    <FileDown size={11} />
                 </button>
@@ -2806,7 +2806,7 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                       onClick={onOpenQuickContext}
                       title="Xem nhanh chương trước (đối chiếu mạch truyện / xưng hô)"
                       aria-label="Xem nhanh chương trước"
-                      className="p-1 rounded text-[#5D4037] hover:text-[#3E2723] bg-white border border-[#D7CCC8] hover:bg-[#D7CCC8] transition-colors shadow-sm mr-1 cursor-pointer"
+                      className="p-1 rounded-lg text-[#5C4338] hover:text-[#2B1D18] bg-[#FFFEFA] border border-[#DED5C9] hover:bg-[#F3EEE5] transition-colors shadow-2xs mr-0.5 cursor-pointer"
                    >
                       <ScrollText size={11} />
                    </button>
@@ -2819,11 +2819,11 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                       onClick={onOpenVersionHistory}
                       title={versionCount > 0 ? `Lịch sử phiên bản chương (${versionCount} mốc đã lưu)` : 'Lịch sử phiên bản chương (Lưu mốc / Khôi phục)'}
                       aria-label="Lịch sử phiên bản chương"
-                      className="relative p-1 rounded text-[#5D4037] hover:text-[#3E2723] bg-white border border-[#D7CCC8] hover:bg-[#D7CCC8] transition-colors shadow-sm mr-1 cursor-pointer"
+                      className="relative p-1 rounded-lg text-[#5C4338] hover:text-[#2B1D18] bg-[#FFFEFA] border border-[#DED5C9] hover:bg-[#F3EEE5] transition-colors shadow-2xs mr-0.5 cursor-pointer"
                    >
                       <History size={11} />
                       {versionCount > 0 && (
-                        <span className="absolute -top-1 -right-1 min-w-[12px] h-[12px] px-0.5 rounded-full bg-[#4E342E] text-[#FFECB3] text-[8px] font-bold leading-[12px] text-center">
+                        <span className="absolute -top-1 -right-1 min-w-[12px] h-[12px] px-0.5 rounded-md bg-[#2B1D18] text-[#F3D598] text-[8px] font-bold font-mono tabular-nums leading-[12px] text-center">
                           {versionCount > 9 ? '9+' : versionCount}
                         </span>
                       )}
@@ -2835,7 +2835,7 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                    <button 
                       onClick={saveToArchive} 
                       title="Lưu vào Kho Lưu trữ Chương" 
-                      className="p-1 rounded text-[#5D4037] hover:text-white hover:bg-[#8D6E63] bg-white border border-[#D7CCC8] hover:bg-[#8D6E63] transition-colors shadow-sm mr-1"
+                      className="p-1 rounded-lg text-[#2B1D18] hover:text-[#F3D598] hover:bg-[#2B1D18] bg-[#FFFEFA] border border-[#DED5C9] transition-colors shadow-2xs"
                    >
                       <BookOpen size={11} />
                    </button>
@@ -2843,66 +2843,66 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
              </div>
           </div>
           {showSearchReplace && (
-             <div className="bg-[#FFFDF7] border-b border-[#D7CCC8] p-2 px-3 flex flex-wrap items-center gap-3 animate-in slide-in-from-top-1 duration-150 shrink-0 select-none">
+             <div className="bg-[#FBF9F4] border-b border-[#DED5C9] p-2.5 px-3 flex flex-wrap items-center gap-3 animate-in slide-in-from-top-1 duration-150 shrink-0 select-none">
                 <div className="flex items-center gap-1.5">
-                   <span className="text-[10px] font-bold text-[#5D4037] uppercase tracking-wide">Tìm:</span>
+                   <span className="text-[10px] font-bold text-[#5C4338] uppercase tracking-wide">Tìm:</span>
                    <input 
                      type="text" 
                      value={findText}
                      onChange={(e) => setFindText(e.target.value)}
                      placeholder="Từ cần tìm..." 
-                     className="bg-white border border-[#D7CCC8] rounded px-2 py-0.5 text-[11px] text-[#3E2723] outline-none focus:border-[#8D6E63] w-36 font-medium"
+                     className="bg-[#FFFEFA] border border-[#DED5C9] rounded-md px-2 py-1 text-[11px] text-[#2B1D18] outline-none focus:border-[#8F5E24] w-36 font-medium"
                    />
                 </div>
                 <div className="flex items-center gap-1.5">
-                   <span className="text-[10px] font-bold text-[#5D4037] uppercase tracking-wide">Thay bằng:</span>
+                   <span className="text-[10px] font-bold text-[#5C4338] uppercase tracking-wide">Thay bằng:</span>
                    <input 
                      type="text" 
                      value={replaceText}
                      onChange={(e) => setReplaceText(e.target.value)}
                      placeholder="Từ thay thế..." 
-                     className="bg-white border border-[#D7CCC8] rounded px-2 py-0.5 text-[11px] text-[#3E2723] outline-none focus:border-[#8D6E63] w-36 font-medium"
+                     className="bg-[#FFFEFA] border border-[#DED5C9] rounded-md px-2 py-1 text-[11px] text-[#2B1D18] outline-none focus:border-[#8F5E24] w-36 font-medium"
                    />
                 </div>
                 <div className="flex items-center gap-1.5">
-                   <label className="flex items-center gap-1 cursor-pointer text-[10px] text-[#5D4037] font-medium select-none">
+                   <label className="flex items-center gap-1 cursor-pointer text-[10px] text-[#5C4338] font-medium select-none">
                       <input 
                         type="checkbox" 
                         checked={matchCase} 
                         onChange={(e) => setMatchCase(e.target.checked)}
-                        className="rounded text-[#5D4037] focus:ring-[#8D6E63] border-[#D7CCC8] h-3 w-3"
+                        className="rounded text-[#2B1D18] focus:ring-[#8F5E24] border-[#DED5C9] h-3 w-3"
                       />
                       <span>Phân biệt hoa thường</span>
                    </label>
                 </div>
                 <div className="flex items-center gap-1.5">
-                   <label className="flex items-center gap-1 cursor-pointer text-[10px] text-[#5D4037] font-medium select-none">
+                   <label className="flex items-center gap-1 cursor-pointer text-[10px] text-[#5C4338] font-medium select-none">
                       <input 
                         type="checkbox" 
                         checked={matchDiacritics} 
                         onChange={(e) => setMatchDiacritics(e.target.checked)}
-                        className="rounded text-[#5D4037] focus:ring-[#8D6E63] border-[#D7CCC8] h-3 w-3"
+                        className="rounded text-[#2B1D18] focus:ring-[#8F5E24] border-[#DED5C9] h-3 w-3"
                       />
                       <span>Khớp dấu</span>
                    </label>
                 </div>
                 {findText && (
-                   <div className="flex items-center gap-1 bg-[#FFF8E1] px-2 py-0.5 rounded border border-[#FFE082]">
-                      <span className="text-[10.5px] font-semibold text-[#8D6E63]">
+                   <div className="flex items-center gap-1 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200">
+                      <span className="text-[10.5px] font-semibold text-[#8F5E24] tabular-nums">
                          Khớp: {matchingSegmentIndices.length > 0 ? `${currentMatchIndex + 1}/${matchingSegmentIndices.length}` : '0'} ({matchCount} từ)
                       </span>
                       {matchingSegmentIndices.length > 0 && (
-                         <div className="flex items-center gap-0.5 border-l border-[#FFE282] pl-1 ml-1">
+                         <div className="flex items-center gap-0.5 border-l border-amber-200 pl-1 ml-1">
                             <button
                                onClick={handlePrevMatch}
-                               className="p-0.5 rounded hover:bg-[#FFE082] text-[#8D6E63] transition-colors"
+                               className="p-0.5 rounded hover:bg-amber-100 text-[#8F5E24] transition-colors"
                                title="Khớp trước đó"
                             >
                                <ChevronLeft size={11} />
                             </button>
                             <button
                                onClick={handleNextMatch}
-                               className="p-0.5 rounded hover:bg-[#FFE082] text-[#8D6E63] transition-colors"
+                               className="p-0.5 rounded hover:bg-amber-100 text-[#8F5E24] transition-colors"
                                title="Khớp tiếp theo"
                             >
                                <ChevronRight size={11} />
@@ -2915,7 +2915,7 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                    <button 
                      onClick={handleReplaceAll}
                      disabled={!findText || matchCount === 0}
-                     className="bg-[#5D4037] hover:bg-[#3E2723] disabled:bg-[#D7CCC8] disabled:cursor-not-allowed text-white text-[10px] font-bold px-2.5 py-0.5 rounded transition-colors shadow-sm"
+                     className="bg-[#2B1D18] hover:bg-[#3B2821] disabled:bg-[#D6CCC0] disabled:cursor-not-allowed text-[#F3D598] disabled:text-white text-[10px] font-semibold px-2.5 py-1 rounded-md transition-colors shadow-2xs"
                    >
                      Thay thế tất cả
                    </button>
@@ -2925,7 +2925,7 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                        setFindText('');
                        setReplaceText('');
                      }}
-                     className="text-[#A1887F] hover:text-[#3E2723] text-[10px] font-medium px-1.5 py-0.5"
+                     className="text-[#7C655A] hover:text-[#2B1D18] text-[10px] font-medium px-1.5 py-1"
                    >
                      Hủy
                    </button>
@@ -2933,14 +2933,14 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
              </div>
           )}
           {editorViewMode === 'table' && hasSegments && (
-             <div className="hidden lg:flex w-full bg-[#EFEBE9] text-[#5D4037] text-[9px] font-bold uppercase tracking-wider shadow-sm border-t border-[#D7CCC8]">
-                 <div className="w-[45%] p-1 border-r border-[#D7CCC8] pl-2">Raw</div>
-                 <div className="w-[55%] p-1 pl-2">Edit</div>
+             <div className="hidden lg:flex w-full bg-[#F3EEE5] text-[#5C4338] text-[9.5px] font-bold uppercase tracking-wider border-t border-[#DED5C9]">
+                 <div className="w-[45%] py-1 px-2 border-r border-[#DED5C9]">Raw</div>
+                 <div className="w-[55%] py-1 px-2">Edit</div>
              </div>
           )}
       </div>
 
-      <div className="flex-1 overflow-y-auto bg-white pb-4">
+      <div className="flex-1 overflow-y-auto bg-[#FFFEFA] pb-4">
         {editorViewMode === 'only-edit' ? (
           <OnlyEditDocument
             segments={data.segments || []}
@@ -2957,22 +2957,22 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
           />
         ) : hasSegments ? (
              filterUntickedOnly && untickedIndices.length === 0 ? (
-               <div className="py-12 px-4 text-center flex flex-col items-center gap-2.5 text-[#5D4037]">
-                 <CheckCircle2 size={24} className="text-emerald-600" />
-                 <div className="text-sm font-bold text-[#3E2723]">
+               <div className="py-12 px-4 text-center flex flex-col items-center gap-2.5 text-[#5C4338]">
+                 <CheckCircle2 size={24} className="text-[#2B6B4F]" />
+                 <div className="text-sm font-semibold text-[#2B1D18]">
                    Đã đánh dấu hoàn thành tất cả {visibleSegmentIndices.length}/{visibleSegmentIndices.length} đoạn!
                  </div>
                  <button
                    type="button"
                    onClick={() => setFilterUntickedOnly(false)}
-                   className="px-3 py-1.5 rounded-lg bg-[#5D4037] hover:bg-[#3E2723] text-white text-xs font-bold transition-colors cursor-pointer"
+                   className="px-3.5 py-1.5 rounded-lg bg-[#2B1D18] hover:bg-[#3B2821] text-[#F3D598] text-xs font-semibold transition-colors cursor-pointer"
                  >
                    Hiện lại toàn bộ bảng
                  </button>
                </div>
              ) : (
              <div className="w-full text-left m-0 p-0 border-none block lg:table lg:table-fixed border-collapse">
-                <div className="divide-y divide-[#EFEBE9] block lg:table-row-group">
+                <div className="divide-y divide-[#EFE9DE] block lg:table-row-group">
                    {processedSegments.map((item) => {
                       if (!item.isVisible) return null;
                       const idx = item.index;
@@ -3019,7 +3019,7 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
              </div>
              )
         ) : (
-             <div className="p-3"><p className="leading-[1.2] text-[#3E2723] whitespace-normal" style={{ fontSize: `${tableFontSize}px` }}>{data.naturalTranslation.trim()}</p></div>
+             <div className="p-3"><p className="leading-[1.25] text-[#2B1D18] whitespace-normal" style={{ fontSize: `${tableFontSize}px` }}>{data.naturalTranslation.trim()}</p></div>
         )}
       </div>
 
@@ -3031,27 +3031,27 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
             top: activeVocab.position.y, 
             transform: activeVocab.side === 'bottom' ? 'translate(-50%, 0)' : 'translate(-50%, -100%)' 
           }} 
-          className="fixed z-50 w-[270px] bg-[#FFFDF7] rounded-xl shadow-[0_10px_30px_rgba(0,0,0,0.25)] border border-[#D7CCC8] animate-in fade-in zoom-in-95 duration-200 overflow-hidden"
+          className="fixed z-50 w-[275px] bg-[#FFFEFA] rounded-xl shadow-[0_14px_34px_rgba(43,29,24,0.22)] border border-[#DED5C9] animate-in fade-in zoom-in-95 duration-200 overflow-hidden"
         >
             {activeVocab.side === 'bottom' ? (
-                <div className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-[#FFFDF7] border-l border-t border-[#D7CCC8] rotate-45"></div>
+                <div className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-[#FFFEFA] border-l border-t border-[#DED5C9] rotate-45"></div>
             ) : (
-                <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-[#FFFDF7] border-r border-b border-[#D7CCC8] rotate-45"></div>
+                <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-[#FFFEFA] border-r border-b border-[#DED5C9] rotate-45"></div>
             )}
             <div className="p-3">
                 {/* Header */}
-                <div className="flex justify-between items-start mb-2 pb-1.5 border-b border-[#EFEBE9]">
+                <div className="flex justify-between items-start mb-2 pb-1.5 border-b border-[#EFE9DE]">
                     <div>
-                        <h3 className="text-base font-serif-sc font-bold text-[#3E2723] leading-none mb-1 flex items-center gap-1.5">
-                            {activeVocab.type === 'char' && <Users size={12} className="text-[#8D6E63]" />}
+                        <h3 className="text-base font-serif-sc font-bold text-[#2B1D18] leading-none mb-1 flex items-center gap-1.5">
+                            {activeVocab.type === 'char' && <Users size={12} className="text-[#8F5E24]" />}
                             {activeVocab.item.term}
                         </h3>
                         <div className="flex items-center gap-1">
-                            <span className="bg-[#EFEBE9] text-[#5D4037] px-1 py-0.5 rounded text-[8px] font-mono border border-[#D7CCC8]">
+                            <span className="bg-[#EFE9DE] text-[#5C4338] px-1.5 py-0.5 rounded text-[8.5px] font-mono border border-[#DED5C9]">
                                 {activeVocab.type === 'char' ? 'Nhân vật' : activeVocab.type === 'custom' ? 'Từ điển riêng' : activeVocab.item.pinyin || 'Gợi ý AI'}
                             </span>
                             {activeVocab.item.hanViet && activeVocab.type === 'ai' && (
-                              <span className="text-[10px] text-[#8D6E63] font-medium ml-1">
+                              <span className="text-[10px] text-[#7C655A] font-medium ml-1">
                                 {activeVocab.item.hanViet}
                               </span>
                             )}
@@ -3062,7 +3062,7 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                             <>
                             <button 
                                 onClick={() => setIsEditingVocabPopup(true)} 
-                                className="text-[#5D4037] hover:text-[#3E2723] px-1.5 py-0.5 rounded hover:bg-[#EFEBE9] transition-colors flex items-center gap-1 text-[10px] font-bold border border-[#D7CCC8]/60 bg-white shadow-2xs"
+                                className="text-[#5C4338] hover:text-[#2B1D18] px-1.5 py-0.5 rounded-md hover:bg-[#EFE9DE] transition-colors flex items-center gap-1 text-[10px] font-semibold border border-[#DED5C9] bg-[#FFFEFA]"
                                 title="Sửa từ này"
                             >
                                 <Pencil size={11} />
@@ -3070,7 +3070,7 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                             </button>
                             <button 
                                 onClick={() => handleDeleteVocabFromPopup(activeVocab)} 
-                                className="text-red-700 hover:text-red-800 px-1.5 py-0.5 rounded hover:bg-red-50 transition-colors flex items-center gap-1 text-[10px] font-bold border border-red-200 bg-white shadow-2xs"
+                                className="text-red-700 hover:text-red-800 px-1.5 py-0.5 rounded-md hover:bg-red-50 transition-colors flex items-center gap-1 text-[10px] font-semibold border border-red-200 bg-[#FFFEFA]"
                                 title="Xóa từ này"
                             >
                                 <Trash2 size={11} />
@@ -3080,7 +3080,7 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                         )}
                         <button 
                             onClick={() => { setActiveVocab(null); setIsEditingVocabPopup(false); }} 
-                            className="text-[#A1887F] hover:text-[#3E2723] p-1 rounded-full hover:bg-[#EFEBE9]"
+                            className="text-[#7C655A] hover:text-[#2B1D18] p-1 rounded-lg hover:bg-[#EFE9DE]"
                         >
                             <X size={12} />
                         </button>
@@ -3090,61 +3090,61 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                 {/* Content Body */}
                 {isEditingVocabPopup && (activeVocab.type === 'custom' || activeVocab.type === 'char') ? (
                     <div className="space-y-2">
-                        <div className="text-[10px] font-bold text-[#5D4037] uppercase tracking-wider flex items-center gap-1">
+                        <div className="text-[10px] font-bold text-[#5C4338] uppercase tracking-wider flex items-center gap-1">
                             <Pencil size={10} /> Chỉnh sửa {activeVocab.type === 'char' ? 'nhân vật' : 'từ vựng'}
                         </div>
                         {activeVocab.type === 'custom' ? (
                             <>
                                 <div>
-                                    <label className="block text-[8px] font-bold text-[#8D6E63] uppercase mb-0.5">Nghĩa / Tiếng Việt</label>
+                                    <label className="block text-[8px] font-bold text-[#7C655A] uppercase mb-0.5">Nghĩa / Tiếng Việt</label>
                                     <input 
                                         type="text" 
                                         value={popupMeaningInput} 
                                         onChange={(e) => setPopupMeaningInput(e.target.value)}
-                                        className="w-full bg-white border border-[#D7CCC8] rounded px-1.5 py-1 text-xs text-[#3E2723] font-bold outline-none focus:border-[#8D6E63]" 
+                                        className="w-full bg-[#FBF9F4] border border-[#DED5C9] rounded-md px-2 py-1 text-xs text-[#2B1D18] font-bold outline-none focus:border-[#8F5E24]" 
                                         autoFocus
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-[8px] font-bold text-[#8D6E63] uppercase mb-0.5">Phân loại</label>
+                                    <label className="block text-[8px] font-bold text-[#7C655A] uppercase mb-0.5">Phân loại</label>
                                     <input 
                                         type="text" 
                                         placeholder="VD: Vật phẩm, Địa danh..." 
                                         value={popupCategoryInput} 
                                         onChange={(e) => setPopupCategoryInput(e.target.value)}
-                                        className="w-full bg-white border border-[#D7CCC8] rounded px-1.5 py-1 text-xs text-[#3E2723] outline-none focus:border-[#8D6E63]" 
+                                        className="w-full bg-[#FBF9F4] border border-[#DED5C9] rounded-md px-2 py-1 text-xs text-[#2B1D18] outline-none focus:border-[#8F5E24]" 
                                     />
                                 </div>
                             </>
                         ) : (
                             <>
                                 <div>
-                                    <label className="block text-[8px] font-bold text-[#8D6E63] uppercase mb-0.5">Tên Việt hiển thị</label>
+                                    <label className="block text-[8px] font-bold text-[#7C655A] uppercase mb-0.5">Tên Việt hiển thị</label>
                                     <input 
                                         type="text" 
                                         value={popupMeaningInput} 
                                         onChange={(e) => setPopupMeaningInput(e.target.value)}
-                                        className="w-full bg-white border border-[#D7CCC8] rounded px-1.5 py-1 text-xs text-[#3E2723] font-bold outline-none focus:border-[#8D6E63]" 
+                                        className="w-full bg-[#FBF9F4] border border-[#DED5C9] rounded-md px-2 py-1 text-xs text-[#2B1D18] font-bold outline-none focus:border-[#8F5E24]" 
                                         autoFocus
                                     />
                                 </div>
                                 <div className="grid grid-cols-2 gap-1.5">
                                     <div>
-                                        <label className="block text-[8px] font-bold text-[#8D6E63] uppercase mb-0.5">Xưng hô (ngôi 3)</label>
+                                        <label className="block text-[8px] font-bold text-[#7C655A] uppercase mb-0.5">Xưng hô (ngôi 3)</label>
                                         <input 
                                             type="text" 
                                             value={popupPronounsInput} 
                                             onChange={(e) => setPopupPronounsInput(e.target.value)}
-                                            className="w-full bg-white border border-[#D7CCC8] rounded px-1.5 py-1 text-xs text-[#3E2723] outline-none focus:border-[#8D6E63]" 
+                                            className="w-full bg-[#FBF9F4] border border-[#DED5C9] rounded-md px-2 py-1 text-xs text-[#2B1D18] outline-none focus:border-[#8F5E24]" 
                                         />
                                     </div>
                                     <div>
-                                        <label className="block text-[8px] font-bold text-[#8D6E63] uppercase mb-0.5">Mô tả</label>
+                                        <label className="block text-[8px] font-bold text-[#7C655A] uppercase mb-0.5">Mô tả</label>
                                         <input 
                                             type="text" 
                                             value={popupDescInput} 
                                             onChange={(e) => setPopupDescInput(e.target.value)}
-                                            className="w-full bg-white border border-[#D7CCC8] rounded px-1.5 py-1 text-xs text-[#3E2723] outline-none focus:border-[#8D6E63]" 
+                                            className="w-full bg-[#FBF9F4] border border-[#DED5C9] rounded-md px-2 py-1 text-xs text-[#2B1D18] outline-none focus:border-[#8F5E24]" 
                                         />
                                     </div>
                                 </div>
@@ -3154,7 +3154,7 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                             <button 
                                 type="button"
                                 onClick={() => handleDeleteVocabFromPopup(activeVocab)}
-                                className="px-2 py-1 bg-red-100 text-red-700 hover:bg-red-200 rounded text-[10px] font-bold flex items-center gap-0.5"
+                                className="px-2 py-1 bg-red-50 text-red-700 hover:bg-red-100 rounded-md border border-red-200 text-[10px] font-semibold flex items-center gap-0.5"
                             >
                                 <Trash2 size={10} /> Xóa
                             </button>
@@ -3162,14 +3162,14 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                                 <button 
                                     type="button"
                                     onClick={() => setIsEditingVocabPopup(false)} 
-                                    className="px-2 py-1 bg-[#EFEBE9] text-[#5D4037] hover:bg-[#D7CCC8] rounded text-[10px] font-bold"
+                                    className="px-2 py-1 bg-[#EFE9DE] text-[#5C4338] hover:bg-[#E3DBD0] rounded-md text-[10px] font-semibold"
                                 >
                                     Hủy
                                 </button>
                                 <button 
                                     type="button"
                                     onClick={() => handleSaveEditVocabPopup(activeVocab)} 
-                                    className="px-2 py-1 bg-[#5D4037] text-white hover:bg-[#3E2723] rounded text-[10px] font-bold"
+                                    className="px-2.5 py-1 bg-[#2B1D18] text-[#F3D598] hover:bg-[#3B2821] rounded-md text-[10px] font-semibold"
                                 >
                                     Lưu
                                 </button>
@@ -3178,28 +3178,28 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                     </div>
                 ) : (
                     <div className="space-y-1.5">
-                        <div className="flex justify-between items-baseline border-b border-[#EFEBE9] pb-0.5">
-                            <span className="text-[7px] font-bold text-[#8D6E63] uppercase tracking-wider">
+                        <div className="flex justify-between items-baseline border-b border-[#EFE9DE] pb-0.5">
+                            <span className="text-[8px] font-bold text-[#7C655A] uppercase tracking-wider">
                                 {activeVocab.type === 'char' ? 'Tên Việt' : 'Hán Việt'}
                             </span>
-                            <span className="text-xs text-[#3E2723] font-medium">
+                            <span className="text-xs text-[#2B1D18] font-medium">
                                 {activeVocab.item.hanViet}
                             </span>
                         </div>
                         <div>
-                            <div className="text-[7px] font-bold text-[#8D6E63] uppercase tracking-wider mb-0.5">
+                            <div className="text-[8px] font-bold text-[#7C655A] uppercase tracking-wider mb-0.5">
                                 {activeVocab.type === 'char' ? 'Tên hiển thị' : 'Nghĩa'}
                             </div>
-                            <div className="text-xs font-bold text-[#3E2723] bg-[#FFF8E1] p-1 rounded border-l-2 border-[#5D4037]">
+                            <div className="text-xs font-bold text-[#2B1D18] bg-[#F6F2EA] px-2 py-1 rounded-md border border-[#E3DBD0]">
                                 {activeVocab.item.meaning}
                             </div>
                         </div>
                         {activeVocab.item.explanation && (
                             <div>
-                                <div className="text-[7px] font-bold text-[#8D6E63] uppercase tracking-wider mb-0.5 flex items-center gap-1">
+                                <div className="text-[8px] font-bold text-[#7C655A] uppercase tracking-wider mb-0.5 flex items-center gap-1">
                                     <Info size={8} /> Chi tiết
                                 </div>
-                                <div className="text-[10px] text-[#5D4037] italic leading-tight bg-white border border-[#EFEBE9] p-1 rounded">
+                                <div className="text-[10.5px] text-[#5C4338] italic leading-tight bg-[#FFFEFA] border border-[#EFE9DE] p-1.5 rounded-md">
                                     {activeVocab.item.explanation}
                                 </div>
                             </div>
@@ -3207,20 +3207,20 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
 
                         {/* Nút Thêm Nhanh dành cho Từ AI (Chưa có trong kho từ vựng) */}
                         {activeVocab.type === 'ai' && (
-                            <div className="pt-2 border-t border-[#EFEBE9] space-y-1">
-                                <div className="text-[8px] font-bold text-[#8D6E63] uppercase tracking-wider">Thêm nhanh vào kho:</div>
-                                <div className="grid grid-cols-2 gap-1">
+                            <div className="pt-2 border-t border-[#EFE9DE] space-y-1">
+                                <div className="text-[8.5px] font-bold text-[#7C655A] uppercase tracking-wider">Thêm nhanh vào kho:</div>
+                                <div className="grid grid-cols-2 gap-1.5">
                                     <button
                                         type="button"
                                         onClick={() => handleQuickAddAiVocab(activeVocab.item, 'term')}
-                                        className="px-2 py-1.5 bg-[#5D4037] text-white hover:bg-[#3E2723] rounded text-[10px] font-bold flex items-center justify-center gap-1 shadow-2xs transition-colors cursor-pointer"
+                                        className="px-2 py-1.5 bg-[#2B1D18] text-[#F3D598] hover:bg-[#3B2821] rounded-lg text-[10px] font-semibold flex items-center justify-center gap-1 shadow-2xs transition-colors cursor-pointer"
                                     >
                                         <Plus size={11} /> + Từ vựng
                                     </button>
                                     <button
                                         type="button"
                                         onClick={() => handleQuickAddAiVocab(activeVocab.item, 'char')}
-                                        className="px-2 py-1.5 bg-[#8D6E63] text-white hover:bg-[#5D4037] rounded text-[10px] font-bold flex items-center justify-center gap-1 shadow-2xs transition-colors cursor-pointer"
+                                        className="px-2 py-1.5 bg-[#EFE9DE] text-[#2B1D18] hover:bg-[#E3DBD0] border border-[#DED5C9] rounded-lg text-[10px] font-semibold flex items-center justify-center gap-1 shadow-2xs transition-colors cursor-pointer"
                                     >
                                         <UserPlus size={11} /> + Nhân vật
                                     </button>
@@ -3235,23 +3235,23 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
       )}
 
       {showNamingModal && createPortal(
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 backdrop-blur-xs p-4 animate-in fade-in duration-200">
-          <div className="bg-[#FFFDF7] border border-[#D7CCC8] rounded-xl shadow-[0_20px_50px_rgba(62,39,35,0.3)] w-full max-w-md overflow-hidden animate-in zoom-in-95 duration-200">
-            <div className="bg-[#EFEBE9] px-4 py-3 border-b border-[#D7CCC8] flex items-center justify-between">
-              <span className="text-xs font-bold text-[#3E2723] uppercase tracking-wider flex items-center gap-1.5">
-                <FileDown size={14} className="text-[#8D6E63]" />
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#1B110D]/55 backdrop-blur-xs p-4 animate-in fade-in duration-200">
+          <div className="bg-[#FFFEFA] border border-[#DED5C9] rounded-2xl shadow-[0_24px_60px_-15px_rgba(27,17,13,0.45)] w-full max-w-md overflow-hidden animate-in zoom-in-95 duration-200">
+            <div className="bg-[#2B1D18] px-5 py-3.5 flex items-center justify-between">
+              <span className="font-editorial text-base font-semibold text-[#FBF6EC] flex items-center gap-2">
+                <FileDown size={15} className="text-[#F3D598]" />
                 <span>Đặt tên file Word</span>
               </span>
               <button 
                 onClick={() => setShowNamingModal(false)}
-                className="text-[#A1887F] hover:text-[#3E2723] p-1 rounded-full hover:bg-[#D7CCC8]/30 transition-colors"
+                className="text-[#E5DBD2] hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition-colors"
               >
                 <X size={16} />
               </button>
             </div>
             
             <div className="p-5">
-              <label className="block text-[11px] font-bold text-[#8D6E63] uppercase tracking-wider mb-2">
+              <label className="block text-[11px] font-semibold text-[#5C4338] uppercase tracking-wider mb-2">
                 Tên file (hệ thống sẽ tự động thêm .doc):
               </label>
               <input
@@ -3259,7 +3259,7 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                 value={exportFileName}
                 onChange={(e) => setExportFileName(e.target.value)}
                 placeholder="VD: chuong_153_doi_chieu"
-                className="w-full bg-white border border-[#D7CCC8] rounded px-3 py-2 text-[#3E2723] text-sm outline-none focus:border-[#8D6E63] focus:ring-1 focus:ring-[#8D6E63] transition-all font-medium"
+                className="w-full bg-[#FBF9F4] border border-[#DED5C9] rounded-lg px-3 py-2 text-[#2B1D18] text-sm outline-none focus:border-[#8F5E24] focus:ring-1 focus:ring-[#8F5E24] transition-all font-medium"
                 autoFocus
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') {
@@ -3267,21 +3267,21 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                   }
                 }}
               />
-              <p className="text-[10px] text-[#A1887F] mt-2 italic">
+              <p className="text-[11px] text-[#7C655A] mt-2">
                 Bảng sẽ xuất ra Word gồm 4 cột đối chiếu: Raw, Vietphrase, DeepL và Edit.
               </p>
             </div>
             
-            <div className="bg-[#F5F2F0] px-5 py-3 border-t border-[#D7CCC8] flex justify-end gap-2">
+            <div className="bg-[#F6F2EA] px-5 py-3 border-t border-[#E3DBD0] flex justify-end gap-2">
               <button
                 onClick={() => setShowNamingModal(false)}
-                className="px-3.5 py-1.5 rounded text-xs font-bold text-[#5D4037] hover:bg-[#D7CCC8]/30 transition-all border border-transparent"
+                className="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-[#5C4338] hover:bg-[#EFE9DE] transition-all"
               >
                 Hủy
               </button>
               <button
                 onClick={handleConfirmExport}
-                className="px-4 py-1.5 rounded bg-[#5D4037] hover:bg-[#3E2723] text-white text-xs font-bold transition-all shadow-sm"
+                className="px-4 py-1.5 rounded-lg bg-[#2B1D18] hover:bg-[#3B2821] text-[#F3D598] text-xs font-semibold transition-all shadow-2xs"
               >
                 Xuất file
               </button>
@@ -3292,30 +3292,30 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
       )}
 
       {showSaveArchiveModal && createPortal(
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#3E2723]/60 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="bg-[#FFFDF7] rounded-xl border border-[#D7CCC8] shadow-2xl w-full max-w-md overflow-hidden transform animate-in zoom-in-95 duration-150">
-            <div className="px-5 py-4 border-b border-[#D7CCC8] bg-[#EFE5D9] flex justify-between items-center">
-              <div className="flex items-center gap-2 text-[#3E2723] font-bold text-sm">
-                <BookOpen size={16} />
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1B110D]/55 backdrop-blur-xs animate-in fade-in duration-200">
+          <div className="bg-[#FFFEFA] rounded-2xl border border-[#DED5C9] shadow-[0_24px_60px_-15px_rgba(27,17,13,0.45)] w-full max-w-md overflow-hidden transform animate-in zoom-in-95 duration-150">
+            <div className="px-5 py-3.5 bg-[#2B1D18] flex justify-between items-center">
+              <div className="flex items-center gap-2 text-[#FBF6EC] font-editorial font-semibold text-base">
+                <BookOpen size={16} className="text-[#F3D598]" />
                 <span>Lưu chương vào kho lưu trữ</span>
               </div>
-              <button onClick={() => setShowSaveArchiveModal(false)} className="text-[#A1887F] hover:text-[#3E2723] p-1 rounded-full transition-colors">
+              <button onClick={() => setShowSaveArchiveModal(false)} className="text-[#E5DBD2] hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition-colors">
                 <X size={16} />
               </button>
             </div>
             
             <div className="p-5">
-              <label className="block text-xs font-bold text-[#5D4037] mb-2 uppercase tracking-wide">Tên chương để lưu trữ</label>
+              <label className="block text-[11px] font-semibold text-[#5C4338] mb-2 uppercase tracking-wider">Tên chương để lưu trữ</label>
               <input
                 type="text"
                 value={archiveChapterName}
                 onChange={(e) => setArchiveChapterName(e.target.value)}
                 placeholder="VD: Chương 123: Tiêu đề chương"
-                className={`w-full bg-white border ${
+                className={`w-full bg-[#FBF9F4] border ${
                   isDuplicateChapterName 
                     ? 'border-red-500 focus:border-red-500 focus:ring-1 focus:ring-red-500 text-red-900 bg-red-50/20' 
-                    : 'border-[#D7CCC8] focus:border-[#8D6E63] focus:ring-1 focus:ring-[#8D6E63] text-[#3E2723]'
-                } rounded px-3 py-2 text-sm outline-none transition-all font-medium`}
+                    : 'border-[#DED5C9] focus:border-[#8F5E24] focus:ring-1 focus:ring-[#8F5E24] text-[#2B1D18]'
+                } rounded-lg px-3 py-2 text-sm outline-none transition-all font-medium`}
                 autoFocus
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') {
@@ -3324,30 +3324,29 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                 }}
               />
               {isDuplicateChapterName && (
-                <p className="text-xs text-red-600 font-bold mt-2 flex items-center gap-1.5 animate-in fade-in">
-                  <span>⚠️</span>
+                <p className="text-xs text-red-600 font-semibold mt-2 flex items-center gap-1.5 animate-in fade-in">
                   <span>Không được đặt trùng tên chương đã có! Tên chương này đã tồn tại trong kho chương.</span>
                 </p>
               )}
-              <p className="text-[10px] text-[#A1887F] mt-2 italic">
+              <p className="text-[11px] text-[#7C655A] mt-2">
                 Chương sẽ được lưu trữ cục bộ để tích lũy. Khi cần có thể tải ZIP toàn bộ hoặc khôi phục để sửa tiếp.
               </p>
             </div>
             
-            <div className="bg-[#F5F2F0] px-5 py-3 border-t border-[#D7CCC8] flex justify-end gap-2">
+            <div className="bg-[#F6F2EA] px-5 py-3 border-t border-[#E3DBD0] flex justify-end gap-2">
               <button
                 onClick={() => setShowSaveArchiveModal(false)}
-                className="px-3.5 py-1.5 rounded text-xs font-bold text-[#5D4037] hover:bg-[#D7CCC8]/30 transition-all border border-transparent"
+                className="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-[#5C4338] hover:bg-[#EFE9DE] transition-all"
               >
                 Hủy
               </button>
               <button
                 onClick={handleConfirmSaveArchive}
                 disabled={isDuplicateChapterName || !archiveChapterName.trim()}
-                className={`px-4 py-1.5 rounded text-white text-xs font-bold transition-all shadow-sm ${
+                className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition-all shadow-2xs ${
                   isDuplicateChapterName || !archiveChapterName.trim()
-                    ? 'bg-gray-400 cursor-not-allowed opacity-60'
-                    : 'bg-[#5D4037] hover:bg-[#3E2723]'
+                    ? 'bg-[#D6CCC0] text-white cursor-not-allowed'
+                    : 'bg-[#2B1D18] hover:bg-[#3B2821] text-[#F3D598]'
                 }`}
               >
                 Lưu Chương
@@ -3360,7 +3359,7 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
 
       {selectionPopup && createPortal(
         <div 
-          className="fixed z-[95] selection-popup-container bg-[#FFFDF7] rounded-xl shadow-[0_12px_40px_rgba(62,39,35,0.25)] border border-[#D7CCC8] animate-in fade-in zoom-in-95 duration-150 overflow-hidden flex flex-col"
+          className="fixed z-[95] selection-popup-container bg-[#FFFEFA] rounded-xl shadow-[0_14px_40px_rgba(43,29,24,0.22)] border border-[#DED5C9] animate-in fade-in zoom-in-95 duration-150 overflow-hidden flex flex-col"
           style={{ 
             left: `${popupCoords.left}px`, 
             top: `${popupCoords.top}px`, 
@@ -3369,14 +3368,13 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
           }}
         >
           {/* Header */}
-          <div className="bg-[#EFEBE9]/60 px-3.5 py-2 border-b border-[#D7CCC8]/80 flex justify-between items-center shrink-0">
-            <span className="text-[10px] font-bold text-[#5D4037] uppercase tracking-wider flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#8D6E63]"></span>
+          <div className="bg-[#EFE9DE] px-3.5 py-2 border-b border-[#DED5C9] flex justify-between items-center shrink-0">
+            <span className="text-[10px] font-bold text-[#5C4338] uppercase tracking-wider">
               Tra cứu & Thêm nhanh
             </span>
             <button 
               onClick={() => setSelectionPopup(null)} 
-              className="text-[#A1887F] hover:text-[#3E2723] p-1 rounded-full hover:bg-[#D7CCC8]/30 transition-colors"
+              className="text-[#7C655A] hover:text-[#2B1D18] p-1 rounded-lg hover:bg-[#E3DBD0] transition-colors"
             >
               <X size={12} />
             </button>
@@ -3387,34 +3385,31 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
               <>
                 <div className="space-y-2">
                   <div>
-                    <div className="text-[9px] font-bold text-[#8D6E63] uppercase tracking-wider mb-0.5">Cụm từ chọn</div>
-                    <div className="text-sm font-serif-sc font-bold text-[#3E2723] bg-[#EFEBE9]/20 border border-[#EFEBE9] px-2 py-1 rounded leading-snug">
+                    <div className="text-[9px] font-bold text-[#7C655A] uppercase tracking-wider mb-0.5">Cụm từ chọn</div>
+                    <div className="text-sm font-serif-sc font-bold text-[#2B1D18] bg-[#F6F2EA] border border-[#E3DBD0] px-2.5 py-1 rounded-md leading-snug">
                       {selectionPopup.text}
                     </div>
                   </div>
 
                   <div>
-                    <div className="text-[9px] font-bold text-[#8D6E63] uppercase tracking-wider mb-0.5">Nghĩa Vietphrase</div>
-                    <div className="text-xs font-bold text-[#5D4037] bg-[#FFF8E1] px-2 py-1 rounded border-l-4 border-[#8D6E63] leading-snug shadow-[inset_0_-1px_0_rgba(141,110,99,0.1)]">
-                      {selectionPopup.vietphrase || <span className="opacity-40 not-italic font-normal text-[10px]">Không có trong từ điển thô</span>}
+                    <div className="text-[9px] font-bold text-[#7C655A] uppercase tracking-wider mb-0.5">Nghĩa Vietphrase</div>
+                    <div className="text-xs font-semibold text-[#2B1D18] bg-[#FBF9F4] px-2.5 py-1.5 rounded-md border border-[#E3DBD0] leading-snug">
+                      {selectionPopup.vietphrase || <span className="opacity-45 not-italic font-normal text-[10px]">Không có trong từ điển thô</span>}
                     </div>
                   </div>
 
                   {/* Nghĩa Lạc Việt */}
                   <div>
-                    <div className="text-[9px] font-bold text-emerald-800 uppercase tracking-wider mb-0.5 flex items-center justify-between">
-                      <span className="flex items-center gap-1">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
-                        Nghĩa Lạc Việt
-                      </span>
+                    <div className="text-[9px] font-bold text-[#2B6B4F] uppercase tracking-wider mb-0.5 flex items-center justify-between">
+                      <span>Nghĩa Lạc Việt</span>
                       {selectionPopup.lacviet?.found && (
-                        <span className="text-[8.5px] font-normal text-emerald-700/80">
+                        <span className="text-[8.5px] font-normal text-[#2B6B4F]/80">
                           {selectionPopup.lacviet.charByChar && selectionPopup.lacviet.charByChar.length > 0 ? 'Từng chữ' : 'Cụm từ'}
                         </span>
                       )}
                     </div>
                     {selectionPopup.lacviet?.found ? (
-                      <div className="text-xs text-[#1B5E20] bg-emerald-50/80 border border-emerald-200/80 rounded p-1.5 space-y-1.5 max-h-52 overflow-y-auto">
+                      <div className="text-xs text-[#1B5E20] bg-emerald-50/75 border border-emerald-200/80 rounded-md p-1.5 space-y-1.5 max-h-52 overflow-y-auto">
                         {selectionPopup.lacviet.charByChar && selectionPopup.lacviet.charByChar.length > 0 ? (
                           <div className="space-y-1.5">
                             {selectionPopup.lacviet.charByChar.map((cItem, cIdx) => (
@@ -3431,7 +3426,7 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                                 <span className="font-bold font-serif-sc text-emerald-950 bg-emerald-200/70 px-1 py-0.5 rounded text-[11px] shrink-0 mt-0.5">
                                   {cItem.char}
                                 </span>
-                                <span className="text-[#2E7D32] break-words whitespace-pre-line leading-relaxed">
+                                <span className="text-[#2B6B4F] break-words whitespace-pre-line leading-relaxed">
                                   {formatDictionaryDefinition(cItem.meaning)}
                                 </span>
                               </div>
@@ -3452,24 +3447,24 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                         )}
                       </div>
                     ) : (
-                      <div className="text-[10px] text-[#8D6E63] opacity-60 bg-[#EFEBE9]/30 px-2 py-1 rounded border border-[#EFEBE9] leading-snug">
+                      <div className="text-[10px] text-[#7C655A] opacity-70 bg-[#F6F2EA] px-2 py-1 rounded-md border border-[#E3DBD0] leading-snug">
                         Chưa có trong từ điển Lạc Việt
                       </div>
                     )}
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2 pt-1 border-t border-[#EFEBE9]">
+                <div className="grid grid-cols-2 gap-2 pt-1 border-t border-[#EFE9DE]">
                   <button
                     onClick={() => {
                       setSelectionPopup(prev => prev ? { ...prev, type: 'vocab' } : null);
                       const initialMeaning = selectionPopup.vietphrase || (selectionPopup.lacviet?.found ? cleanMeaningForVocab(selectionPopup.lacviet.meaning) : '');
                       setVocabMeaning(initialMeaning);
                     }}
-                    className="flex flex-col items-center justify-center p-1.5 rounded-lg bg-white border border-[#D7CCC8] hover:border-[#8D6E63] hover:bg-[#FFFDF7] text-center transition-all group/btn"
+                    className="flex flex-col items-center justify-center p-1.5 rounded-lg bg-[#FFFEFA] border border-[#DED5C9] hover:border-[#8F5E24] hover:bg-[#F6F2EA] text-center transition-all group/btn"
                   >
-                    <BookOpen size={14} className="text-[#8D6E63] mb-0.5 group-hover/btn:scale-110 transition-transform" />
-                    <span className="text-[9px] font-bold text-[#5D4037]">+ Kho từ vựng</span>
+                    <BookOpen size={14} className="text-[#8F5E24] mb-0.5 group-hover/btn:scale-110 transition-transform" />
+                    <span className="text-[9.5px] font-semibold text-[#2B1D18]">+ Kho từ vựng</span>
                   </button>
 
                   <button
@@ -3478,10 +3473,10 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                       const initialMeaning = selectionPopup.vietphrase || (selectionPopup.lacviet?.found ? cleanMeaningForVocab(selectionPopup.lacviet.meaning) : '');
                       setCharVietName(initialMeaning);
                     }}
-                    className="flex flex-col items-center justify-center p-1.5 rounded-lg bg-white border border-[#D7CCC8] hover:border-[#8D6E63] hover:bg-[#FFFDF7] text-center transition-all group/btn"
+                    className="flex flex-col items-center justify-center p-1.5 rounded-lg bg-[#FFFEFA] border border-[#DED5C9] hover:border-[#8F5E24] hover:bg-[#F6F2EA] text-center transition-all group/btn"
                   >
-                    <Users size={14} className="text-[#8D6E63] mb-0.5 group-hover/btn:scale-110 transition-transform" />
-                    <span className="text-[9px] font-bold text-[#5D4037]">+ Nhân vật</span>
+                    <Users size={14} className="text-[#8F5E24] mb-0.5 group-hover/btn:scale-110 transition-transform" />
+                    <span className="text-[9.5px] font-semibold text-[#2B1D18]">+ Nhân vật</span>
                   </button>
                 </div>
               </>
@@ -3489,23 +3484,23 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
 
             {selectionPopup.type === 'vocab' && (
               <div className="space-y-2.5">
-                <div className="text-xs font-bold text-[#5D4037] flex items-center gap-1 pb-1 border-b border-[#EFEBE9]">
-                  <BookOpen size={12} className="text-[#8D6E63]" />
+                <div className="text-xs font-bold text-[#2B1D18] flex items-center gap-1.5 pb-1 border-b border-[#EFE9DE]">
+                  <BookOpen size={12} className="text-[#8F5E24]" />
                   <span>Thêm cụm từ mới</span>
                 </div>
 
                 <div className="space-y-1.5">
                   <div>
-                    <label className="block text-[8px] font-bold text-[#8D6E63] uppercase tracking-wider mb-0.5">Cụm từ Trung</label>
+                    <label className="block text-[8px] font-bold text-[#7C655A] uppercase tracking-wider mb-0.5">Cụm từ Trung</label>
                     <input 
                       type="text" 
                       value={selectionPopup.text} 
                       disabled
-                      className="w-full bg-[#EFEBE9]/30 border border-[#D7CCC8] rounded px-2 py-1 text-[#3E2723] text-xs font-medium font-serif-sc"
+                      className="w-full bg-[#F6F2EA] border border-[#DED5C9] rounded-md px-2 py-1 text-[#2B1D18] text-xs font-medium font-serif-sc"
                     />
                   </div>
                   <div>
-                    <label className="block text-[8px] font-bold text-[#8D6E63] uppercase tracking-wider mb-0.5">Nghĩa Việt (Tự điền)</label>
+                    <label className="block text-[8px] font-bold text-[#7C655A] uppercase tracking-wider mb-0.5">Nghĩa Việt (Tự điền)</label>
                     <input 
                       type="text" 
                       value={vocabMeaning} 
@@ -3516,12 +3511,12 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                         }
                       }}
                       placeholder="Nhập nghĩa cho từ..."
-                      className="w-full bg-white border border-[#D7CCC8] rounded px-2 py-1 text-[#3E2723] text-xs font-bold outline-none focus:border-[#8D6E63] focus:ring-1 focus:ring-[#8D6E63] transition-all"
+                      className="w-full bg-[#FBF9F4] border border-[#DED5C9] rounded-md px-2 py-1 text-[#2B1D18] text-xs font-bold outline-none focus:border-[#8F5E24] focus:ring-1 focus:ring-[#8F5E24] transition-all"
                       autoFocus
                     />
                   </div>
                   <div>
-                    <label className="block text-[8px] font-bold text-[#8D6E63] uppercase tracking-wider mb-0.5">Phân loại (Không bắt buộc)</label>
+                    <label className="block text-[8px] font-bold text-[#7C655A] uppercase tracking-wider mb-0.5">Phân loại (Không bắt buộc)</label>
                     {isCreatingCategory ? (
                       <div className="flex gap-1 items-center">
                         <input
@@ -3538,7 +3533,7 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                             }
                           }}
                           placeholder="Nhập tên phân loại mới..."
-                          className="w-full bg-white border border-[#D7CCC8] rounded px-2 py-1 text-[#3E2723] text-xs outline-none focus:border-[#8D6E63] focus:ring-1 focus:ring-[#8D6E63]"
+                          className="w-full bg-[#FBF9F4] border border-[#DED5C9] rounded-md px-2 py-1 text-[#2B1D18] text-xs outline-none focus:border-[#8F5E24] focus:ring-1 focus:ring-[#8F5E24]"
                           autoFocus
                         />
                         <button
@@ -3549,14 +3544,14 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                             }
                             setIsCreatingCategory(false);
                           }}
-                          className="px-2 py-1 bg-[#5D4037] text-white rounded text-[10px] font-bold whitespace-nowrap hover:bg-[#3E2723]"
+                          className="px-2 py-1 bg-[#2B1D18] text-[#F3D598] rounded-md text-[10px] font-semibold whitespace-nowrap hover:bg-[#3B2821]"
                         >
                           Lưu
                         </button>
                         <button
                           type="button"
                           onClick={() => setIsCreatingCategory(false)}
-                          className="px-2 py-1 bg-[#D7CCC8] text-[#3E2723] rounded text-[10px] font-bold whitespace-nowrap hover:bg-[#BCAAA4]"
+                          className="px-2 py-1 bg-[#EFE9DE] text-[#2B1D18] rounded-md text-[10px] font-semibold whitespace-nowrap hover:bg-[#E3DBD0]"
                         >
                           Hủy
                         </button>
@@ -3573,13 +3568,13 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                               setVocabCategory(e.target.value);
                             }
                           }}
-                          className="w-full bg-white border border-[#D7CCC8] rounded px-2 py-1 text-[#3E2723] text-xs outline-none focus:border-[#8D6E63] focus:ring-1 focus:ring-[#8D6E63] cursor-pointer"
+                          className="w-full bg-[#FBF9F4] border border-[#DED5C9] rounded-md px-2 py-1 text-[#2B1D18] text-xs outline-none focus:border-[#8F5E24] focus:ring-1 focus:ring-[#8F5E24] cursor-pointer"
                         >
                           <option value="">Chưa phân loại</option>
                           {allCategories.map(cat => (
                             <option key={cat} value={cat}>{cat}</option>
                           ))}
-                          <option value="__new__" className="text-blue-600 font-bold">+ Thêm phân loại mới...</option>
+                          <option value="__new__" className="text-blue-700 font-bold">+ Thêm phân loại mới...</option>
                         </select>
                       </div>
                     )}
@@ -3587,23 +3582,23 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                 </div>
 
                 {saveStatus ? (
-                  <div className={`text-[10px] font-bold text-center py-1 rounded ${
-                    saveStatus.type === 'success' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'
-                  } animate-pulse`}>
+                  <div className={`text-[10px] font-semibold text-center py-1 rounded-md ${
+                    saveStatus.type === 'success' ? 'bg-emerald-50 text-[#2B6B4F] border border-emerald-200' : 'bg-red-50 text-red-700 border border-red-200'
+                  }`}>
                     {saveStatus.message}
                   </div>
                 ) : (
-                  <div className="flex gap-1.5 justify-end pt-1.5 border-t border-[#EFEBE9]">
+                  <div className="flex gap-1.5 justify-end pt-1.5 border-t border-[#EFE9DE]">
                     <button 
                       onClick={() => setSelectionPopup(prev => prev ? { ...prev, type: 'idle' } : null)}
-                      className="px-2 py-0.5 rounded text-[10px] font-bold text-[#5D4037] hover:bg-[#D7CCC8]/30 transition-all"
+                      className="px-2 py-1 rounded-md text-[10px] font-semibold text-[#5C4338] hover:bg-[#EFE9DE] transition-all"
                     >
                       Quay lại
                     </button>
                     <button 
                       onClick={handleSaveSelectedVocab}
                       disabled={!vocabMeaning.trim()}
-                      className="px-2.5 py-0.5 bg-[#5D4037] hover:bg-[#3E2723] disabled:opacity-50 text-white rounded text-[10px] font-bold transition-all"
+                      className="px-2.5 py-1 bg-[#2B1D18] hover:bg-[#3B2821] disabled:opacity-50 text-[#F3D598] rounded-md text-[10px] font-semibold transition-all"
                     >
                       Lưu từ vựng
                     </button>
@@ -3614,23 +3609,23 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
 
             {selectionPopup.type === 'char' && (
               <div className="space-y-2">
-                <div className="text-xs font-bold text-[#5D4037] flex items-center gap-1 pb-1 border-b border-[#EFEBE9]">
-                  <Users size={12} className="text-[#8D6E63]" />
+                <div className="text-xs font-bold text-[#2B1D18] flex items-center gap-1.5 pb-1 border-b border-[#EFE9DE]">
+                  <Users size={12} className="text-[#8F5E24]" />
                   <span>Thêm nhân vật mới</span>
                 </div>
 
                 <div className="space-y-1.5">
                   <div>
-                    <label className="block text-[8px] font-bold text-[#8D6E63] uppercase tracking-wider mb-0.5">Tên tiếng Trung</label>
+                    <label className="block text-[8px] font-bold text-[#7C655A] uppercase tracking-wider mb-0.5">Tên tiếng Trung</label>
                     <input 
                       type="text" 
                       value={selectionPopup.text} 
                       disabled
-                      className="w-full bg-[#EFEBE9]/30 border border-[#D7CCC8] rounded px-2 py-0.5 text-[#3E2723] text-xs font-medium font-serif-sc"
+                      className="w-full bg-[#F6F2EA] border border-[#DED5C9] rounded-md px-2 py-0.5 text-[#2B1D18] text-xs font-medium font-serif-sc"
                     />
                   </div>
                   <div>
-                    <label className="block text-[8px] font-bold text-[#8D6E63] uppercase tracking-wider mb-0.5">Tên tiếng Việt (Tự điền)</label>
+                    <label className="block text-[8px] font-bold text-[#7C655A] uppercase tracking-wider mb-0.5">Tên tiếng Việt (Tự điền)</label>
                     <input 
                       type="text" 
                       value={charVietName} 
@@ -3641,12 +3636,12 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                         }
                       }}
                       placeholder="Nhập tên tiếng Việt..."
-                      className="w-full bg-white border border-[#D7CCC8] rounded px-2 py-1 text-[#3E2723] text-xs font-bold outline-none focus:border-[#8D6E63] focus:ring-1 focus:ring-[#8D6E63] transition-all"
+                      className="w-full bg-[#FBF9F4] border border-[#DED5C9] rounded-md px-2 py-1 text-[#2B1D18] text-xs font-bold outline-none focus:border-[#8F5E24] focus:ring-1 focus:ring-[#8F5E24] transition-all"
                       autoFocus
                     />
                   </div>
                   <div>
-                    <label className="block text-[8px] font-bold text-[#8D6E63] uppercase tracking-wider mb-0.5">Đại từ xưng hô (Pronoun)</label>
+                    <label className="block text-[8px] font-bold text-[#7C655A] uppercase tracking-wider mb-0.5">Đại từ xưng hô (Pronoun)</label>
                     <input 
                       type="text" 
                       value={charPronoun} 
@@ -3657,38 +3652,38 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                         }
                       }}
                       placeholder="VD: Hắn, Nàng, Y, Linh thú..."
-                      className="w-full bg-white border border-[#D7CCC8] rounded px-2 py-0.5 text-[#3E2723] text-xs outline-none focus:border-[#8D6E63] focus:ring-1 focus:ring-[#8D6E63] transition-all"
+                      className="w-full bg-[#FBF9F4] border border-[#DED5C9] rounded-md px-2 py-0.5 text-[#2B1D18] text-xs outline-none focus:border-[#8F5E24] focus:ring-1 focus:ring-[#8F5E24] transition-all"
                     />
                   </div>
                   <div>
-                    <label className="block text-[8px] font-bold text-[#8D6E63] uppercase tracking-wider mb-0.5">Mô tả chi tiết</label>
+                    <label className="block text-[8px] font-bold text-[#7C655A] uppercase tracking-wider mb-0.5">Mô tả chi tiết</label>
                     <textarea 
                       value={charDescription} 
                       onChange={(e) => setCharDescription(e.target.value)}
                       placeholder="Mô tả lai lịch, môn phái, vũ khí..."
-                      className="w-full bg-white border border-[#D7CCC8] rounded px-2 py-1 text-[#3E2723] text-[10px] h-10 outline-none focus:border-[#8D6E63] focus:ring-1 focus:ring-[#8D6E63] transition-all resize-none"
+                      className="w-full bg-[#FBF9F4] border border-[#DED5C9] rounded-md px-2 py-1 text-[#2B1D18] text-[10px] h-10 outline-none focus:border-[#8F5E24] focus:ring-1 focus:ring-[#8F5E24] transition-all resize-none"
                     />
                   </div>
                 </div>
 
                 {saveStatus ? (
-                  <div className={`text-[10px] font-bold text-center py-1 rounded ${
-                    saveStatus.type === 'success' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'
-                  } animate-pulse`}>
+                  <div className={`text-[10px] font-semibold text-center py-1 rounded-md ${
+                    saveStatus.type === 'success' ? 'bg-emerald-50 text-[#2B6B4F] border border-emerald-200' : 'bg-red-50 text-red-700 border border-red-200'
+                  }`}>
                     {saveStatus.message}
                   </div>
                 ) : (
-                  <div className="flex gap-1.5 justify-end pt-1.5 border-t border-[#EFEBE9]">
+                  <div className="flex gap-1.5 justify-end pt-1.5 border-t border-[#EFE9DE]">
                     <button 
                       onClick={() => setSelectionPopup(prev => prev ? { ...prev, type: 'idle' } : null)}
-                      className="px-2 py-0.5 rounded text-[10px] font-bold text-[#5D4037] hover:bg-[#D7CCC8]/30 transition-all"
+                      className="px-2 py-1 rounded-md text-[10px] font-semibold text-[#5C4338] hover:bg-[#EFE9DE] transition-all"
                     >
                       Quay lại
                     </button>
                     <button 
                       onClick={handleSaveSelectedCharacter}
                       disabled={!charVietName.trim()}
-                      className="px-2.5 py-0.5 bg-[#5D4037] hover:bg-[#3E2723] disabled:opacity-50 text-white rounded text-[10px] font-bold transition-all"
+                      className="px-2.5 py-1 bg-[#2B1D18] hover:bg-[#3B2821] disabled:opacity-50 text-[#F3D598] rounded-md text-[10px] font-semibold transition-all"
                     >
                       Lưu nhân vật
                     </button>
@@ -3703,19 +3698,19 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
 
       {/* Modal Chỉnh sửa chi tiết hàng (Raw, Vietphrase, DeepL, Bản edit) */}
       {modalEditRow && createPortal(
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs">
-          <div className="bg-white rounded-lg shadow-xl w-full max-w-2xl border border-[#D7CCC8] overflow-hidden flex flex-col max-h-[90vh] animate-in fade-in zoom-in-95">
-            <div className="px-4 py-3 bg-[#EFEBE9] border-b border-[#D7CCC8] flex items-center justify-between">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1B110D]/55 backdrop-blur-xs">
+          <div className="bg-[#FFFEFA] rounded-2xl shadow-[0_24px_60px_-15px_rgba(27,17,13,0.45)] w-full max-w-2xl border border-[#DED5C9] overflow-hidden flex flex-col max-h-[90vh] animate-in fade-in zoom-in-95">
+            <div className="px-5 py-3.5 bg-[#2B1D18] flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <SlidersHorizontal size={16} className="text-[#5D4037]" />
-                <h3 className="font-bold text-sm text-[#3E2723]">
+                <SlidersHorizontal size={16} className="text-[#F3D598]" />
+                <h3 className="font-editorial font-semibold text-base text-[#FBF6EC]">
                   Chỉnh sửa hàng #{modalEditRow.index + 1}
                 </h3>
               </div>
               <button 
                 type="button"
                 onClick={() => setModalEditRow(null)}
-                className="text-[#8D6E63] hover:text-[#3E2723] p-1 rounded-full hover:bg-[#D7CCC8]/40 transition-colors"
+                className="text-[#E5DBD2] hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition-colors"
               >
                 <X size={16} />
               </button>
@@ -3725,7 +3720,7 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
               {/* Raw */}
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="text-xs font-bold text-[#5D4037] flex items-center gap-1.5">
+                  <label className="text-xs font-semibold text-[#5C4338] flex items-center gap-1.5">
                     <span>Raw</span>
                   </label>
                   <button
@@ -3734,7 +3729,7 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                       const autoVp = vietphraseEngine.translate(modalEditRow.source || '', customMap) || '';
                       setModalEditRow(prev => prev ? { ...prev, quick: autoVp } : null);
                     }}
-                    className="text-[11px] text-[#8D6E63] hover:text-[#5D4037] hover:underline flex items-center gap-1"
+                    className="text-[11px] text-[#8F5E24] hover:text-[#2B1D18] hover:underline flex items-center gap-1"
                     title="Tự động tạo Vietphrase dựa trên Raw này"
                   >
                     <RefreshCw size={11} />
@@ -3746,13 +3741,13 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                   onChange={(e) => setModalEditRow(prev => prev ? { ...prev, source: e.target.value } : null)}
                   rows={3}
                   placeholder="Nhập bản gốc tiếng Trung..."
-                  className="w-full text-[14px] font-serif-sc p-2 border border-[#D7CCC8] rounded bg-[#FFFDF7] text-[#3E2723] outline-none focus:border-[#8D6E63] focus:ring-1 focus:ring-[#8D6E63]"
+                  className="w-full text-[14px] font-serif-sc p-2.5 border border-[#DED5C9] rounded-lg bg-[#FBF9F4] text-[#2B1D18] outline-none focus:border-[#8F5E24] focus:ring-1 focus:ring-[#8F5E24]"
                 />
               </div>
 
               {/* Vietphrase */}
               <div>
-                <label className="block text-xs font-bold text-[#8D6E63] mb-1">
+                <label className="block text-xs font-semibold text-[#7C655A] mb-1">
                   Vietphrase
                 </label>
                 <textarea
@@ -3760,13 +3755,13 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                   onChange={(e) => setModalEditRow(prev => prev ? { ...prev, quick: e.target.value } : null)}
                   rows={2}
                   placeholder="Nhập Vietphrase..."
-                  className="w-full text-xs p-2 border border-[#D7CCC8] rounded bg-white text-[#5D4037] outline-none focus:border-[#8D6E63] focus:ring-1 focus:ring-[#8D6E63]"
+                  className="w-full text-xs p-2.5 border border-[#DED5C9] rounded-lg bg-[#FBF9F4] text-[#5C4338] outline-none focus:border-[#8F5E24] focus:ring-1 focus:ring-[#8F5E24]"
                 />
               </div>
 
               {/* Deepl / Google */}
               <div>
-                <label className="block text-xs font-bold text-[#8D6E63] mb-1">
+                <label className="block text-xs font-semibold text-[#7C655A] mb-1">
                   DeepL
                 </label>
                 <textarea
@@ -3774,13 +3769,13 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                   onChange={(e) => setModalEditRow(prev => prev ? { ...prev, deepl: e.target.value } : null)}
                   rows={2}
                   placeholder="Nhập DeepL..."
-                  className="w-full text-xs p-2 border border-[#D7CCC8] rounded bg-white text-[#4E342E] outline-none focus:border-[#8D6E63] focus:ring-1 focus:ring-[#8D6E63]"
+                  className="w-full text-xs p-2.5 border border-[#DED5C9] rounded-lg bg-[#FBF9F4] text-[#4A332B] outline-none focus:border-[#8F5E24] focus:ring-1 focus:ring-[#8F5E24]"
                 />
               </div>
 
               {/* Natural translation */}
               <div>
-                <label className="block text-xs font-bold text-[#3E2723] mb-1">
+                <label className="block text-xs font-semibold text-[#2B1D18] mb-1">
                   Edit
                 </label>
                 <textarea
@@ -3788,12 +3783,12 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                   onChange={(e) => setModalEditRow(prev => prev ? { ...prev, natural: e.target.value } : null)}
                   rows={3}
                   placeholder="Nhập Edit hoàn chỉnh..."
-                  className="w-full text-xs p-2 border border-[#8D6E63] rounded bg-white text-[#3E2723] font-medium outline-none focus:border-[#5D4037] focus:ring-1 focus:ring-[#5D4037]"
+                  className="w-full text-xs p-2.5 border border-[#8F5E24]/60 rounded-lg bg-[#FFFEFA] text-[#2B1D18] font-medium outline-none focus:border-[#8F5E24] focus:ring-1 focus:ring-[#8F5E24]"
                 />
               </div>
             </div>
 
-            <div className="px-4 py-3 bg-[#FAFAFA] border-t border-[#EFEBE9] flex items-center justify-between">
+            <div className="px-4 py-3 bg-[#F6F2EA] border-t border-[#E3DBD0] flex items-center justify-between">
               {onDeleteSegment ? (
                 <button
                   type="button"
@@ -3803,7 +3798,7 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                       setModalEditRow(null);
                     }
                   }}
-                  className="px-3 py-1.5 text-xs text-red-600 hover:text-red-700 hover:bg-red-50 rounded border border-red-200 font-medium flex items-center gap-1.5 transition-colors"
+                  className="px-3 py-1.5 text-xs text-red-700 hover:bg-red-50 rounded-lg border border-red-200 font-semibold flex items-center gap-1.5 transition-colors"
                 >
                   <Trash2 size={13} /> Xóa hàng này
                 </button>
@@ -3813,14 +3808,14 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                 <button
                   type="button"
                   onClick={() => setModalEditRow(null)}
-                  className="px-3 py-1.5 text-xs font-medium text-stone-600 hover:bg-stone-100 rounded transition-colors"
+                  className="px-3.5 py-1.5 text-xs font-semibold text-[#5C4338] hover:bg-[#EFE9DE] rounded-lg transition-colors"
                 >
                   Hủy
                 </button>
                 <button
                   type="button"
                   onClick={handleSaveModalRow}
-                  className="px-4 py-1.5 text-xs font-bold bg-[#5D4037] hover:bg-[#3E2723] text-white rounded shadow-xs flex items-center gap-1.5 transition-colors"
+                  className="px-4 py-1.5 text-xs font-semibold bg-[#2B1D18] hover:bg-[#3B2821] text-[#F3D598] rounded-lg shadow-2xs flex items-center gap-1.5 transition-colors"
                 >
                   <Check size={14} /> Lưu thay đổi
                 </button>
@@ -3834,16 +3829,16 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
       {/* Context Menu / Options Menu cho từng hàng */}
       {rowMenu && createPortal(
         <div 
-          className="fixed z-9999 bg-white border border-[#D7CCC8] shadow-xl rounded-lg py-1 min-w-[210px] text-[12px] text-[#3E2723] animate-in fade-in zoom-in-95 duration-100 divide-y divide-[#EFEBE9]"
+          className="fixed z-9999 bg-[#FFFEFA] border border-[#DED5C9] shadow-[0_14px_34px_rgba(43,29,24,0.2)] rounded-xl py-1 min-w-[210px] text-[12px] text-[#2B1D18] animate-in fade-in zoom-in-95 duration-100 divide-y divide-[#EFE9DE]"
           style={{
             top: Math.min(Math.max(8, rowMenu.y), window.innerHeight - 250),
             left: Math.min(Math.max(8, rowMenu.x), window.innerWidth - 225),
           }}
           onClick={(e) => e.stopPropagation()}
         >
-          <div className="px-3 py-1.5 text-[10px] font-bold text-[#8D6E63] uppercase tracking-wider bg-[#FAF7F2] flex items-center justify-between">
+          <div className="px-3 py-1.5 text-[10px] font-bold text-[#7C655A] uppercase tracking-wider bg-[#F3EEE5] flex items-center justify-between">
             <span>Hàng #{rowMenu.index + 1}</span>
-            <span className="text-[9px] font-normal text-[#A1887F] lowercase">tùy chọn chỉnh sửa</span>
+            <span className="text-[9px] font-normal text-[#9C8A80] lowercase">tùy chọn chỉnh sửa</span>
           </div>
 
           <div className="py-0.5">
@@ -3854,9 +3849,9 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                 setRowMenu(null);
                 setFieldFocusRequest({ type: 'raw', index: targetIdx, seq: Date.now() });
               }}
-              className="w-full text-left px-3 py-1.5 hover:bg-[#F5E6D3]/60 flex items-center gap-2 cursor-pointer transition-colors"
+              className="w-full text-left px-3 py-1.5 hover:bg-[#EFE9DE] flex items-center gap-2 cursor-pointer transition-colors"
             >
-              <Pencil size={12} className="text-[#8D6E63]" />
+              <Pencil size={12} className="text-[#8F5E24]" />
               <span>Sửa Raw</span>
             </button>
             <button
@@ -3866,9 +3861,9 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                 setRowMenu(null);
                 setFieldFocusRequest({ type: 'vp', index: targetIdx, seq: Date.now() });
               }}
-              className="w-full text-left px-3 py-1.5 hover:bg-[#F5E6D3]/60 flex items-center gap-2 cursor-pointer transition-colors"
+              className="w-full text-left px-3 py-1.5 hover:bg-[#EFE9DE] flex items-center gap-2 cursor-pointer transition-colors"
             >
-              <Pencil size={12} className="text-[#8D6E63]" />
+              <Pencil size={12} className="text-[#8F5E24]" />
               <span>Sửa Vietphrase</span>
             </button>
             <button
@@ -3878,9 +3873,9 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                 setRowMenu(null);
                 setFieldFocusRequest({ type: 'deepl', index: targetIdx, seq: Date.now() });
               }}
-              className="w-full text-left px-3 py-1.5 hover:bg-[#F5E6D3]/60 flex items-center gap-2 cursor-pointer transition-colors"
+              className="w-full text-left px-3 py-1.5 hover:bg-[#EFE9DE] flex items-center gap-2 cursor-pointer transition-colors"
             >
-              <Pencil size={12} className="text-[#8D6E63]" />
+              <Pencil size={12} className="text-[#8F5E24]" />
               <span>Sửa DeepL</span>
             </button>
           </div>
@@ -3901,9 +3896,9 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                 });
                 setRowMenu(null);
               }}
-              className="w-full text-left px-3 py-1.5 hover:bg-[#F5E6D3]/60 flex items-center gap-2 cursor-pointer transition-colors font-medium text-[#5D4037]"
+              className="w-full text-left px-3 py-1.5 hover:bg-[#EFE9DE] flex items-center gap-2 cursor-pointer transition-colors font-medium text-[#2B1D18]"
             >
-              <SlidersHorizontal size={12} className="text-[#5D4037]" />
+              <SlidersHorizontal size={12} className="text-[#8F5E24]" />
               <span>Chỉnh sửa chi tiết hàng...</span>
             </button>
             <button
@@ -3912,9 +3907,9 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                 onToggleComplete?.(rowMenu.index);
                 setRowMenu(null);
               }}
-              className="w-full text-left px-3 py-1.5 hover:bg-[#F5E6D3]/60 flex items-center gap-2 cursor-pointer transition-colors"
+              className="w-full text-left px-3 py-1.5 hover:bg-[#EFE9DE] flex items-center gap-2 cursor-pointer transition-colors"
             >
-              <CheckCircle2 size={12} className={completedSegments?.includes(rowMenu.index) ? "text-[#5D4037]" : "text-[#A1887F]"} />
+              <CheckCircle2 size={12} className={completedSegments?.includes(rowMenu.index) ? "text-[#2B6B4F]" : "text-[#9C8A80]"} />
               <span>{completedSegments?.includes(rowMenu.index) ? 'Bỏ đánh dấu hoàn thành' : 'Đánh dấu hoàn thành'}</span>
             </button>
           </div>
@@ -3928,7 +3923,7 @@ export const TranslationOutput: React.FC<TranslationOutputProps> = ({
                   setRowMenu(null);
                   setConfirmDeleteIndex(idxToDelete);
                 }}
-                className="w-full text-left px-3 py-1.5 hover:bg-red-50 text-red-600 flex items-center gap-2 cursor-pointer transition-colors"
+                className="w-full text-left px-3 py-1.5 hover:bg-red-50 text-red-700 flex items-center gap-2 cursor-pointer transition-colors"
               >
                 <Trash2 size={12} />
                 <span>Xóa hàng này</span>

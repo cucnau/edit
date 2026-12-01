@@ -3,9 +3,12 @@ import { createRoot } from 'react-dom/client';
 import { registerSW } from 'virtual:pwa-register';
 import './index.css';
 import { AccessGate } from './components/AccessGate';
+import { ThemeBackdrop } from './components/ThemeBackdrop';
+import { initAppTheme } from './services/themeService';
 
 const LazyApp = lazy(() => import('./App'));
 
+initAppTheme();
 registerSW({ immediate: true });
 
 const rootElement = document.getElementById('root');
@@ -16,6 +19,7 @@ if (!rootElement) {
 const root = createRoot(rootElement);
 root.render(
   <React.StrictMode>
+    <ThemeBackdrop />
     <AccessGate>
       <Suspense
         fallback={

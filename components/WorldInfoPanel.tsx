@@ -255,22 +255,22 @@ export const WorldInfoPanel: React.FC<WorldInfoPanelProps> = ({
   );
 
   return (
-    <div className="flex flex-col h-full bg-[#EFE5D9] border-l border-[#D7CCC8] w-[360px] shrink-0 transition-all">
+    <div className="flex flex-col h-full bg-[#EFE9DE] border-l border-[#DED5C9] w-[360px] shrink-0 transition-all">
       
       {/* Tab Header */}
-      <div className="flex border-b border-[#D7CCC8] bg-[#D7CCC8]/30">
+      <div className="flex border-b border-[#DED5C9] bg-[#F3EEE5]">
         <button
           onClick={() => setActiveTab('char')}
-          className={`flex-1 py-1.5 text-[10px] font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors ${
-            activeTab === 'char' ? 'bg-white text-[#3E2723] border-b-2 border-[#3E2723]' : 'text-[#8D6E63] hover:bg-[#D7CCC8]'
+          className={`flex-1 py-2 text-[10px] font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors ${
+            activeTab === 'char' ? 'bg-[#FFFEFA] text-[#2B1D18] border-b-2 border-[#8F5E24]' : 'text-[#7C655A] hover:bg-[#E3DBD0]/60'
           }`}
         >
           <Users size={12} /> Nhân Vật
         </button>
         <button
           onClick={() => setActiveTab('rel')}
-          className={`flex-1 py-1.5 text-[10px] font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors ${
-            activeTab === 'rel' ? 'bg-white text-[#5D4037] border-b-2 border-[#5D4037]' : 'text-[#8D6E63] hover:bg-[#D7CCC8]'
+          className={`flex-1 py-2 text-[10px] font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors ${
+            activeTab === 'rel' ? 'bg-[#FFFEFA] text-[#2B1D18] border-b-2 border-[#8F5E24]' : 'text-[#7C655A] hover:bg-[#E3DBD0]/60'
           }`}
         >
           <Network size={12} /> Quan Hệ
@@ -279,14 +279,14 @@ export const WorldInfoPanel: React.FC<WorldInfoPanelProps> = ({
       
       {/* Universal Settings/Message Bar */}
       {(activeTab === 'char' || activeTab === 'rel') && (
-        <div className="bg-[#EFEBE9] border-b border-[#D7CCC8]">
+        <div className="bg-[#F6F2EA] border-b border-[#DED5C9]">
            {showSettings ? (
-             <div className="p-2 animate-in slide-in-from-top-2">
+             <div className="p-2.5 animate-in slide-in-from-top-2">
                  {/* Auto Sync Toggle */}
-                 <div className="flex items-center justify-between bg-white border border-[#D7CCC8] p-1.5 rounded">
+                 <div className="flex items-center justify-between bg-[#FFFEFA] border border-[#DED5C9] p-1.5 rounded-lg">
                    <div className="flex items-center gap-2">
-                     <RefreshCw size={12} className={autoSync ? "text-green-600 animate-spin-slow" : "text-[#A1887F]"} />
-                     <span className="text-[10px] font-medium text-[#5D4037]">Tự động đồng bộ</span>
+                     <RefreshCw size={12} className={autoSync ? "text-[#2B6B4F] animate-spin-slow" : "text-[#9C8A80]"} />
+                     <span className="text-[10px] font-medium text-[#5C4338]">Tự động đồng bộ</span>
                    </div>
                    <button 
                      onClick={() => setAutoSync(!autoSync)}
@@ -383,59 +383,59 @@ export const WorldInfoPanel: React.FC<WorldInfoPanelProps> = ({
       )}
 
       {/* Content */}
-      <div className="flex-1 overflow-hidden bg-white flex flex-col">
+      <div className="flex-1 overflow-hidden bg-[#FFFEFA] flex flex-col">
         
         {/* --- CHARACTER TAB --- */}
         {activeTab === 'char' && (
           <>
-            <div className="p-1 border-b border-[#D7CCC8] bg-[#EFE5D9] flex gap-2 sticky top-0 z-20 items-center">
+            <div className="p-1.5 border-b border-[#DED5C9] bg-[#EFE9DE] flex gap-2 sticky top-0 z-20 items-center">
                <div className="relative flex-1">
-                  <Search size={12} className="absolute left-2 top-1/2 -translate-y-1/2 text-[#A1887F]" />
+                  <Search size={12} className="absolute left-2 top-1/2 -translate-y-1/2 text-[#9C8A80]" />
                   <input 
                     type="text" 
                     placeholder="Tìm nhân vật..." 
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
-                    className="w-full pl-7 pr-2 py-1 text-[10px] bg-[#FAF5EE] border border-[#D7CCC8] rounded text-[#3E2723] placeholder:text-[#A1887F] focus:bg-white focus:ring-1 focus:ring-[#8D6E63] outline-none h-6 transition-colors"
+                    className="w-full pl-7 pr-2 py-1 text-[10.5px] bg-[#FFFEFA] border border-[#DED5C9] rounded-lg text-[#2B1D18] placeholder:text-[#B5A89F] focus:border-[#8F5E24] focus:ring-1 focus:ring-[#8F5E24] outline-none h-7 transition-colors"
                   />
                </div>
                
                {/* Sync Tools */}
-               <div className="flex items-center gap-0.5 border-l border-[#D7CCC8] pl-1">
-                  <button onClick={() => setShowSettings(!showSettings)} className={`p-1 rounded hover:bg-[#D7CCC8] text-[#A1887F]`} title="Cài đặt đồng bộ">
-                     <Settings size={14} />
+               <div className="flex items-center gap-0.5 border-l border-[#DED5C9] pl-1">
+                  <button onClick={() => setShowSettings(!showSettings)} className={`p-1.5 rounded-lg hover:bg-[#E3DBD0] text-[#5C4338]`} title="Cài đặt đồng bộ">
+                     <Settings size={13} />
                   </button>
-                  <button onClick={() => syncData('char', 'GET')} disabled={isSyncing || !isSignedIn} className="p-1 text-blue-600 hover:bg-blue-50 rounded disabled:opacity-50" title="Tải từ Cloud">
-                     {isSyncing ? <Loader2 className="animate-spin" size={14} /> : <Download size={14} />}
+                  <button onClick={() => syncData('char', 'GET')} disabled={isSyncing || !isSignedIn} className="p-1.5 text-[#5C4338] hover:text-[#2B1D18] hover:bg-[#E3DBD0] rounded-lg disabled:opacity-50" title="Tải từ Cloud">
+                     {isSyncing ? <Loader2 className="animate-spin" size={13} /> : <Download size={13} />}
                   </button>
-                  <button onClick={() => syncData('char', 'POST')} disabled={isSyncing || !isSignedIn} className="p-1 text-green-600 hover:bg-green-50 rounded disabled:opacity-50" title="Lưu lên Cloud">
-                     {isSyncing ? <Loader2 className="animate-spin" size={14} /> : <Upload size={14} />}
+                  <button onClick={() => syncData('char', 'POST')} disabled={isSyncing || !isSignedIn} className="p-1.5 text-[#2B6B4F] hover:bg-emerald-50 rounded-lg disabled:opacity-50" title="Lưu lên Cloud">
+                     {isSyncing ? <Loader2 className="animate-spin" size={13} /> : <Upload size={13} />}
                   </button>
                </div>
 
-               <button onClick={handleAddChar} className="bg-[#3E2723] text-white px-2 py-1 rounded text-[10px] font-bold flex items-center gap-1 hover:bg-[#4E342E] ml-0.5 shadow-sm h-6">
-                  <Plus size={10} />
+               <button onClick={handleAddChar} className="bg-[#2B1D18] text-[#F3D598] px-2.5 py-1 rounded-lg text-[10px] font-semibold flex items-center gap-1 hover:bg-[#3B2821] ml-0.5 shadow-2xs h-7">
+                  <Plus size={11} />
                </button>
             </div>
             
-            <div className="flex-1 overflow-auto bg-white">
+            <div className="flex-1 overflow-auto bg-[#FFFEFA]">
               <table className="w-full text-left border-collapse">
-                <thead className="bg-[#D7CCC8] sticky top-0 z-10 text-[9px] font-bold text-[#3E2723] uppercase">
+                <thead className="bg-[#F3EEE5] sticky top-0 z-10 text-[9.5px] font-bold text-[#5C4338] uppercase border-b border-[#DED5C9]">
                   <tr>
-                    <th className="py-0.5 px-1 w-[20%] border-r border-[#BCAAA4]">Trung</th>
-                    <th className="py-0.5 px-1 w-[25%] border-r border-[#BCAAA4]">Tên Việt</th>
-                    <th className="py-0.5 px-1 w-[15%] border-r border-[#BCAAA4]">Ngôi 3</th>
-                    <th className="py-0.5 px-1 w-[40%]">Chi tiết</th>
+                    <th className="py-1 px-1.5 w-[20%] border-r border-[#DED5C9]">Trung</th>
+                    <th className="py-1 px-1.5 w-[25%] border-r border-[#DED5C9]">Tên Việt</th>
+                    <th className="py-1 px-1.5 w-[15%] border-r border-[#DED5C9]">Ngôi 3</th>
+                    <th className="py-1 px-1.5 w-[40%]">Chi tiết</th>
                   </tr>
                 </thead>
-                <tbody className="bg-white divide-y divide-[#EFEBE9]">
+                <tbody className="bg-[#FFFEFA] divide-y divide-[#EFE9DE]">
                   {filteredCharacters.map(char => {
                     const isEditing = editingCharId === char.id;
                     return (
                       <tr 
                         key={char.id} 
                         onDoubleClick={() => setEditingCharId(char.id)}
-                        className={`hover:bg-[#FFF8E1] group transition-colors ${isEditing ? 'bg-[#FFF9C4]/70 border-l-2 border-[#8D6E63]' : ''}`}
+                        className={`hover:bg-[#FBF9F4] group transition-colors ${isEditing ? 'bg-amber-50/70 ring-1 ring-inset ring-[#8F5E24]/35' : ''}`}
                         title="Nhấp đúp hoặc bấm cây bút để sửa thông tin nhân vật"
                       >
                         <td className="p-0 border-r border-[#EFEBE9] align-top">
@@ -558,46 +558,46 @@ export const WorldInfoPanel: React.FC<WorldInfoPanelProps> = ({
         {/* --- RELATIONSHIP TAB --- */}
         {activeTab === 'rel' && (
           <>
-            <div className="p-1 border-b border-[#D7CCC8] bg-[#EFE5D9] flex justify-end sticky top-0 z-20 items-center gap-1">
+            <div className="p-1.5 border-b border-[#DED5C9] bg-[#EFE9DE] flex justify-end sticky top-0 z-20 items-center gap-1">
                {/* Sync Tools */}
-               <div className="flex items-center gap-0.5 border-r border-[#D7CCC8] pr-1 mr-0.5">
-                  <button onClick={() => setShowSettings(!showSettings)} className={`p-1 rounded hover:bg-[#D7CCC8] text-[#A1887F]`} title="Cài đặt đồng bộ">
-                     <Settings size={14} />
+               <div className="flex items-center gap-0.5 border-r border-[#DED5C9] pr-1 mr-0.5">
+                  <button onClick={() => setShowSettings(!showSettings)} className={`p-1.5 rounded-lg hover:bg-[#E3DBD0] text-[#5C4338]`} title="Cài đặt đồng bộ">
+                     <Settings size={13} />
                   </button>
-                  <button onClick={() => syncData('rel', 'GET')} disabled={isSyncing || !isSignedIn} className="p-1 text-blue-600 hover:bg-blue-50 rounded disabled:opacity-50" title="Tải từ Cloud">
-                     {isSyncing ? <Loader2 className="animate-spin" size={14} /> : <Download size={14} />}
+                  <button onClick={() => syncData('rel', 'GET')} disabled={isSyncing || !isSignedIn} className="p-1.5 text-[#5C4338] hover:text-[#2B1D18] hover:bg-[#E3DBD0] rounded-lg disabled:opacity-50" title="Tải từ Cloud">
+                     {isSyncing ? <Loader2 className="animate-spin" size={13} /> : <Download size={13} />}
                   </button>
-                  <button onClick={() => syncData('rel', 'POST')} disabled={isSyncing || !isSignedIn} className="p-1 text-green-600 hover:bg-green-50 rounded disabled:opacity-50" title="Lưu lên Cloud">
-                     {isSyncing ? <Loader2 className="animate-spin" size={14} /> : <Upload size={14} />}
+                  <button onClick={() => syncData('rel', 'POST')} disabled={isSyncing || !isSignedIn} className="p-1.5 text-[#2B6B4F] hover:bg-emerald-50 rounded-lg disabled:opacity-50" title="Lưu lên Cloud">
+                     {isSyncing ? <Loader2 className="animate-spin" size={13} /> : <Upload size={13} />}
                   </button>
                </div>
 
-               <button onClick={handleAddRel} className="bg-[#5D4037] text-white px-2 py-1 rounded text-[10px] font-bold flex items-center gap-1 hover:bg-[#795548] shadow-sm h-6">
-                  <Plus size={10} /> Thêm QH
+               <button onClick={handleAddRel} className="bg-[#2B1D18] text-[#F3D598] px-2.5 py-1 rounded-lg text-[10px] font-semibold flex items-center gap-1 hover:bg-[#3B2821] shadow-2xs h-7">
+                  <Plus size={11} /> Thêm QH
                </button>
             </div>
-            <div className="flex-1 overflow-auto bg-white">
+            <div className="flex-1 overflow-auto bg-[#FFFEFA]">
                <table className="w-full text-left border-collapse">
-                <thead className="bg-[#D7CCC8] sticky top-0 z-10 text-[9px] font-bold text-[#3E2723] uppercase">
+                <thead className="bg-[#F3EEE5] sticky top-0 z-10 text-[9.5px] font-bold text-[#5C4338] uppercase border-b border-[#DED5C9]">
                   <tr>
-                    <th className="py-0.5 px-1 w-[20%] border-r border-[#BCAAA4] text-center">A</th>
-                    <th className="py-0.5 px-1 w-[20%] border-r border-[#BCAAA4]">B</th>
-                    <th className="py-0.5 px-1 w-[25%] border-r border-[#BCAAA4] text-center">Xưng hô</th>
-                    <th className="py-0.5 px-1 w-[35%]">Note</th>
+                    <th className="py-1 px-1.5 w-[20%] border-r border-[#DED5C9] text-center">A</th>
+                    <th className="py-1 px-1.5 w-[20%] border-r border-[#DED5C9]">B</th>
+                    <th className="py-1 px-1.5 w-[25%] border-r border-[#DED5C9] text-center">Xưng hô</th>
+                    <th className="py-1 px-1.5 w-[35%]">Note</th>
                   </tr>
                 </thead>
-                <tbody className="bg-white divide-y divide-[#EFEBE9]">
+                <tbody className="bg-[#FFFEFA] divide-y divide-[#EFE9DE]">
                   {Object.entries(getGroupedRelationships()).map(([charA, rels]) => (
                     <React.Fragment key={charA}>
                        {rels.map((rel, index) => (
-                         <tr key={rel.id} className="hover:bg-[#FFF8E1] group border-b border-[#EFEBE9]">
+                         <tr key={rel.id} className="hover:bg-[#FBF9F4] group border-b border-[#EFE9DE]">
                            {/* Rowspan logic for Char A */}
                            {index === 0 && (
-                             <td className="p-0 border-r border-[#D7CCC8] bg-[#F5E6D3] align-top text-center" rowSpan={rels.length}>
+                             <td className="p-0 border-r border-[#DED5C9] bg-[#F3EEE5] align-top text-center" rowSpan={rels.length}>
                                 <textarea 
                                   value={rel.charA} 
                                   onChange={(e) => updateRel(rel.id, 'charA', e.target.value)} 
-                                  className="w-full text-[10px] font-bold text-center bg-transparent outline-none placeholder:text-[#BCAAA4] text-[#3E2723] h-full min-h-[2rem] py-0.5 resize-none overflow-hidden leading-tight" 
+                                  className="w-full text-[10px] font-bold text-center bg-transparent outline-none placeholder:text-[#B5A89F] text-[#2B1D18] h-full min-h-[2rem] py-0.5 resize-none overflow-hidden leading-tight" 
                                   placeholder="Tên A" 
                                 />
                              </td>

@@ -302,29 +302,29 @@ export const ShortcutModal: React.FC<ShortcutModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-[#FAF7F2] w-full max-w-2xl rounded-2xl shadow-2xl border border-[#D7CCC8] flex flex-col max-h-[90vh] overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 z-50 bg-[#1B110D]/55 backdrop-blur-sm flex items-center justify-center p-4">
+      <div className="bg-[#F6F2EA] w-full max-w-2xl rounded-2xl shadow-2xl border border-[#DED5C9] flex flex-col max-h-[90vh] overflow-hidden animate-in fade-in zoom-in-95 duration-200">
         
         {/* HEADER */}
-        <div className="bg-[#3E2723] text-[#FFECB3] px-5 py-3.5 flex items-center justify-between border-b border-[#5D4037]">
+        <div className="bg-[#2B1D18] text-[#FBF6EC] px-5 py-3.5 flex items-center justify-between border-b border-[#3D2922]">
           <div className="flex items-center gap-2.5">
-            <div className="bg-[#5D4037] p-1.5 rounded-lg text-[#FFECB3]">
-              <Keyboard size={18} />
+            <div className="w-8 h-8 rounded-lg bg-[#3B2821] border border-[#5A4238] flex items-center justify-center text-[#F3D598]">
+              <Keyboard size={17} />
             </div>
             <div>
-              <h2 className="text-base font-bold text-white tracking-wide">Quản lý Bảng Gõ Tắt</h2>
-              <p className="text-[11px] text-[#D7CCC8]">Tự động thay thế từ viết tắt khi gõ (ví dụ: <span className="text-[#FFECB3] font-mono">xh</span> → <span className="text-[#FFECB3] font-bold">xe hơi</span>)</p>
+              <h2 className="font-editorial text-lg font-bold text-[#FBF6EC] tracking-tight">Quản lý Bảng Gõ Tắt</h2>
+              <p className="text-[11px] text-[#C8BCB3]">Tự động thay thế từ viết tắt khi gõ (ví dụ: <span className="text-[#F3D598] font-mono">xh</span> → <span className="text-[#F3D598] font-semibold">xe hơi</span>)</p>
             </div>
           </div>
           
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
             {/* Global toggle */}
             <button
               onClick={handleToggleGlobal}
-              className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold transition-all ${
+              className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                 enabled 
-                  ? 'bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-600/40' 
-                  : 'bg-rose-900/40 text-rose-300 border border-rose-700/40 hover:bg-rose-900/60'
+                  ? 'bg-emerald-950/60 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-900/70' 
+                  : 'bg-rose-950/60 text-rose-300 border border-rose-700/40 hover:bg-rose-900/70'
               }`}
               title="Bật/Tắt tính năng gõ tắt"
             >
@@ -334,7 +334,7 @@ export const ShortcutModal: React.FC<ShortcutModalProps> = ({
 
             <button 
               onClick={onClose}
-              className="text-[#D7CCC8] hover:text-white p-1 rounded-lg hover:bg-[#5D4037] transition-colors"
+              className="text-[#C8BCB3] hover:text-[#FBF6EC] p-1.5 rounded-lg hover:bg-[#3B2821] transition-colors cursor-pointer"
             >
               <X size={18} />
             </button>
@@ -342,10 +342,10 @@ export const ShortcutModal: React.FC<ShortcutModalProps> = ({
         </div>
 
         {/* NOVEL SELECTION BAR */}
-        <div className="bg-[#EFEBE9] px-5 py-2.5 flex flex-wrap items-center justify-between gap-2 border-b border-[#D7CCC8]">
+        <div className="bg-[#EFE9DE] px-5 py-2.5 flex flex-wrap items-center justify-between gap-2 border-b border-[#DED5C9]">
           <div className="flex items-center gap-2">
-            <Book size={14} className="text-[#5D4037]" />
-            <span className="text-xs font-bold text-[#5D4037]">Truyện đang chọn:</span>
+            <Book size={14} className="text-[#8F5E24]" />
+            <span className="text-xs font-bold text-[#4A332B]">Truyện đang chọn:</span>
             {novels.length > 0 ? (
               <select
                 value={activeNovelId}
@@ -354,7 +354,7 @@ export const ShortcutModal: React.FC<ShortcutModalProps> = ({
                   setActiveNovelId(nextId);
                   onSelectNovel?.(nextId);
                 }}
-                className="bg-white border border-[#BCAAA4] rounded-lg px-2.5 py-1 text-xs font-bold text-[#3E2723] outline-none focus:ring-1 focus:ring-[#5D4037] shadow-sm"
+                className="bg-[#FFFEFA] border border-[#DED5C9] rounded-lg px-2.5 py-1 text-xs font-bold text-[#2B1D18] outline-none focus:border-[#8F5E24] focus:ring-1 focus:ring-[#8F5E24] shadow-2xs"
               >
                 <option value="">-- Truyện mặc định (Chung) --</option>
                 {novels.map(n => (
@@ -362,7 +362,7 @@ export const ShortcutModal: React.FC<ShortcutModalProps> = ({
                 ))}
               </select>
             ) : (
-              <span className="text-xs font-bold text-[#3E2723] bg-white px-2.5 py-1 rounded-lg border border-[#D7CCC8] shadow-sm">
+              <span className="text-xs font-bold text-[#2B1D18] bg-[#FFFEFA] px-2.5 py-1 rounded-lg border border-[#DED5C9] shadow-2xs">
                 {currentNovelObj ? currentNovelObj.name : 'Truyện mặc định / Chung'}
               </span>
             )}
@@ -383,14 +383,14 @@ export const ShortcutModal: React.FC<ShortcutModalProps> = ({
                       .finally(() => setIsSyncing(false));
                   }
                 }}
-                className="flex items-center gap-1 text-[11px] font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 hover:bg-emerald-100 transition-colors"
+                className="flex items-center gap-1 text-[11px] font-semibold text-[#2B6B4F] bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200 hover:bg-emerald-100 transition-colors cursor-pointer"
                 title="Dữ liệu gõ tắt được tự động lưu lên Firestore theo từng truyện"
               >
                 <RefreshCw size={11} className={isSyncing ? "animate-spin" : ""} />
                 <span>{isSyncing ? 'Đang đồng bộ...' : 'Tự lưu Firestore'}</span>
               </button>
             ) : (
-              <span className="text-[10px] text-amber-800 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200" title="Đăng nhập để đồng bộ lên Firestore">
+              <span className="text-[10px] font-medium text-[#8F5E24] bg-amber-50 px-2.5 py-1 rounded-md border border-[#8F5E24]/30" title="Đăng nhập để đồng bộ lên Firestore">
                 Lưu cục bộ (Đăng nhập để lưu Firestore)
               </span>
             )}
@@ -400,7 +400,7 @@ export const ShortcutModal: React.FC<ShortcutModalProps> = ({
         {/* TOAST MESSAGE */}
         {message && (
           <div className={`px-4 py-2 text-xs font-semibold flex items-center justify-between ${
-            message.type === 'success' ? 'bg-emerald-50 text-emerald-800 border-b border-emerald-200' : 'bg-red-50 text-red-800 border-b border-red-200'
+            message.type === 'success' ? 'bg-emerald-50 text-[#2B6B4F] border-b border-emerald-200' : 'bg-red-50 text-red-700 border-b border-red-200'
           }`}>
             <span>{message.text}</span>
             <button onClick={() => setMessage(null)}><X size={12} /></button>
@@ -411,9 +411,9 @@ export const ShortcutModal: React.FC<ShortcutModalProps> = ({
         <div className="flex-1 overflow-y-auto p-4 space-y-4">
           
           {/* QUICK ADD FORM */}
-          <div className="bg-white p-3.5 rounded-xl border border-[#D7CCC8] shadow-sm">
-            <h3 className="text-xs font-bold text-[#5D4037] uppercase tracking-wider mb-2 flex items-center gap-1.5">
-              <Plus size={14} className="text-[#8D6E63]" /> Thêm phím tắt mới
+          <div className="bg-[#FFFEFA] p-3.5 rounded-xl border border-[#DED5C9] shadow-2xs">
+            <h3 className="text-xs font-bold text-[#4A332B] uppercase tracking-wider mb-2 flex items-center gap-1.5">
+              <Plus size={14} className="text-[#8F5E24]" /> Thêm phím tắt mới
             </h3>
             <form onSubmit={handleAddSingle} className="grid grid-cols-1 sm:grid-cols-12 gap-2">
               <div className="sm:col-span-4">
@@ -422,7 +422,7 @@ export const ShortcutModal: React.FC<ShortcutModalProps> = ({
                   value={newShortcut}
                   onChange={(e) => setNewShortcut(e.target.value)}
                   placeholder="Viết tắt (vd: xh, dc, ko)"
-                  className="w-full text-xs px-3 py-2 border border-[#D7CCC8] rounded-lg bg-[#FAFAFA] font-mono focus:bg-white focus:ring-1 focus:ring-[#8D6E63] outline-none"
+                  className="w-full text-xs px-3 py-2 border border-[#DED5C9] rounded-lg bg-[#FBF9F4] text-[#2B1D18] font-mono focus:bg-[#FFFEFA] focus:border-[#8F5E24] focus:ring-1 focus:ring-[#8F5E24] outline-none placeholder:text-[#B5A89F]"
                 />
               </div>
               <div className="sm:col-span-6">
@@ -431,55 +431,55 @@ export const ShortcutModal: React.FC<ShortcutModalProps> = ({
                   value={newExpansion}
                   onChange={(e) => setNewExpansion(e.target.value)}
                   placeholder="Cụm từ đầy đủ (vd: xe hơi, được, không)"
-                  className="w-full text-xs px-3 py-2 border border-[#D7CCC8] rounded-lg bg-[#FAFAFA] focus:bg-white focus:ring-1 focus:ring-[#8D6E63] outline-none"
+                  className="w-full text-xs px-3 py-2 border border-[#DED5C9] rounded-lg bg-[#FBF9F4] text-[#2B1D18] focus:bg-[#FFFEFA] focus:border-[#8F5E24] focus:ring-1 focus:ring-[#8F5E24] outline-none placeholder:text-[#B5A89F]"
                 />
               </div>
               <div className="sm:col-span-2">
                 <button
                   type="submit"
-                  className="w-full bg-[#5D4037] hover:bg-[#3E2723] text-white text-xs font-bold py-2 px-3 rounded-lg transition-colors flex items-center justify-center gap-1 shadow-sm"
+                  className="w-full bg-[#2B1D18] hover:bg-[#3B2821] text-[#F3D598] text-xs font-bold py-2 px-3 rounded-lg transition-colors flex items-center justify-center gap-1 shadow-2xs cursor-pointer"
                 >
                   <Plus size={14} /> Thêm
                 </button>
               </div>
             </form>
-            <div className="mt-1.5 text-[11px] text-[#8D6E63] italic">
-              Khi gõ từ viết tắt và nhấn <kbd className="px-1 py-0.5 bg-gray-100 border border-gray-300 rounded text-[10px] font-mono">Dấu cách</kbd>, <kbd className="px-1 py-0.5 bg-gray-100 border border-gray-300 rounded text-[10px] font-mono">Enter</kbd> hoặc dấu câu, từ sẽ tự động bung ra đầy đủ. Hỗ trợ thông minh: <span className="font-mono">Xh</span> → <span className="font-semibold">Xe hơi</span>, <span className="font-mono">XH</span> → <span className="font-semibold">XE HƠI</span>.
+            <div className="mt-2 text-[11px] text-[#7C655A] italic">
+              Khi gõ từ viết tắt và nhấn <kbd className="px-1 py-0.5 bg-[#EFE9DE] border border-[#DED5C9] text-[#2B1D18] rounded text-[10px] font-mono">Dấu cách</kbd>, <kbd className="px-1 py-0.5 bg-[#EFE9DE] border border-[#DED5C9] text-[#2B1D18] rounded text-[10px] font-mono">Enter</kbd> hoặc dấu câu, từ sẽ tự động bung ra đầy đủ. Hỗ trợ thông minh: <span className="font-mono text-[#2B1D18]">Xh</span> → <span className="font-semibold text-[#2B1D18]">Xe hơi</span>, <span className="font-mono text-[#2B1D18]">XH</span> → <span className="font-semibold text-[#2B1D18]">XE HƠI</span>.
             </div>
           </div>
 
           {/* BULK IMPORT TOGGLE & PANEL */}
-          <div className="bg-white rounded-xl border border-[#D7CCC8] overflow-hidden shadow-sm">
+          <div className="bg-[#FFFEFA] rounded-xl border border-[#DED5C9] overflow-hidden shadow-2xs">
             <button
               onClick={() => setShowBulk(!showBulk)}
-              className="w-full px-3.5 py-2.5 bg-[#EFEBE9]/40 hover:bg-[#EFEBE9]/80 transition-colors flex items-center justify-between text-xs font-bold text-[#5D4037]"
+              className="w-full px-3.5 py-2.5 bg-[#F3EEE5] hover:bg-[#EFE9DE] transition-colors flex items-center justify-between text-xs font-bold text-[#2B1D18] cursor-pointer"
             >
               <span className="flex items-center gap-1.5">
-                <FileText size={14} /> Import hàng loạt / Ghi đè từ Excel ({shortcuts.length} từ)
+                <FileText size={14} className="text-[#8F5E24]" /> Import hàng loạt / Ghi đè từ Excel ({shortcuts.length} từ)
               </span>
-              <span className="text-[11px] text-[#8D6E63] underline">
+              <span className="text-[11px] text-[#8F5E24] underline">
                 {showBulk ? 'Thu gọn' : 'Mở rộng dán nhiều từ'}
               </span>
             </button>
 
             {showBulk && (
-              <div className="p-3.5 border-t border-[#D7CCC8] bg-[#FAFAFA] space-y-2.5">
+              <div className="p-3.5 border-t border-[#DED5C9] bg-[#FBF9F4] space-y-2.5">
                 <textarea
                   value={bulkText}
                   onChange={(e) => setBulkText(e.target.value)}
                   placeholder="Dán danh sách từ Excel vào đây:&#10;Cột 1: Viết tắt (xh)&#10;Cột 2: Cụm từ đầy đủ (xe hơi)&#10;Hoặc định dạng: xh = xe hơi"
-                  className="w-full h-28 text-xs p-2.5 border border-[#D7CCC8] rounded-lg bg-white outline-none resize-none focus:ring-1 focus:ring-[#8D6E63]"
+                  className="w-full h-28 text-xs p-2.5 border border-[#DED5C9] rounded-lg bg-[#FFFEFA] text-[#2B1D18] outline-none resize-none focus:border-[#8F5E24] focus:ring-1 focus:ring-[#8F5E24] placeholder:text-[#B5A89F]"
                 />
                 <div className="flex gap-2">
                   <button
                     onClick={handleBulkAdd}
-                    className="flex-1 bg-[#5D4037] hover:bg-[#4E342E] text-white text-xs font-bold py-2 rounded-lg transition-colors shadow-sm"
+                    className="flex-1 bg-[#2B1D18] hover:bg-[#3B2821] text-[#F3D598] text-xs font-bold py-2 rounded-lg transition-colors shadow-2xs cursor-pointer"
                   >
                     + Thêm nối tiếp (Giữ từ cũ)
                   </button>
                   <button
                     onClick={handleBulkOverwrite}
-                    className="flex-1 bg-red-700 hover:bg-red-800 text-white text-xs font-bold py-2 rounded-lg transition-colors shadow-sm"
+                    className="flex-1 bg-red-700 hover:bg-red-800 text-white text-xs font-bold py-2 rounded-lg transition-colors shadow-2xs cursor-pointer"
                   >
                     Ghi đè toàn bộ danh sách
                   </button>
@@ -491,23 +491,23 @@ export const ShortcutModal: React.FC<ShortcutModalProps> = ({
           {/* SEARCH & ACTIONS BAR */}
           <div className="flex flex-col sm:flex-row items-center justify-between gap-2 pt-1">
             <div className="relative w-full sm:w-64">
-              <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[#8D6E63]" />
+              <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[#9C8A80]" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Tìm kiếm phím tắt..."
-                className="w-full text-xs pl-8 pr-3 py-1.5 border border-[#D7CCC8] rounded-lg bg-white outline-none focus:ring-1 focus:ring-[#8D6E63]"
+                className="w-full text-xs pl-8 pr-3 py-1.5 border border-[#DED5C9] rounded-lg bg-[#FFFEFA] text-[#2B1D18] outline-none focus:border-[#8F5E24] focus:ring-1 focus:ring-[#8F5E24] placeholder:text-[#B5A89F]"
               />
             </div>
 
             <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
               <button
                 onClick={handleExportText}
-                className="text-[11px] font-medium text-[#5D4037] hover:text-[#3E2723] px-2.5 py-1.5 rounded-lg border border-[#D7CCC8] bg-white hover:bg-[#EFEBE9] transition-colors flex items-center gap-1"
+                className="text-[11px] font-semibold text-[#4A332B] hover:text-[#2B1D18] px-2.5 py-1.5 rounded-lg border border-[#DED5C9] bg-[#FFFEFA] hover:bg-[#EFE9DE] transition-colors flex items-center gap-1 cursor-pointer"
                 title="Tải về danh sách gõ tắt dạng file văn bản"
               >
-                <Download size={12} /> Tải file .txt
+                <Download size={12} className="text-[#8F5E24]" /> Tải file .txt
               </button>
               {shortcuts.length > 0 && (
                 <button
@@ -518,7 +518,7 @@ export const ShortcutModal: React.FC<ShortcutModalProps> = ({
                       showToast('Đã xóa sạch danh sách gõ tắt của truyện');
                     }
                   }}
-                  className="text-[11px] font-medium text-red-600 hover:text-red-800 px-2.5 py-1.5 rounded-lg border border-red-200 bg-red-50 hover:bg-red-100 transition-colors flex items-center gap-1"
+                  className="text-[11px] font-semibold text-red-700 hover:text-red-800 px-2.5 py-1.5 rounded-lg border border-red-200 bg-red-50 hover:bg-red-100 transition-colors flex items-center gap-1 cursor-pointer"
                   title="Xóa tất cả phím tắt của truyện này"
                 >
                   <Trash2 size={12} /> Xóa tất cả
@@ -528,17 +528,17 @@ export const ShortcutModal: React.FC<ShortcutModalProps> = ({
           </div>
 
           {/* SHORTCUTS LIST */}
-          <div className="bg-white rounded-xl border border-[#D7CCC8] overflow-hidden shadow-sm">
-            <div className="bg-[#EFEBE9]/60 px-4 py-2 border-b border-[#D7CCC8] flex justify-between items-center text-[11px] font-bold text-[#5D4037] uppercase">
+          <div className="bg-[#FFFEFA] rounded-xl border border-[#DED5C9] overflow-hidden shadow-2xs">
+            <div className="bg-[#F3EEE5] px-4 py-2 border-b border-[#DED5C9] flex justify-between items-center text-[11px] font-bold text-[#5C4338] uppercase tracking-wider">
               <span className="w-12">Bật</span>
               <span className="w-28">Viết tắt</span>
               <span className="flex-1">Cụm từ thay thế</span>
               <span className="w-16 text-right">Thao tác</span>
             </div>
 
-            <div className="divide-y divide-[#EFEBE9] max-h-72 overflow-y-auto">
+            <div className="divide-y divide-[#EFE9DE] max-h-72 overflow-y-auto">
               {filteredShortcuts.length === 0 ? (
-                <div className="p-8 text-center text-xs text-[#8D6E63]">
+                <div className="p-8 text-center text-xs text-[#9C8A80] italic">
                   {searchQuery ? 'Không tìm thấy phím tắt phù hợp' : 'Chưa có từ gõ tắt nào. Hãy thêm từ đầu tiên ở trên!'}
                 </div>
               ) : (
@@ -548,7 +548,7 @@ export const ShortcutModal: React.FC<ShortcutModalProps> = ({
                     <div 
                       key={item.id}
                       className={`px-4 py-2 flex items-center justify-between text-xs transition-colors ${
-                        item.enabled ? 'hover:bg-[#FAF7F2]' : 'bg-gray-50/60 opacity-60'
+                        item.enabled ? 'hover:bg-[#F6F2EA]' : 'bg-[#F3EEE5]/50 opacity-65'
                       }`}
                     >
                       {/* TOGGLE */}
@@ -557,35 +557,35 @@ export const ShortcutModal: React.FC<ShortcutModalProps> = ({
                           type="checkbox"
                           checked={item.enabled}
                           onChange={() => handleToggleItem(item.id)}
-                          className="rounded text-[#5D4037] focus:ring-[#8D6E63] cursor-pointer"
+                          className="rounded text-[#2B1D18] focus:ring-[#8F5E24] cursor-pointer accent-[#2B1D18]"
                           title={item.enabled ? 'Đang bật' : 'Đang tắt'}
                         />
                       </div>
 
                       {/* SHORTCUT */}
-                      <div className="w-28 font-mono font-bold text-[#3E2723]">
+                      <div className="w-28 font-mono font-bold text-[#2B1D18]">
                         {isEditing ? (
                           <input
                             type="text"
                             value={editShortcut}
                             onChange={(e) => setEditShortcut(e.target.value)}
-                            className="w-24 text-xs px-2 py-1 border border-[#8D6E63] rounded font-mono bg-white outline-none"
+                            className="w-24 text-xs px-2 py-1 border border-[#8F5E24] rounded-md font-mono bg-[#FBF9F4] text-[#2B1D18] outline-none"
                           />
                         ) : (
-                          <span className="bg-[#EFE5D9] text-[#5D4037] px-2 py-0.5 rounded border border-[#D7CCC8]">
+                          <span className="bg-[#EFE9DE] text-[#2B1D18] px-2 py-0.5 rounded-md border border-[#DED5C9]">
                             {item.shortcut}
                           </span>
                         )}
                       </div>
 
                       {/* EXPANSION */}
-                      <div className="flex-1 text-[#4E342E] pr-2">
+                      <div className="flex-1 text-[#4A332B] pr-2">
                         {isEditing ? (
                           <input
                             type="text"
                             value={editExpansion}
                             onChange={(e) => setEditExpansion(e.target.value)}
-                            className="w-full text-xs px-2 py-1 border border-[#8D6E63] rounded bg-white outline-none"
+                            className="w-full text-xs px-2 py-1 border border-[#8F5E24] rounded-md bg-[#FBF9F4] text-[#2B1D18] outline-none"
                           />
                         ) : (
                           <span className="font-medium">{item.expansion}</span>
@@ -598,14 +598,14 @@ export const ShortcutModal: React.FC<ShortcutModalProps> = ({
                           <>
                             <button
                               onClick={() => handleSaveEdit(item.id)}
-                              className="text-emerald-700 hover:text-emerald-900 p-1 hover:bg-emerald-50 rounded"
+                              className="text-[#2B6B4F] hover:text-emerald-900 p-1 hover:bg-emerald-50 rounded-md"
                               title="Lưu"
                             >
                               <Check size={14} />
                             </button>
                             <button
                               onClick={() => setEditingId(null)}
-                              className="text-gray-500 hover:text-gray-700 p-1 hover:bg-gray-100 rounded"
+                              className="text-[#7C655A] hover:text-[#2B1D18] p-1 hover:bg-[#EFE9DE] rounded-md"
                               title="Hủy"
                             >
                               <X size={14} />
@@ -615,14 +615,14 @@ export const ShortcutModal: React.FC<ShortcutModalProps> = ({
                           <>
                             <button
                               onClick={() => handleStartEdit(item)}
-                              className="text-[#8D6E63] hover:text-[#3E2723] p-1 hover:bg-[#EFEBE9] rounded"
+                              className="text-[#7C655A] hover:text-[#2B1D18] p-1 hover:bg-[#EFE9DE] rounded-md"
                               title="Chỉnh sửa"
                             >
                               <Edit2 size={13} />
                             </button>
                             <button
                               onClick={() => handleDeleteItem(item.id)}
-                              className="text-red-500 hover:text-red-700 p-1 hover:bg-red-50 rounded"
+                              className="text-[#9C8A80] hover:text-red-700 p-1 hover:bg-red-50 rounded-md"
                               title="Xóa"
                             >
                               <Trash2 size={13} />
@@ -639,13 +639,13 @@ export const ShortcutModal: React.FC<ShortcutModalProps> = ({
         </div>
 
         {/* FOOTER */}
-        <div className="bg-[#EFEBE9]/60 px-5 py-3 border-t border-[#D7CCC8] flex justify-between items-center">
-          <div className="text-xs text-[#5D4037] font-semibold">
-            Tổng cộng: <span className="font-bold text-[#3E2723]">{shortcuts.length}</span> từ gõ tắt ({shortcuts.filter(s => s.enabled).length} đang bật)
+        <div className="bg-[#EFE9DE] px-5 py-3 border-t border-[#DED5C9] flex justify-between items-center">
+          <div className="text-xs text-[#5C4338] font-semibold tabular-nums">
+            Tổng cộng: <span className="font-bold text-[#2B1D18]">{shortcuts.length}</span> từ gõ tắt ({shortcuts.filter(s => s.enabled).length} đang bật)
           </div>
           <button
             onClick={onClose}
-            className="bg-[#5D4037] hover:bg-[#3E2723] text-white text-xs font-bold px-4 py-2 rounded-xl transition-colors shadow-sm"
+            className="bg-[#2B1D18] hover:bg-[#3B2821] text-[#F3D598] text-xs font-bold px-4 py-2 rounded-lg transition-colors shadow-2xs cursor-pointer"
           >
             Đóng
           </button>

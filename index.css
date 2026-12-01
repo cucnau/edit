@@ -41,3 +41,1833 @@ body::-webkit-scrollbar {
   -ms-overflow-style: none !important;
   scrollbar-width: none !important;
 }
+
+/* ============================================================================
+   HIỆU ỨNG NỀN & CHUYỂN ĐỘNG THEME
+   ============================================================================ */
+@keyframes theme-snow-fall {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(var(--snow-drift, 16px), 48vh, 0) rotate(180deg);
+  }
+  100% {
+    transform: translate3d(0, 108vh, 0) rotate(360deg);
+  }
+}
+
+@keyframes theme-twinkle {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.82);
+  }
+  50% {
+    opacity: 0.96;
+    transform: scale(1.28);
+  }
+}
+
+@keyframes theme-fairy-glow {
+  0%, 100% {
+    opacity: 0.48;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.22);
+  }
+}
+
+@keyframes theme-xmas-rise {
+  0% {
+    transform: translate3d(0, 108vh, 0) scale(0.85);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.45;
+  }
+  85% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate3d(var(--snow-drift, 14px), -12vh, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.theme-snowflake,
+.theme-festive-flake,
+.theme-snow-crystal {
+  position: absolute;
+  top: -18px;
+  animation-name: theme-snow-fall;
+  animation-duration: 10s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.theme-xmas-orb {
+  position: absolute;
+  top: 0;
+  border-radius: 9999px;
+  animation-name: theme-xmas-rise;
+  animation-duration: 12s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.theme-fairy-bulb-svg {
+  animation-name: theme-fairy-glow;
+  animation-duration: 2.2s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.theme-snowflake,
+.theme-festive-flake {
+  border-radius: 9999px;
+}
+
+.theme-snowflake {
+  background-color: #ffffff;
+  box-shadow: 0 0 8px rgba(224, 242, 254, 0.94);
+}
+
+.theme-twinkle-star {
+  position: absolute;
+  border-radius: 9999px;
+  background-color: #e0f2fe;
+  box-shadow: 0 0 8px rgba(186, 230, 253, 0.98);
+  animation-name: theme-twinkle;
+  animation-duration: 2.8s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+/* ============================================================================
+   THEME 2: MÙA ĐÔNG (ĐÊM ĐÔNG TUYẾT TRẮNG)
+   Bầu trời cực quang sâu thẳm, thẻ kính băng mờ sương, chữ trắng tuyết sắc nét
+   ============================================================================ */
+html[data-theme="winter"],
+html[data-theme="winter"] body {
+  background-color: #050E20;
+  background-image:
+    radial-gradient(ellipse 85% 52% at 15% 0%, rgba(56, 189, 248, 0.2) 0%, transparent 62%),
+    radial-gradient(ellipse 68% 46% at 88% 6%, rgba(186, 230, 253, 0.16) 0%, transparent 56%),
+    radial-gradient(ellipse 60% 42% at 50% 100%, rgba(14, 165, 233, 0.12) 0%, transparent 65%),
+    linear-gradient(180deg, #040B19 0%, #091730 55%, #0D2345 100%);
+  background-attachment: fixed;
+  color: #F4F9FF;
+  color-scheme: dark;
+}
+
+html[data-theme="winter"] ::selection {
+  background-color: rgba(125, 211, 252, 0.38);
+  color: #FFFFFF;
+}
+
+html[data-theme="winter"] input,
+html[data-theme="winter"] textarea,
+html[data-theme="winter"] select {
+  caret-color: #7DD3FC;
+}
+
+html[data-theme="winter"] select option,
+html[data-theme="winter"] option.text-black.bg-white {
+  background-color: #0D1E3A;
+  color: #F4F9FF;
+}
+
+html[data-theme="winter"] .atelier-backdrop {
+  background:
+    radial-gradient(ellipse 80% 55% at 22% 5%, rgba(56, 189, 248, 0.2) 0%, transparent 65%),
+    radial-gradient(ellipse 65% 45% at 84% 10%, rgba(186, 230, 253, 0.15) 0%, transparent 60%),
+    linear-gradient(180deg, #040B19 0%, #0A1B38 100%);
+}
+
+/* Header băng sương có viền ánh tuyết */
+html[data-theme="winter"] header {
+  background: linear-gradient(180deg, rgba(6, 16, 36, 0.94) 0%, rgba(11, 28, 56, 0.92) 100%);
+  backdrop-filter: blur(14px);
+  border-bottom-color: rgba(125, 211, 252, 0.34);
+  box-shadow: 0 4px 26px -6px rgba(2, 132, 199, 0.34), inset 0 -1px 0 rgba(224, 242, 254, 0.24);
+}
+
+/* --- NỀN TRANG & BỀ MẶT KÍNH BĂNG --- */
+html[data-theme="winter"] .bg-\[\#F6F2EA\],
+html[data-theme="winter"] .bg-\[\#F5E6D3\],
+html[data-theme="winter"] .bg-\[\#F5EAD7\] {
+  background-color: #071329;
+}
+
+html[data-theme="winter"] .min-h-screen.bg-\[\#F5E6D3\],
+html[data-theme="winter"] .min-h-screen.bg-\[\#F6F2EA\] {
+  background-color: transparent;
+  background-image: none;
+}
+
+html[data-theme="winter"] main.bg-\[\#F5E6D3\] {
+  background-color: transparent;
+}
+
+html[data-theme="winter"] .bg-\[\#EFE9DE\],
+html[data-theme="winter"] .bg-\[\#EFE5D9\],
+html[data-theme="winter"] .bg-\[\#E5DDD2\],
+html[data-theme="winter"] .bg-\[\#F3EEE5\],
+html[data-theme="winter"] .bg-\[\#F3EFE7\]\/75 {
+  background-color: rgba(12, 29, 58, 0.92);
+}
+
+html[data-theme="winter"] section.bg-\[\#EFE5D9\] {
+  background: linear-gradient(135deg, rgba(10, 27, 56, 0.88) 0%, rgba(17, 45, 88, 0.84) 100%);
+  backdrop-filter: blur(10px);
+  border-bottom-color: rgba(125, 211, 252, 0.28);
+}
+
+html[data-theme="winter"] .bg-\[\#EFE9DE\]\/75,
+html[data-theme="winter"] .bg-\[\#EFE9DE\]\/80,
+html[data-theme="winter"] .bg-\[\#EFE5D9\]\/60,
+html[data-theme="winter"] .bg-\[\#F3EEE5\]\/50,
+html[data-theme="winter"] .bg-\[\#E3DBD0\]\/80,
+html[data-theme="winter"] .bg-\[\#E5DEC9\]\/65 {
+  background-color: rgba(15, 36, 70, 0.72);
+}
+
+html[data-theme="winter"] .bg-\[\#FFFEFA\],
+html[data-theme="winter"] .bg-\[\#FFFDF7\],
+html[data-theme="winter"] .bg-white {
+  background-color: #102344;
+}
+
+html[data-theme="winter"] .rounded-xl.bg-\[\#FFFEFA\],
+html[data-theme="winter"] .rounded-2xl.bg-\[\#FFFEFA\],
+html[data-theme="winter"] .rounded-xl.bg-\[\#FFFDF7\],
+html[data-theme="winter"] .rounded-2xl.bg-\[\#FFFDF7\],
+html[data-theme="winter"] .rounded-xl.bg-white,
+html[data-theme="winter"] .rounded-2xl.bg-white {
+  background-color: rgba(15, 34, 66, 0.86);
+  backdrop-filter: blur(8px);
+  box-shadow: inset 0 1px 0 rgba(224, 242, 254, 0.16), 0 12px 28px -12px rgba(2, 8, 22, 0.68);
+}
+
+html[data-theme="winter"] .bg-\[\#FFFEFA\]\/70,
+html[data-theme="winter"] .bg-white\/80,
+html[data-theme="winter"] .bg-white\/90,
+html[data-theme="winter"] .bg-white\/70 {
+  background-color: rgba(17, 38, 72, 0.88);
+}
+
+html[data-theme="winter"] .bg-\[\#FFFDF7\]\/30 {
+  background-color: rgba(17, 38, 72, 0.45);
+}
+
+html[data-theme="winter"] .bg-white\/5 {
+  background-color: rgba(186, 230, 253, 0.08);
+}
+
+html[data-theme="winter"] .bg-white\/10 {
+  background-color: rgba(186, 230, 253, 0.14);
+}
+
+html[data-theme="winter"] .bg-\[\#FBF9F4\],
+html[data-theme="winter"] .bg-\[\#FAF7F2\],
+html[data-theme="winter"] .bg-\[\#FAFAFA\],
+html[data-theme="winter"] .bg-\[\#f8f7f5\],
+html[data-theme="winter"] .bg-\[\#EFEBE9\],
+html[data-theme="winter"] .bg-\[\#F5F2F0\] {
+  background-color: #142C53;
+}
+
+html[data-theme="winter"] .bg-\[\#FAFAFA\]\/40,
+html[data-theme="winter"] .bg-\[\#EFEBE9\]\/30,
+html[data-theme="winter"] .bg-\[\#EFEBE9\]\/40,
+html[data-theme="winter"] .bg-\[\#EFEBE9\]\/50,
+html[data-theme="winter"] .bg-\[\#EFEBE9\]\/60,
+html[data-theme="winter"] .bg-\[\#F5F5F5\]\/30,
+html[data-theme="winter"] .bg-\[\#F5F5F5\]\/40 {
+  background-color: rgba(20, 44, 83, 0.56);
+}
+
+html[data-theme="winter"] .bg-\[\#DED5C9\],
+html[data-theme="winter"] .bg-\[\#D7CCC8\],
+html[data-theme="winter"] .bg-\[\#D6CCC0\] {
+  background-color: #1D3A69;
+}
+
+html[data-theme="winter"] .bg-\[\#D7CCC8\]\/30,
+html[data-theme="winter"] .bg-\[\#D7CCC8\]\/40,
+html[data-theme="winter"] .bg-\[\#D7CCC8\]\/50,
+html[data-theme="winter"] .bg-\[\#D7CCC8\]\/60,
+html[data-theme="winter"] .bg-\[\#D7CCC8\]\/70,
+html[data-theme="winter"] .bg-\[\#D7CCC8\]\/80 {
+  background-color: rgba(38, 72, 125, 0.48);
+}
+
+html[data-theme="winter"] .bg-\[\#2B1D18\],
+html[data-theme="winter"] .bg-\[\#4E342E\],
+html[data-theme="winter"] .bg-\[\#1F1410\] {
+  background-color: #091A36;
+}
+
+html[data-theme="winter"] .bg-\[\#1F1410\]\/60,
+html[data-theme="winter"] .bg-\[\#1B110D\]\/55,
+html[data-theme="winter"] .bg-black\/40,
+html[data-theme="winter"] .bg-black\/50 {
+  background-color: rgba(3, 9, 22, 0.76);
+}
+
+html[data-theme="winter"] .bg-\[\#3B2821\],
+html[data-theme="winter"] .bg-\[\#3E2723\],
+html[data-theme="winter"] .bg-\[\#4A352D\],
+html[data-theme="winter"] .bg-\[\#5D4037\],
+html[data-theme="winter"] .bg-stone-800,
+html[data-theme="winter"] .bg-stone-900 {
+  background-color: #15315C;
+}
+
+html[data-theme="winter"] .bg-\[\#5D4037\]\/20,
+html[data-theme="winter"] .bg-\[\#5D4037\]\/30,
+html[data-theme="winter"] .bg-\[\#5D4037\]\/40,
+html[data-theme="winter"] .bg-\[\#5D4037\]\/50,
+html[data-theme="winter"] .bg-\[\#5D4037\]\/80 {
+  background-color: rgba(24, 54, 100, 0.76);
+}
+
+html[data-theme="winter"] .bg-\[\#8F5E24\],
+html[data-theme="winter"] .bg-\[\#8D6E63\] {
+  background-color: #0284C7;
+}
+
+html[data-theme="winter"] .bg-\[\#2B6B4F\],
+html[data-theme="winter"] .bg-\[\#2E7D32\] {
+  background-color: #0284C7;
+}
+
+html[data-theme="winter"] .bg-\[\#E64A19\] {
+  background-color: #0284C7;
+}
+
+html[data-theme="winter"] .bg-\[\#A8988E\],
+html[data-theme="winter"] .bg-\[\#A69386\],
+html[data-theme="winter"] .bg-\[\#A1887F\] {
+  background-color: #466082;
+}
+
+html[data-theme="winter"] .bg-\[\#F3D598\],
+html[data-theme="winter"] .bg-\[\#FFECB3\] {
+  background-color: #E0F2FE;
+}
+
+html[data-theme="winter"] .bg-\[\#FFE082\] {
+  background-color: #BAE6FD;
+}
+
+html[data-theme="winter"] .bg-\[\#F3D598\]\/20,
+html[data-theme="winter"] .bg-\[\#FFECB3\]\/20 {
+  background-color: rgba(186, 230, 253, 0.22);
+}
+
+html[data-theme="winter"] .bg-\[\#F3D598\]\/45,
+html[data-theme="winter"] .bg-\[\#F3D598\]\/50,
+html[data-theme="winter"] .bg-\[\#F3D598\]\/70 {
+  background-color: rgba(56, 189, 248, 0.28);
+}
+
+html[data-theme="winter"] .bg-\[\#fffbeb\],
+html[data-theme="winter"] .bg-\[\#FFF8E1\],
+html[data-theme="winter"] .bg-\[\#FFF9C4\],
+html[data-theme="winter"] .bg-\[\#FFB300\] {
+  background-color: #163766;
+}
+
+html[data-theme="winter"] .bg-gray-600\/40 {
+  background-color: rgba(100, 116, 139, 0.38);
+}
+
+/* Nút bấm chính mang sắc xanh băng phát sáng nhẹ */
+html[data-theme="winter"] button.bg-\[\#2B1D18\],
+html[data-theme="winter"] button.bg-\[\#3E2723\],
+html[data-theme="winter"] button.bg-\[\#4E342E\] {
+  background: linear-gradient(180deg, #1E64BE 0%, #154A8F 100%);
+  border-color: rgba(186, 230, 253, 0.4);
+  box-shadow: 0 4px 14px -4px rgba(56, 189, 248, 0.35), inset 0 1px 0 rgba(224, 242, 254, 0.22);
+}
+
+/* Gradients */
+html[data-theme="winter"] .from-\[\#FFFDF7\] {
+  --tw-gradient-from: #102344;
+}
+html[data-theme="winter"] .from-\[\#8F5E24\] {
+  --tw-gradient-from: #38BDF8;
+}
+html[data-theme="winter"] .via-\[\#E5BE78\] {
+  --tw-gradient-via: #E0F2FE;
+}
+html[data-theme="winter"] .to-\[\#2B1D18\] {
+  --tw-gradient-to: #1D4ED8;
+}
+
+/* --- CHỮ (TRẮNG TUYẾT & XANH BĂNG ĐỘ TƯƠNG PHẢN CAO) --- */
+html[data-theme="winter"] .text-\[\#2B1D18\],
+html[data-theme="winter"] .text-\[\#3E2723\],
+html[data-theme="winter"] .text-black,
+html[data-theme="winter"] .text-stone-800,
+html[data-theme="winter"] .text-stone-700,
+html[data-theme="winter"] .text-gray-700 {
+  color: #F4F9FF;
+}
+
+html[data-theme="winter"] .text-white {
+  color: #FFFFFF;
+}
+
+html[data-theme="winter"] .text-\[\#5C4338\],
+html[data-theme="winter"] .text-\[\#4E342E\],
+html[data-theme="winter"] .text-\[\#4A332B\],
+html[data-theme="winter"] .text-\[\#4A352D\],
+html[data-theme="winter"] .text-\[\#5D4037\],
+html[data-theme="winter"] .text-stone-600,
+html[data-theme="winter"] .text-stone-100 {
+  color: #D8EAFE;
+}
+
+html[data-theme="winter"] .text-\[\#7C655A\],
+html[data-theme="winter"] .text-\[\#795548\],
+html[data-theme="winter"] .text-\[\#6D4C41\],
+html[data-theme="winter"] .text-\[\#8E766B\],
+html[data-theme="winter"] .text-stone-500,
+html[data-theme="winter"] .text-gray-500,
+html[data-theme="winter"] .text-gray-300 {
+  color: #A4C5EA;
+}
+
+html[data-theme="winter"] .text-\[\#9C8A80\],
+html[data-theme="winter"] .text-\[\#8D6E63\],
+html[data-theme="winter"] .text-\[\#A1887F\],
+html[data-theme="winter"] .text-stone-400 {
+  color: #84ABD6;
+}
+
+html[data-theme="winter"] .text-\[\#B5A89F\],
+html[data-theme="winter"] .text-\[\#BCAAA4\],
+html[data-theme="winter"] .placeholder\:text-\[\#B5A89F\]::placeholder,
+html[data-theme="winter"] .placeholder\:text-\[\#BCAAA4\]::placeholder {
+  color: #6B90BA;
+}
+
+html[data-theme="winter"] .text-\[\#F3D598\],
+html[data-theme="winter"] .text-\[\#FFECB3\],
+html[data-theme="winter"] .text-\[\#FBF6EC\],
+html[data-theme="winter"] .text-\[\#F5EAD7\],
+html[data-theme="winter"] .text-\[\#F5E6D3\] {
+  color: #E0F2FE;
+}
+
+html[data-theme="winter"] .text-\[\#F3D598\]\/90,
+html[data-theme="winter"] .text-\[\#FFECB3\]\/90 {
+  color: rgba(224, 242, 254, 0.94);
+}
+
+html[data-theme="winter"] .text-\[\#C8BCB3\],
+html[data-theme="winter"] .text-\[\#C8BCB0\],
+html[data-theme="winter"] .text-\[\#D7CCC8\],
+html[data-theme="winter"] .text-\[\#D8CBB9\],
+html[data-theme="winter"] .text-\[\#E5DBD2\],
+html[data-theme="winter"] .text-\[\#E6D9C7\] {
+  color: #C7E0FA;
+}
+
+html[data-theme="winter"] .text-\[\#E6D9C7\]\/80 {
+  color: rgba(199, 224, 250, 0.88);
+}
+
+html[data-theme="winter"] .text-\[\#FFFDF7\] {
+  color: #FFFFFF;
+}
+
+html[data-theme="winter"] .text-\[\#8F5E24\] {
+  color: #7DD3FC;
+}
+
+html[data-theme="winter"] .text-\[\#2B6B4F\],
+html[data-theme="winter"] .text-\[\#C8E6C9\] {
+  color: #7DD3FC;
+}
+
+html[data-theme="winter"] .text-\[\#2B6B4F\]\/80 {
+  color: rgba(125, 211, 252, 0.9);
+}
+
+html[data-theme="winter"] .text-\[\#3E2723\]\/70 {
+  color: rgba(244, 249, 255, 0.84);
+}
+
+html[data-theme="winter"] .text-\[\#A1887F\]\/40,
+html[data-theme="winter"] .text-\[\#A1887F\]\/60 {
+  color: rgba(132, 171, 214, 0.72);
+}
+
+/* Bảo vệ tương phản chữ trên nền trắng tuyết (#F3D598 / #FFECB3 / #FFE082) */
+html[data-theme="winter"] .bg-\[\#F3D598\],
+html[data-theme="winter"] .bg-\[\#F3D598\] .text-\[\#2B1D18\],
+html[data-theme="winter"] .bg-\[\#F3D598\] .text-\[\#3E2723\],
+html[data-theme="winter"] .bg-\[\#FFECB3\],
+html[data-theme="winter"] .bg-\[\#FFECB3\].text-\[\#2B1D18\],
+html[data-theme="winter"] .bg-\[\#FFECB3\].text-\[\#3E2723\],
+html[data-theme="winter"] .bg-\[\#FFECB3\] .text-\[\#3E2723\],
+html[data-theme="winter"] .bg-\[\#FFE082\],
+html[data-theme="winter"] .bg-\[\#FFE082\].text-\[\#3E2723\],
+html[data-theme="winter"] .bg-\[\#FFE082\] .text-\[\#3E2723\] {
+  color: #071224;
+}
+
+/* --- HOVER / FOCUS / DISABLED --- */
+html[data-theme="winter"] .hover\:bg-white:hover,
+html[data-theme="winter"] .hover\:bg-\[\#FFFEFA\]:hover,
+html[data-theme="winter"] .hover\:bg-\[\#FFFDF7\]:hover,
+html[data-theme="winter"] .hover\:bg-\[\#FBF9F4\]:hover,
+html[data-theme="winter"] .hover\:bg-\[\#F6F2EA\]:hover,
+html[data-theme="winter"] .hover\:bg-\[\#F3EEE5\]:hover,
+html[data-theme="winter"] .hover\:bg-\[\#EFE9DE\]:hover,
+html[data-theme="winter"] .hover\:bg-\[\#EFE9DE\]\/60:hover,
+html[data-theme="winter"] .hover\:bg-\[\#EFE9DE\]\/85:hover,
+html[data-theme="winter"] .hover\:bg-\[\#EFE5D9\]:hover,
+html[data-theme="winter"] .hover\:bg-\[\#EFEBE9\]:hover,
+html[data-theme="winter"] .hover\:bg-\[\#F5F5F5\]\/40:hover,
+html[data-theme="winter"] .hover\:bg-white\/60:hover {
+  background-color: #1B3866;
+}
+
+html[data-theme="winter"] .hover\:bg-white\/10:hover {
+  background-color: rgba(186, 230, 253, 0.18);
+}
+
+html[data-theme="winter"] .hover\:bg-white\/15:hover,
+html[data-theme="winter"] .hover\:bg-white\/20:hover {
+  background-color: rgba(186, 230, 253, 0.26);
+}
+
+html[data-theme="winter"] .hover\:bg-\[\#E3DBD0\]:hover,
+html[data-theme="winter"] .hover\:bg-\[\#E3DBD0\]\/60:hover,
+html[data-theme="winter"] .hover\:bg-\[\#DED5C9\]:hover,
+html[data-theme="winter"] .hover\:bg-\[\#D7CCC8\]:hover,
+html[data-theme="winter"] .hover\:bg-\[\#D7CCC8\]\/30:hover,
+html[data-theme="winter"] .hover\:bg-\[\#D0C5B6\]:hover,
+html[data-theme="winter"] .hover\:bg-\[\#E9E1D4\]:hover,
+html[data-theme="winter"] .hover\:bg-\[\#F7F1E6\]:hover,
+html[data-theme="winter"] .hover\:bg-\[\#F5E6D3\]:hover,
+html[data-theme="winter"] .hover\:bg-\[\#F5E6D3\]\/40:hover,
+html[data-theme="winter"] .hover\:bg-\[\#F5E6D3\]\/50:hover,
+html[data-theme="winter"] .hover\:bg-stone-200:hover {
+  background-color: #21457B;
+}
+
+html[data-theme="winter"] .hover\:bg-\[\#3B2821\]:hover,
+html[data-theme="winter"] .hover\:bg-\[\#2B1D18\]:hover,
+html[data-theme="winter"] .hover\:bg-\[\#5D4037\]:hover,
+html[data-theme="winter"] .hover\:bg-\[\#5C4338\]:hover,
+html[data-theme="winter"] .hover\:bg-\[\#4E342E\]:hover,
+html[data-theme="winter"] .hover\:bg-\[\#3E2723\]:hover,
+html[data-theme="winter"] .hover\:bg-stone-700:hover,
+html[data-theme="winter"] .hover\:bg-stone-800:hover {
+  background: linear-gradient(180deg, #2573D4 0%, #1B58A8 100%);
+}
+
+html[data-theme="winter"] .hover\:bg-\[\#8F5E24\]:hover {
+  background-color: #0EA5E9;
+}
+
+html[data-theme="winter"] .hover\:bg-\[\#EACA82\]:hover,
+html[data-theme="winter"] .hover\:bg-\[\#FFE082\]:hover {
+  background-color: #BAE6FD;
+  color: #071224;
+}
+
+html[data-theme="winter"] .hover\:bg-\[\#F3D598\]\/70:hover {
+  background-color: rgba(56, 189, 248, 0.42);
+}
+
+html[data-theme="winter"] .focus\:bg-white:focus,
+html[data-theme="winter"] .focus\:bg-\[\#FFFEFA\]:focus {
+  background-color: #16305A;
+}
+
+html[data-theme="winter"] .hover\:text-white:hover,
+html[data-theme="winter"] .hover\:text-\[\#2B1D18\]:hover,
+html[data-theme="winter"] .hover\:text-\[\#3E2723\]:hover,
+html[data-theme="winter"] .hover\:text-\[\#5D4037\]:hover,
+html[data-theme="winter"] .hover\:text-\[\#FBF6EC\]:hover,
+html[data-theme="winter"] .hover\:text-\[\#F3D598\]:hover,
+html[data-theme="winter"] .hover\:text-\[\#FFECB3\]:hover,
+html[data-theme="winter"] .hover\:text-stone-600:hover {
+  color: #FFFFFF;
+}
+
+html[data-theme="winter"] .hover\:text-\[\#BF360C\]:hover {
+  color: #7DD3FC;
+}
+
+html[data-theme="winter"] button:disabled.disabled\:bg-\[\#A1887F\],
+html[data-theme="winter"] button:disabled.disabled\:bg-\[\#A8988E\],
+html[data-theme="winter"] button:disabled.disabled\:bg-\[\#D6CCC0\] {
+  background: #3B5270;
+  background-color: #3B5270;
+  border-color: rgba(148, 197, 248, 0.2);
+  box-shadow: none;
+}
+
+html[data-theme="winter"] button:disabled.disabled\:text-white {
+  color: #93B0D4;
+}
+
+/* --- VIỀN, BÓNG ĐỔ & FOCUS RING --- */
+html[data-theme="winter"] .border-\[\#DED5C9\],
+html[data-theme="winter"] .border-\[\#DED5C9\]\/70,
+html[data-theme="winter"] .border-\[\#DFD5C8\],
+html[data-theme="winter"] .border-\[\#E3DBD0\],
+html[data-theme="winter"] .border-\[\#E6DDD1\],
+html[data-theme="winter"] .border-\[\#ECE4D9\],
+html[data-theme="winter"] .border-\[\#D7CCC8\],
+html[data-theme="winter"] .border-\[\#D7CCC8\]\/60,
+html[data-theme="winter"] .border-stone-200,
+html[data-theme="winter"] .border-stone-300,
+html[data-theme="winter"] .border-gray-300,
+html[data-theme="winter"] .hover\:border-\[\#DED5C9\]:hover {
+  border-color: rgba(148, 197, 248, 0.24);
+}
+
+html[data-theme="winter"] .border-white\/15,
+html[data-theme="winter"] .border-white\/20 {
+  border-color: rgba(186, 230, 253, 0.26);
+}
+
+html[data-theme="winter"] .border-\[\#EFE9DE\],
+html[data-theme="winter"] .border-\[\#EFEBE9\],
+html[data-theme="winter"] .border-stone-100,
+html[data-theme="winter"] .divide-\[\#EFE9DE\] > :not(:last-child),
+html[data-theme="winter"] .divide-\[\#EFEBE9\] > :not(:last-child) {
+  border-color: rgba(148, 197, 248, 0.14);
+}
+
+html[data-theme="winter"] .border-\[\#2B1D18\],
+html[data-theme="winter"] .border-\[\#3D2922\],
+html[data-theme="winter"] .border-\[\#3E2723\],
+html[data-theme="winter"] .border-\[\#4A352D\],
+html[data-theme="winter"] .border-\[\#4D372F\],
+html[data-theme="winter"] .border-\[\#4E342E\],
+html[data-theme="winter"] .border-\[\#5A4238\],
+html[data-theme="winter"] .border-\[\#5D4037\] {
+  border-color: rgba(125, 211, 252, 0.3);
+}
+
+html[data-theme="winter"] .border-\[\#8F5E24\],
+html[data-theme="winter"] .border-\[\#8D6E63\],
+html[data-theme="winter"] .border-\[\#BCAAA4\],
+html[data-theme="winter"] .hover\:border-\[\#8F5E24\]:hover,
+html[data-theme="winter"] .hover\:border-\[\#8F5E24\]\/50:hover,
+html[data-theme="winter"] .hover\:border-\[\#8F5E24\]\/60:hover,
+html[data-theme="winter"] .hover\:border-\[\#8D6E63\]:hover,
+html[data-theme="winter"] .focus\:border-\[\#8F5E24\]:focus,
+html[data-theme="winter"] .focus\:border-\[\#4E342E\]:focus,
+html[data-theme="winter"] .focus\:border-\[\#FFECB3\]\/60:focus,
+html[data-theme="winter"] .focus-within\:border-\[\#8D6E63\]\/50:focus-within {
+  border-color: rgba(125, 211, 252, 0.62);
+}
+
+html[data-theme="winter"] .border-\[\#8F5E24\]\/30,
+html[data-theme="winter"] .border-\[\#8F5E24\]\/35,
+html[data-theme="winter"] .border-\[\#8F5E24\]\/50,
+html[data-theme="winter"] .border-\[\#8F5E24\]\/60 {
+  border-color: rgba(125, 211, 252, 0.42);
+}
+
+html[data-theme="winter"] .border-\[\#EACA82\],
+html[data-theme="winter"] .border-\[\#FFE082\],
+html[data-theme="winter"] .border-\[\#FFD54F\],
+html[data-theme="winter"] .border-\[\#F3D598\]\/35,
+html[data-theme="winter"] .border-\[\#FFECB3\]\/20,
+html[data-theme="winter"] .border-\[\#FFECB3\]\/25,
+html[data-theme="winter"] .border-\[\#FFECB3\]\/30,
+html[data-theme="winter"] .border-\[\#FFECB3\]\/40 {
+  border-color: rgba(186, 230, 253, 0.38);
+}
+
+html[data-theme="winter"] .ring-\[\#8F5E24\]\/25,
+html[data-theme="winter"] .ring-\[\#8F5E24\]\/30,
+html[data-theme="winter"] .ring-\[\#8F5E24\]\/35,
+html[data-theme="winter"] .ring-\[\#8F5E24\]\/50,
+html[data-theme="winter"] .focus\:ring-\[\#8F5E24\]:focus,
+html[data-theme="winter"] .focus\:ring-\[\#8D6E63\]:focus,
+html[data-theme="winter"] .focus-within\:ring-\[\#8D6E63\]\/20:focus-within {
+  --tw-ring-color: rgba(56, 189, 248, 0.45);
+}
+
+html[data-theme="winter"] .shadow-\[0_24px_60px_-15px_rgba\(27\,17\,13\,0\.45\)\],
+html[data-theme="winter"] .shadow-\[0_24px_60px_-20px_rgba\(43\,29\,24\,0\.18\)\] {
+  box-shadow: 0 24px 60px -15px rgba(2, 8, 24, 0.78), 0 0 0 1px rgba(125, 211, 252, 0.2);
+}
+
+html[data-theme="winter"] .shadow-\[0_14px_34px_rgba\(43\,29\,24\,0\.22\)\],
+html[data-theme="winter"] .shadow-\[0_14px_40px_rgba\(43\,29\,24\,0\.22\)\],
+html[data-theme="winter"] .shadow-\[0_14px_34px_rgba\(43\,29\,24\,0\.2\)\] {
+  box-shadow: 0 14px 36px rgba(2, 8, 24, 0.68), 0 0 0 1px rgba(125, 211, 252, 0.22);
+}
+
+html[data-theme="winter"] .shadow-\[0_8px_28px_-12px_rgba\(43\,29\,24\,0\.12\)\],
+html[data-theme="winter"] .shadow-\[0_4px_20px_-10px_rgba\(43\,29\,24\,0\.1\)\] {
+  box-shadow: 0 10px 30px -10px rgba(2, 8, 24, 0.65), inset 0 1px 0 rgba(224, 242, 254, 0.14);
+}
+
+html[data-theme="winter"] .accent-\[\#2B1D18\] {
+  accent-color: #38BDF8;
+}
+
+/* --- MÀU TRẠNG THÁI & PHÂN LOẠI TRONG NỀN ĐÊM ĐÔNG --- */
+html[data-theme="winter"] .bg-amber-50,
+html[data-theme="winter"] .bg-amber-50\/50,
+html[data-theme="winter"] .bg-amber-50\/70,
+html[data-theme="winter"] .bg-amber-50\/90,
+html[data-theme="winter"] .bg-amber-100,
+html[data-theme="winter"] .bg-amber-100\/70,
+html[data-theme="winter"] .bg-amber-100\/80,
+html[data-theme="winter"] .bg-amber-200 {
+  background-color: rgba(56, 189, 248, 0.2);
+}
+html[data-theme="winter"] .hover\:bg-amber-50:hover,
+html[data-theme="winter"] .hover\:bg-amber-100:hover,
+html[data-theme="winter"] .hover\:bg-amber-100\/70:hover,
+html[data-theme="winter"] .hover\:bg-amber-200\/80:hover {
+  background-color: rgba(56, 189, 248, 0.3);
+}
+html[data-theme="winter"] .bg-amber-700 {
+  background-color: #0284C7;
+}
+html[data-theme="winter"] .hover\:bg-amber-800:hover {
+  background-color: #0369A1;
+}
+html[data-theme="winter"] .text-amber-600,
+html[data-theme="winter"] .text-amber-700,
+html[data-theme="winter"] .text-amber-800,
+html[data-theme="winter"] .text-amber-900,
+html[data-theme="winter"] .text-amber-950 {
+  color: #BAE6FD;
+}
+html[data-theme="winter"] .border-amber-200,
+html[data-theme="winter"] .border-amber-200\/80,
+html[data-theme="winter"] .border-amber-200\/90,
+html[data-theme="winter"] .border-amber-300 {
+  border-color: rgba(125, 211, 252, 0.44);
+}
+html[data-theme="winter"] .ring-amber-400 {
+  --tw-ring-color: rgba(125, 211, 252, 0.78);
+}
+
+html[data-theme="winter"] .bg-red-50,
+html[data-theme="winter"] .bg-red-50\/20,
+html[data-theme="winter"] .bg-red-50\/70,
+html[data-theme="winter"] .bg-red-100 {
+  background-color: rgba(239, 68, 68, 0.18);
+}
+html[data-theme="winter"] .bg-red-600 {
+  background-color: #DC2626;
+}
+html[data-theme="winter"] .bg-red-700,
+html[data-theme="winter"] .hover\:bg-red-700:hover {
+  background-color: #B91C1C;
+}
+html[data-theme="winter"] .hover\:bg-red-800:hover {
+  background-color: #991B1B;
+}
+html[data-theme="winter"] .text-red-400,
+html[data-theme="winter"] .text-red-500,
+html[data-theme="winter"] .text-red-600,
+html[data-theme="winter"] .text-red-700,
+html[data-theme="winter"] .text-red-800,
+html[data-theme="winter"] .text-red-900,
+html[data-theme="winter"] .text-\[\#D32F2F\] {
+  color: #FCA5A5;
+}
+html[data-theme="winter"] .hover\:text-red-600:hover,
+html[data-theme="winter"] .hover\:text-red-700:hover,
+html[data-theme="winter"] .hover\:text-red-800:hover,
+html[data-theme="winter"] .hover\:text-red-900:hover,
+html[data-theme="winter"] .hover\:text-\[\#D32F2F\]:hover {
+  color: #FECACA;
+}
+html[data-theme="winter"] .border-red-200,
+html[data-theme="winter"] .hover\:border-red-200:hover {
+  border-color: rgba(248, 113, 113, 0.38);
+}
+html[data-theme="winter"] .border-red-500,
+html[data-theme="winter"] .focus\:border-red-500:focus {
+  border-color: #F87171;
+}
+html[data-theme="winter"] .focus\:ring-red-500:focus {
+  --tw-ring-color: rgba(248, 113, 113, 0.5);
+}
+html[data-theme="winter"] .hover\:bg-red-50:hover,
+html[data-theme="winter"] .hover\:bg-red-100:hover,
+html[data-theme="winter"] .hover\:bg-\[\#FFEBEE\]:hover {
+  background-color: rgba(239, 68, 68, 0.28);
+}
+
+html[data-theme="winter"] .bg-emerald-50,
+html[data-theme="winter"] .bg-emerald-50\/75,
+html[data-theme="winter"] .bg-emerald-100,
+html[data-theme="winter"] .bg-emerald-200\/70,
+html[data-theme="winter"] .bg-emerald-950\/60,
+html[data-theme="winter"] .bg-green-50,
+html[data-theme="winter"] .bg-green-100 {
+  background-color: rgba(56, 189, 248, 0.18);
+}
+html[data-theme="winter"] .bg-emerald-600,
+html[data-theme="winter"] .bg-green-500 {
+  background-color: #0284C7;
+}
+html[data-theme="winter"] .bg-emerald-700 {
+  background-color: #0369A1;
+}
+html[data-theme="winter"] .hover\:bg-emerald-800:hover {
+  background-color: #075985;
+}
+html[data-theme="winter"] .text-emerald-300,
+html[data-theme="winter"] .text-emerald-600,
+html[data-theme="winter"] .text-emerald-700,
+html[data-theme="winter"] .text-emerald-800,
+html[data-theme="winter"] .text-emerald-950,
+html[data-theme="winter"] .text-green-600,
+html[data-theme="winter"] .text-green-700,
+html[data-theme="winter"] .text-green-800 {
+  color: #7DD3FC;
+}
+html[data-theme="winter"] .hover\:text-emerald-900:hover,
+html[data-theme="winter"] .hover\:text-emerald-950:hover {
+  color: #E0F2FE;
+}
+html[data-theme="winter"] .border-emerald-200,
+html[data-theme="winter"] .border-emerald-200\/80,
+html[data-theme="winter"] .border-emerald-300,
+html[data-theme="winter"] .border-emerald-500\/40,
+html[data-theme="winter"] .border-\[\#43A047\],
+html[data-theme="winter"] .border-green-200 {
+  border-color: rgba(125, 211, 252, 0.44);
+}
+html[data-theme="winter"] .fill-emerald-100 {
+  fill: rgba(56, 189, 248, 0.25);
+}
+html[data-theme="winter"] .hover\:bg-emerald-50:hover,
+html[data-theme="winter"] .hover\:bg-emerald-100:hover,
+html[data-theme="winter"] .hover\:bg-emerald-100\/60:hover,
+html[data-theme="winter"] .hover\:bg-emerald-900\/70:hover,
+html[data-theme="winter"] .hover\:bg-green-50:hover {
+  background-color: rgba(56, 189, 248, 0.28);
+}
+
+html[data-theme="winter"] .bg-blue-50,
+html[data-theme="winter"] .bg-blue-50\/50,
+html[data-theme="winter"] .bg-blue-100,
+html[data-theme="winter"] .bg-sky-50 {
+  background-color: rgba(59, 130, 246, 0.18);
+}
+html[data-theme="winter"] .hover\:bg-blue-50:hover,
+html[data-theme="winter"] .hover\:bg-blue-200:hover {
+  background-color: rgba(59, 130, 246, 0.28);
+}
+html[data-theme="winter"] .text-blue-600,
+html[data-theme="winter"] .text-blue-700,
+html[data-theme="winter"] .text-blue-800,
+html[data-theme="winter"] .text-sky-800 {
+  color: #93C5FD;
+}
+html[data-theme="winter"] .border-blue-100,
+html[data-theme="winter"] .border-blue-200,
+html[data-theme="winter"] .border-blue-300,
+html[data-theme="winter"] .border-sky-200 {
+  border-color: rgba(96, 165, 250, 0.38);
+}
+
+html[data-theme="winter"] .bg-stone-50,
+html[data-theme="winter"] .bg-stone-100,
+html[data-theme="winter"] .bg-stone-100\/80,
+html[data-theme="winter"] .bg-stone-200,
+html[data-theme="winter"] .bg-gray-100,
+html[data-theme="winter"] .bg-gray-50\/60 {
+  background-color: rgba(148, 197, 248, 0.14);
+}
+html[data-theme="winter"] .bg-purple-50,
+html[data-theme="winter"] .bg-purple-100 {
+  background-color: rgba(168, 85, 247, 0.2);
+}
+html[data-theme="winter"] .bg-indigo-100 {
+  background-color: rgba(99, 102, 241, 0.2);
+}
+html[data-theme="winter"] .bg-teal-100 {
+  background-color: rgba(56, 189, 248, 0.2);
+}
+html[data-theme="winter"] .bg-orange-100 {
+  background-color: rgba(249, 115, 22, 0.2);
+}
+html[data-theme="winter"] .bg-rose-100,
+html[data-theme="winter"] .bg-rose-950\/60 {
+  background-color: rgba(244, 63, 94, 0.2);
+}
+html[data-theme="winter"] .hover\:bg-rose-900\/70:hover {
+  background-color: rgba(244, 63, 94, 0.3);
+}
+html[data-theme="winter"] .text-purple-800,
+html[data-theme="winter"] .text-\[\#6A1B9A\] {
+  color: #D8B4FE;
+}
+html[data-theme="winter"] .text-indigo-600,
+html[data-theme="winter"] .text-indigo-800,
+html[data-theme="winter"] .text-\[\#283593\] { color: #A5B4FC; }
+html[data-theme="winter"] .text-\[\#1565C0\] { color: #93C5FD; }
+html[data-theme="winter"] .text-teal-800,
+html[data-theme="winter"] .text-\[\#00695C\] { color: #7DD3FC; }
+html[data-theme="winter"] .text-orange-800,
+html[data-theme="winter"] .text-\[\#E65100\],
+html[data-theme="winter"] .text-\[\#E64A19\] { color: #FDBA74; }
+html[data-theme="winter"] .text-\[\#D84315\],
+html[data-theme="winter"] .text-\[\#C62828\] { color: #FCA5A5; }
+html[data-theme="winter"] .text-rose-300,
+html[data-theme="winter"] .text-rose-800,
+html[data-theme="winter"] .text-\[\#C2185B\] { color: #F9A8D4; }
+html[data-theme="winter"] .text-\[\#2E7D32\],
+html[data-theme="winter"] .text-\[\#1B5E20\] { color: #7DD3FC; }
+html[data-theme="winter"] .border-purple-200,
+html[data-theme="winter"] .border-purple-300 {
+  border-color: rgba(192, 132, 252, 0.38);
+}
+html[data-theme="winter"] .border-indigo-300 {
+  border-color: rgba(129, 140, 248, 0.38);
+}
+html[data-theme="winter"] .border-teal-300 {
+  border-color: rgba(125, 211, 252, 0.42);
+}
+html[data-theme="winter"] .border-orange-300 {
+  border-color: rgba(251, 146, 60, 0.38);
+}
+html[data-theme="winter"] .border-rose-300,
+html[data-theme="winter"] .border-rose-700\/40 {
+  border-color: rgba(251, 113, 133, 0.42);
+}
+
+/* ============================================================================
+   THEME 3: CHRISTMAS (THUẦN 2 MÀU: ĐỎ ĐẬM CHỦ ĐẠO & XANH LÁ THÔNG, CHỈ CHỮ TRẮNG)
+   Mọi nền, thẻ, nút, viền, nhãn chỉ dùng Đỏ đậm (đa số) & Xanh lá thông; chỉ chữ sáng rõ
+   ============================================================================ */
+html[data-theme="christmas"],
+html[data-theme="christmas"] body {
+  background-color: #36040B;
+  background-image:
+    radial-gradient(ellipse 72% 48% at 10% 8%, rgba(139, 18, 34, 0.45) 0%, transparent 62%),
+    radial-gradient(ellipse 56% 42% at 92% 8%, rgba(18, 78, 44, 0.34) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 48% at 48% 100%, rgba(102, 10, 24, 0.45) 0%, transparent 66%),
+    linear-gradient(160deg, #2D0309 0%, #480610 56%, #1D0409 100%);
+  background-attachment: fixed;
+  color: #FFFFFF;
+  color-scheme: dark;
+}
+
+html[data-theme="christmas"] ::selection {
+  background-color: #166534;
+  color: #FFFFFF;
+}
+
+html[data-theme="christmas"] input,
+html[data-theme="christmas"] textarea,
+html[data-theme="christmas"] select {
+  caret-color: #FFFFFF;
+}
+
+html[data-theme="christmas"] select option,
+html[data-theme="christmas"] option.text-black.bg-white {
+  background-color: #4A0610;
+  color: #FFFFFF;
+}
+
+html[data-theme="christmas"] .atelier-backdrop {
+  background:
+    radial-gradient(ellipse 68% 48% at 12% 10%, rgba(139, 18, 34, 0.48) 0%, transparent 62%),
+    radial-gradient(ellipse 58% 44% at 90% 90%, rgba(18, 78, 44, 0.38) 0%, transparent 62%),
+    linear-gradient(160deg, #2D0309 0%, #480610 56%, #1D0409 100%);
+}
+
+/* Header đỏ đậm với đường viền xanh lá thông sắc nét */
+html[data-theme="christmas"] header {
+  background: linear-gradient(135deg, #3D040D 0%, #6A0A19 54%, #450610 100%);
+  border-bottom: 2px solid #165B36;
+  box-shadow: 0 6px 24px -5px rgba(24, 2, 6, 0.65);
+}
+
+/* --- NỀN & BỀ MẶT (CHỈ ĐỎ ĐẬM & XANH LÁ) --- */
+html[data-theme="christmas"] .bg-\[\#F6F2EA\],
+html[data-theme="christmas"] .bg-\[\#F5E6D3\],
+html[data-theme="christmas"] .bg-\[\#F5EAD7\] {
+  background-color: #3E050D;
+}
+
+html[data-theme="christmas"] .min-h-screen.bg-\[\#F5E6D3\],
+html[data-theme="christmas"] .min-h-screen.bg-\[\#F6F2EA\] {
+  background-color: transparent;
+  background-image: none;
+}
+
+html[data-theme="christmas"] .h-screen.bg-\[\#F5E6D3\] {
+  background-color: #36040B;
+  background-image:
+    radial-gradient(ellipse 72% 48% at 10% 8%, rgba(139, 18, 34, 0.45) 0%, transparent 62%),
+    radial-gradient(ellipse 56% 42% at 92% 8%, rgba(18, 78, 44, 0.34) 0%, transparent 60%),
+    linear-gradient(160deg, #2D0309 0%, #480610 56%, #1D0409 100%);
+  background-attachment: fixed;
+  color: #FFFFFF;
+}
+
+html[data-theme="christmas"] main.bg-\[\#F5E6D3\] {
+  background-color: transparent;
+}
+
+html[data-theme="christmas"] .border-dashed.text-\[\#BCAAA4\] {
+  background-color: rgba(88, 8, 20, 0.72);
+  border-color: #165B36;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+html[data-theme="christmas"] .bg-\[\#EFE9DE\],
+html[data-theme="christmas"] .bg-\[\#EFE5D9\],
+html[data-theme="christmas"] .bg-\[\#E5DDD2\],
+html[data-theme="christmas"] .bg-\[\#F3EEE5\],
+html[data-theme="christmas"] .bg-stone-50,
+html[data-theme="christmas"] .bg-stone-100 {
+  background-color: #43050F;
+}
+
+html[data-theme="christmas"] .bg-\[\#F3EFE7\]\/75 {
+  background-color: rgba(67, 5, 15, 0.85);
+}
+
+html[data-theme="christmas"] .bg-\[\#EFE9DE\]\/75,
+html[data-theme="christmas"] .bg-\[\#EFE9DE\]\/80,
+html[data-theme="christmas"] .bg-\[\#EFE5D9\]\/60,
+html[data-theme="christmas"] .bg-\[\#F3EEE5\]\/50,
+html[data-theme="christmas"] .bg-\[\#E3DBD0\]\/80,
+html[data-theme="christmas"] .bg-\[\#E5DEC9\]\/65,
+html[data-theme="christmas"] .bg-stone-100\/80 {
+  background-color: #4A0611;
+}
+
+/* HomeScreen dải băng xanh thông rừng đậm */
+html[data-theme="christmas"] section.bg-\[\#EFE5D9\] {
+  background: linear-gradient(135deg, #0C351F 0%, #134D2E 58%, #0C3620 100%);
+  border-bottom-color: #831222;
+  box-shadow: 0 4px 16px -4px rgba(20, 2, 6, 0.55);
+}
+html[data-theme="christmas"] section.bg-\[\#EFE5D9\] h1 {
+  color: #FFFFFF;
+}
+html[data-theme="christmas"] section.bg-\[\#EFE5D9\] p {
+  color: rgba(255, 255, 255, 0.84);
+}
+html[data-theme="christmas"] section.bg-\[\#EFE5D9\] svg.text-\[\#8D6E63\] {
+  color: rgba(255, 255, 255, 0.86);
+}
+html[data-theme="christmas"] section.bg-\[\#EFE5D9\] button.text-\[\#8D6E63\] {
+  color: rgba(255, 255, 255, 0.86);
+}
+html[data-theme="christmas"] section.bg-\[\#EFE5D9\] button.text-\[\#8D6E63\]:hover {
+  color: #FFFFFF;
+  background-color: #630B18;
+}
+html[data-theme="christmas"] section.bg-\[\#EFE5D9\] button.bg-\[\#3E2723\] {
+  background: linear-gradient(180deg, #9B182B 0%, #730F1E 100%);
+  color: #FFFFFF;
+  border: 1px solid #B91C32;
+}
+html[data-theme="christmas"] section.bg-\[\#EFE5D9\] button.bg-\[\#3E2723\]:hover {
+  background: linear-gradient(180deg, #B21D33 0%, #891224 100%);
+}
+
+/* Header các bảng & thanh tiêu đề sidebar xanh lá thông đậm */
+html[data-theme="christmas"] div.border-b.border-\[\#DED5C9\].bg-\[\#F3EEE5\],
+html[data-theme="christmas"] thead.bg-\[\#F3EEE5\],
+html[data-theme="christmas"] div.hidden.lg\:flex.bg-\[\#F3EEE5\],
+html[data-theme="christmas"] div.bg-\[\#F3EEE5\].flex.items-center.justify-between {
+  background: linear-gradient(180deg, #134A2D 0%, #0D3821 100%);
+  border-color: #831222;
+  color: #FFFFFF;
+}
+html[data-theme="christmas"] div.border-b.border-\[\#DED5C9\].bg-\[\#F3EEE5\] > div.text-\[\#2B1D18\],
+html[data-theme="christmas"] thead.bg-\[\#F3EEE5\] th,
+html[data-theme="christmas"] div.hidden.lg\:flex.bg-\[\#F3EEE5\] > div,
+html[data-theme="christmas"] div.bg-\[\#F3EEE5\].flex.items-center.justify-between {
+  color: #FFFFFF;
+  border-color: rgba(158, 27, 46, 0.55);
+}
+html[data-theme="christmas"] div.border-b.border-\[\#DED5C9\].bg-\[\#F3EEE5\] svg.text-\[\#8F5E24\] {
+  color: #FFFFFF;
+}
+html[data-theme="christmas"] div.border-b.border-\[\#DED5C9\].bg-\[\#F3EEE5\] button.text-\[\#5C4338\] {
+  color: rgba(255, 255, 255, 0.88);
+}
+html[data-theme="christmas"] div.border-b.border-\[\#DED5C9\].bg-\[\#F3EEE5\] button.text-\[\#5C4338\]:hover {
+  color: #FFFFFF;
+  background-color: #6E0D1B;
+}
+html[data-theme="christmas"] div.flex.border-b.border-\[\#DED5C9\].bg-\[\#F3EEE5\] > button.text-\[\#7C655A\] {
+  color: rgba(255, 255, 255, 0.84);
+}
+html[data-theme="christmas"] div.flex.border-b.border-\[\#DED5C9\].bg-\[\#F3EEE5\] > button.text-\[\#7C655A\]:hover {
+  background-color: #5A0916;
+  color: #FFFFFF;
+}
+
+/* Huy hiệu icon bộ truyện xanh lá thông nổi bật trên thẻ đỏ đậm */
+html[data-theme="christmas"] .w-10.h-10.rounded-lg.bg-\[\#EFE5D9\],
+html[data-theme="christmas"] .w-12.h-12.rounded-xl.bg-\[\#EFE5D9\] {
+  background-color: #134D2E;
+  color: #FFFFFF;
+  border: 1px solid #1C6E42;
+}
+
+/* Thẻ & Bề mặt chính ĐỎ ĐẬM (không còn nền trắng/hồng/be) */
+html[data-theme="christmas"] .bg-\[\#FFFEFA\],
+html[data-theme="christmas"] .bg-\[\#FFFDF7\],
+html[data-theme="christmas"] .bg-white {
+  background-color: #590814;
+}
+
+html[data-theme="christmas"] .rounded-xl.bg-\[\#FFFEFA\],
+html[data-theme="christmas"] .rounded-2xl.bg-\[\#FFFEFA\],
+html[data-theme="christmas"] .rounded-xl.bg-\[\#FFFDF7\],
+html[data-theme="christmas"] .rounded-2xl.bg-\[\#FFFDF7\],
+html[data-theme="christmas"] .rounded-xl.bg-white,
+html[data-theme="christmas"] .rounded-2xl.bg-white {
+  background-color: #590814;
+  box-shadow: 0 12px 28px -10px rgba(22, 2, 6, 0.65);
+}
+
+html[data-theme="christmas"] .bg-\[\#FFFEFA\]\/70,
+html[data-theme="christmas"] .bg-white\/80,
+html[data-theme="christmas"] .bg-white\/90,
+html[data-theme="christmas"] .bg-white\/70 {
+  background-color: #590814;
+}
+
+html[data-theme="christmas"] .bg-\[\#FFFDF7\]\/30 {
+  background-color: rgba(89, 8, 20, 0.72);
+}
+
+html[data-theme="christmas"] .bg-white\/5,
+html[data-theme="christmas"] .bg-white\/10 {
+  background-color: #6E0D1B;
+}
+
+/* Nút bật tắt (toggle switch knob) trong Sidebar giữ màu xanh lá / đỏ sáng */
+html[data-theme="christmas"] button div.bg-white.rounded-sm,
+html[data-theme="christmas"] button div.bg-white.rounded-full {
+  background-color: #EF4444;
+  border: 1px solid #991B1B;
+}
+
+/* Vùng lồng bên trong thẻ (sub-headers, alternating rows) dùng đỏ đậm trầm hơn */
+html[data-theme="christmas"] .bg-\[\#FBF9F4\],
+html[data-theme="christmas"] .bg-\[\#FAF7F2\],
+html[data-theme="christmas"] .bg-\[\#FAFAFA\],
+html[data-theme="christmas"] .bg-\[\#f8f7f5\],
+html[data-theme="christmas"] .bg-\[\#EFEBE9\],
+html[data-theme="christmas"] .bg-\[\#F5F2F0\] {
+  background-color: #470610;
+}
+
+html[data-theme="christmas"] .bg-\[\#FAFAFA\]\/40,
+html[data-theme="christmas"] .bg-\[\#EFEBE9\]\/30,
+html[data-theme="christmas"] .bg-\[\#EFEBE9\]\/40,
+html[data-theme="christmas"] .bg-\[\#EFEBE9\]\/50,
+html[data-theme="christmas"] .bg-\[\#EFEBE9\]\/60,
+html[data-theme="christmas"] .bg-\[\#F5F5F5\]\/30,
+html[data-theme="christmas"] .bg-\[\#F5F5F5\]\/40 {
+  background-color: #490610;
+}
+
+html[data-theme="christmas"] .bg-\[\#DED5C9\],
+html[data-theme="christmas"] .bg-\[\#D7CCC8\],
+html[data-theme="christmas"] .bg-\[\#D6CCC0\],
+html[data-theme="christmas"] .bg-stone-200 {
+  background-color: #700F1E;
+}
+
+html[data-theme="christmas"] .bg-\[\#D7CCC8\]\/30,
+html[data-theme="christmas"] .bg-\[\#D7CCC8\]\/40,
+html[data-theme="christmas"] .bg-\[\#D7CCC8\]\/50,
+html[data-theme="christmas"] .bg-\[\#D7CCC8\]\/60,
+html[data-theme="christmas"] .bg-\[\#D7CCC8\]\/70,
+html[data-theme="christmas"] .bg-\[\#D7CCC8\]\/80 {
+  background-color: #6B0D1B;
+}
+
+/* Nút, Tab đang chọn & Header phụ */
+html[data-theme="christmas"] .bg-\[\#2B1D18\],
+html[data-theme="christmas"] .bg-\[\#4E342E\],
+html[data-theme="christmas"] .bg-\[\#1F1410\] {
+  background-color: #46050F;
+}
+
+html[data-theme="christmas"] .bg-\[\#3B2821\],
+html[data-theme="christmas"] .bg-\[\#3E2723\],
+html[data-theme="christmas"] .bg-\[\#4A352D\],
+html[data-theme="christmas"] .bg-stone-800,
+html[data-theme="christmas"] .bg-stone-900 {
+  background-color: #6A0C1A;
+}
+
+html[data-theme="christmas"] button.bg-\[\#2B1D18\],
+html[data-theme="christmas"] button.bg-\[\#3E2723\],
+html[data-theme="christmas"] button.bg-\[\#4E342E\],
+html[data-theme="christmas"] button.bg-stone-800,
+html[data-theme="christmas"] button.bg-stone-900 {
+  background: linear-gradient(180deg, #165B36 0%, #0E3F24 100%);
+  border-color: #1F7A48;
+  color: #FFFFFF;
+}
+
+/* Nút trong header giữ đỏ đậm để màu đỏ luôn chiếm đa số trên header */
+html[data-theme="christmas"] header button.bg-\[\#3E2723\],
+html[data-theme="christmas"] header button.bg-\[\#2B1D18\],
+html[data-theme="christmas"] header .bg-\[\#5D4037\]\/20,
+html[data-theme="christmas"] header .bg-\[\#5D4037\]\/30,
+html[data-theme="christmas"] header .bg-\[\#5D4037\]\/40,
+html[data-theme="christmas"] header .bg-\[\#5D4037\]\/80 {
+  background: #46050F;
+  border-color: #8B1A2B;
+}
+
+html[data-theme="christmas"] .bg-\[\#5D4037\],
+html[data-theme="christmas"] .bg-\[\#5D4037\]\/20,
+html[data-theme="christmas"] .bg-\[\#5D4037\]\/30,
+html[data-theme="christmas"] .bg-\[\#5D4037\]\/40,
+html[data-theme="christmas"] .bg-\[\#5D4037\]\/50,
+html[data-theme="christmas"] .bg-\[\#5D4037\]\/80 {
+  background-color: #740F1F;
+}
+
+html[data-theme="christmas"] .bg-\[\#8F5E24\],
+html[data-theme="christmas"] .bg-\[\#8D6E63\] {
+  background-color: #96162A;
+}
+
+html[data-theme="christmas"] .bg-\[\#2B6B4F\],
+html[data-theme="christmas"] .bg-\[\#2E7D32\] {
+  background-color: #145331;
+}
+
+html[data-theme="christmas"] .bg-\[\#E64A19\] {
+  background-color: #96162A;
+}
+
+html[data-theme="christmas"] .bg-\[\#A8988E\],
+html[data-theme="christmas"] .bg-\[\#A69386\],
+html[data-theme="christmas"] .bg-\[\#A1887F\] {
+  background-color: #7D1B2A;
+}
+
+/* Tab đang chọn (Edit/Beta, Lưới/Danh sách, Đang hoạt động/Thùng rác) chuyển sang xanh lá thông */
+html[data-theme="christmas"] .bg-\[\#F3D598\],
+html[data-theme="christmas"] .bg-\[\#FFECB3\],
+html[data-theme="christmas"] .bg-\[\#FFE082\] {
+  background-color: #145331;
+  color: #FFFFFF;
+}
+
+html[data-theme="christmas"] div.bg-\[\#EFE5D9\] > button.bg-\[\#FFFDF7\],
+html[data-theme="christmas"] div.bg-\[\#F3EEE5\] > button.bg-\[\#FFFDF7\] {
+  background-color: #145331;
+  color: #FFFFFF;
+}
+
+html[data-theme="christmas"] .bg-\[\#F3D598\]\/20,
+html[data-theme="christmas"] .bg-\[\#FFECB3\]\/20 {
+  background-color: #145331;
+}
+
+html[data-theme="christmas"] .bg-\[\#F3D598\]\/45,
+html[data-theme="christmas"] .bg-\[\#F3D598\]\/50,
+html[data-theme="christmas"] .bg-\[\#F3D598\]\/70 {
+  background-color: rgba(20, 83, 49, 0.85);
+}
+
+html[data-theme="christmas"] .bg-\[\#fffbeb\],
+html[data-theme="christmas"] .bg-\[\#FFF8E1\],
+html[data-theme="christmas"] .bg-\[\#FFF9C4\],
+html[data-theme="christmas"] .bg-\[\#FFB300\] {
+  background-color: #12492B;
+}
+
+html[data-theme="christmas"] .bg-\[\#1F1410\]\/60,
+html[data-theme="christmas"] .bg-\[\#1B110D\]\/55,
+html[data-theme="christmas"] .bg-black\/40,
+html[data-theme="christmas"] .bg-black\/50 {
+  background-color: rgba(24, 2, 6, 0.78);
+}
+
+html[data-theme="christmas"] .bg-gray-600\/40 {
+  background-color: #46050F;
+}
+
+/* Gradients thuần đỏ đậm - xanh lá (kể cả lớp mờ cuối card preview) */
+html[data-theme="christmas"] .from-\[\#FFFDF7\] {
+  --tw-gradient-from: #590814;
+}
+html[data-theme="christmas"] .from-\[\#8F5E24\] {
+  --tw-gradient-from: #8B1222;
+}
+html[data-theme="christmas"] .via-\[\#E5BE78\] {
+  --tw-gradient-via: #166534;
+}
+html[data-theme="christmas"] .to-\[\#2B1D18\] {
+  --tw-gradient-to: #3D040D;
+}
+
+/* --- CHỮ (ĐỘ TƯƠNG PHẢN CAO TRÊN NỀN ĐỎ ĐẬM & XANH LÁ) --- */
+html[data-theme="christmas"] .text-\[\#2B1D18\],
+html[data-theme="christmas"] .text-\[\#3E2723\],
+html[data-theme="christmas"] .text-black,
+html[data-theme="christmas"] .text-stone-800,
+html[data-theme="christmas"] .text-stone-700,
+html[data-theme="christmas"] .text-gray-700,
+html[data-theme="christmas"] .text-white {
+  color: #FFFFFF;
+}
+
+html[data-theme="christmas"] .text-\[\#4E342E\],
+html[data-theme="christmas"] .text-\[\#4A332B\],
+html[data-theme="christmas"] .text-\[\#4A352D\],
+html[data-theme="christmas"] .text-\[\#5C4338\],
+html[data-theme="christmas"] .text-\[\#5D4037\],
+html[data-theme="christmas"] .text-stone-600 {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+html[data-theme="christmas"] .text-\[\#8F5E24\],
+html[data-theme="christmas"] .text-\[\#E64A19\] {
+  color: #FFFFFF;
+}
+
+html[data-theme="christmas"] .text-\[\#7C655A\],
+html[data-theme="christmas"] .text-\[\#795548\],
+html[data-theme="christmas"] .text-\[\#6D4C41\],
+html[data-theme="christmas"] .text-\[\#8E766B\],
+html[data-theme="christmas"] .text-stone-500,
+html[data-theme="christmas"] .text-gray-500 {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+html[data-theme="christmas"] .text-\[\#9C8A80\],
+html[data-theme="christmas"] .text-\[\#8D6E63\],
+html[data-theme="christmas"] .text-\[\#A1887F\],
+html[data-theme="christmas"] .text-stone-400 {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+html[data-theme="christmas"] .text-\[\#B5A89F\],
+html[data-theme="christmas"] .text-\[\#BCAAA4\],
+html[data-theme="christmas"] .placeholder\:text-\[\#B5A89F\]::placeholder,
+html[data-theme="christmas"] .placeholder\:text-\[\#BCAAA4\]::placeholder {
+  color: rgba(255, 255, 255, 0.56);
+}
+
+html[data-theme="christmas"] .text-\[\#F3D598\],
+html[data-theme="christmas"] .text-\[\#FFECB3\],
+html[data-theme="christmas"] .text-\[\#FBF6EC\],
+html[data-theme="christmas"] .text-\[\#F5EAD7\],
+html[data-theme="christmas"] .text-\[\#F5E6D3\],
+html[data-theme="christmas"] .text-stone-100,
+html[data-theme="christmas"] .text-\[\#FFFDF7\] {
+  color: #FFFFFF;
+}
+
+html[data-theme="christmas"] .text-\[\#F3D598\]\/90,
+html[data-theme="christmas"] .text-\[\#FFECB3\]\/90 {
+  color: rgba(255, 255, 255, 0.94);
+}
+
+html[data-theme="christmas"] .text-\[\#C8BCB3\],
+html[data-theme="christmas"] .text-\[\#C8BCB0\],
+html[data-theme="christmas"] .text-\[\#D7CCC8\],
+html[data-theme="christmas"] .text-\[\#D8CBB9\],
+html[data-theme="christmas"] .text-\[\#E5DBD2\],
+html[data-theme="christmas"] .text-\[\#E6D9C7\],
+html[data-theme="christmas"] .text-gray-300 {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+html[data-theme="christmas"] .text-\[\#E6D9C7\]\/80 {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+html[data-theme="christmas"] .text-\[\#2B6B4F\],
+html[data-theme="christmas"] .text-\[\#2E7D32\],
+html[data-theme="christmas"] .text-\[\#1B5E20\],
+html[data-theme="christmas"] .text-\[\#C8E6C9\] {
+  color: #FFFFFF;
+}
+
+html[data-theme="christmas"] .text-\[\#2B6B4F\]\/80 {
+  color: rgba(255, 255, 255, 0.84);
+}
+
+html[data-theme="christmas"] .text-\[\#3E2723\]\/70 {
+  color: rgba(255, 255, 255, 0.74);
+}
+
+html[data-theme="christmas"] .text-\[\#A1887F\]\/40,
+html[data-theme="christmas"] .text-\[\#A1887F\]\/60 {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+html[data-theme="christmas"] .bg-\[\#F3D598\],
+html[data-theme="christmas"] .bg-\[\#F3D598\] .text-\[\#2B1D18\],
+html[data-theme="christmas"] .bg-\[\#FFECB3\],
+html[data-theme="christmas"] .bg-\[\#FFECB3\].text-\[\#2B1D18\],
+html[data-theme="christmas"] .bg-\[\#FFECB3\].text-\[\#3E2723\],
+html[data-theme="christmas"] .bg-\[\#FFECB3\] .text-\[\#3E2723\],
+html[data-theme="christmas"] .bg-\[\#FFE082\],
+html[data-theme="christmas"] .bg-\[\#FFE082\].text-\[\#3E2723\],
+html[data-theme="christmas"] .bg-\[\#FFE082\] .text-\[\#3E2723\] {
+  color: #FFFFFF;
+}
+
+/* --- HOVER / FOCUS / DISABLED --- */
+html[data-theme="christmas"] .hover\:bg-white:hover,
+html[data-theme="christmas"] .hover\:bg-\[\#FFFEFA\]:hover,
+html[data-theme="christmas"] .hover\:bg-\[\#FFFDF7\]:hover,
+html[data-theme="christmas"] .hover\:bg-\[\#FBF9F4\]:hover,
+html[data-theme="christmas"] .hover\:bg-white\/60:hover,
+html[data-theme="christmas"] .hover\:bg-white\/10:hover,
+html[data-theme="christmas"] .hover\:bg-white\/15:hover,
+html[data-theme="christmas"] .hover\:bg-white\/20:hover {
+  background-color: #700F1E;
+}
+
+html[data-theme="christmas"] .hover\:bg-\[\#EFE9DE\]:hover,
+html[data-theme="christmas"] .hover\:bg-\[\#EFE9DE\]\/60:hover,
+html[data-theme="christmas"] .hover\:bg-\[\#EFE9DE\]\/85:hover,
+html[data-theme="christmas"] .hover\:bg-\[\#EFE5D9\]:hover,
+html[data-theme="christmas"] .hover\:bg-\[\#EFEBE9\]:hover,
+html[data-theme="christmas"] .hover\:bg-\[\#F3EEE5\]:hover,
+html[data-theme="christmas"] .hover\:bg-\[\#F6F2EA\]:hover,
+html[data-theme="christmas"] .hover\:bg-\[\#F7F1E6\]:hover,
+html[data-theme="christmas"] .hover\:bg-\[\#E3DBD0\]:hover,
+html[data-theme="christmas"] .hover\:bg-\[\#E3DBD0\]\/60:hover,
+html[data-theme="christmas"] .hover\:bg-\[\#DED5C9\]:hover,
+html[data-theme="christmas"] .hover\:bg-\[\#D7CCC8\]:hover,
+html[data-theme="christmas"] .hover\:bg-\[\#D7CCC8\]\/30:hover,
+html[data-theme="christmas"] .hover\:bg-\[\#D0C5B6\]:hover,
+html[data-theme="christmas"] .hover\:bg-\[\#E9E1D4\]:hover,
+html[data-theme="christmas"] .hover\:bg-\[\#F5E6D3\]:hover,
+html[data-theme="christmas"] .hover\:bg-\[\#F5E6D3\]\/40:hover,
+html[data-theme="christmas"] .hover\:bg-\[\#F5E6D3\]\/50:hover,
+html[data-theme="christmas"] .hover\:bg-\[\#F5F5F5\]\/40:hover,
+html[data-theme="christmas"] .hover\:bg-stone-200:hover {
+  background-color: #700F1E;
+}
+
+html[data-theme="christmas"] .focus\:bg-white:focus,
+html[data-theme="christmas"] .focus\:bg-\[\#FFFEFA\]:focus {
+  background-color: #46050F;
+}
+
+html[data-theme="christmas"] button.bg-\[\#2B1D18\]:hover,
+html[data-theme="christmas"] button.bg-\[\#3E2723\]:hover,
+html[data-theme="christmas"] button.bg-\[\#4E342E\]:hover,
+html[data-theme="christmas"] button.bg-stone-800:hover,
+html[data-theme="christmas"] button.bg-stone-900:hover {
+  background: linear-gradient(180deg, #1B6E41 0%, #145331 100%);
+}
+
+html[data-theme="christmas"] header button.bg-\[\#3E2723\]:hover,
+html[data-theme="christmas"] header button.bg-\[\#2B1D18\]:hover,
+html[data-theme="christmas"] .hover\:bg-\[\#5D4037\]:hover,
+html[data-theme="christmas"] .hover\:bg-\[\#5C4338\]:hover,
+html[data-theme="christmas"] .hover\:bg-\[\#4E342E\]:hover,
+html[data-theme="christmas"] .hover\:bg-stone-700:hover,
+html[data-theme="christmas"] .hover\:bg-stone-800:hover,
+html[data-theme="christmas"] .hover\:bg-\[\#3B2821\]:hover,
+html[data-theme="christmas"] .hover\:bg-\[\#2B1D18\]:hover,
+html[data-theme="christmas"] .hover\:bg-\[\#3E2723\]:hover,
+html[data-theme="christmas"] .hover\:bg-\[\#8F5E24\]:hover {
+  background: #831222;
+  background-color: #831222;
+}
+
+html[data-theme="christmas"] .hover\:bg-\[\#EACA82\]:hover,
+html[data-theme="christmas"] .hover\:bg-\[\#FFE082\]:hover,
+html[data-theme="christmas"] .hover\:bg-\[\#F3D598\]\/70:hover {
+  background-color: #19693E;
+  color: #FFFFFF;
+}
+
+html[data-theme="christmas"] .hover\:text-\[\#2B1D18\]:hover,
+html[data-theme="christmas"] .hover\:text-\[\#3E2723\]:hover,
+html[data-theme="christmas"] .hover\:text-\[\#5D4037\]:hover,
+html[data-theme="christmas"] .hover\:text-stone-600:hover,
+html[data-theme="christmas"] .hover\:text-\[\#BF360C\]:hover,
+html[data-theme="christmas"] .hover\:text-white:hover,
+html[data-theme="christmas"] .hover\:text-\[\#FBF6EC\]:hover,
+html[data-theme="christmas"] .hover\:text-\[\#F3D598\]:hover,
+html[data-theme="christmas"] .hover\:text-\[\#FFECB3\]:hover {
+  color: #FFFFFF;
+}
+
+html[data-theme="christmas"] button:disabled.disabled\:bg-\[\#A1887F\],
+html[data-theme="christmas"] button:disabled.disabled\:bg-\[\#A8988E\],
+html[data-theme="christmas"] button:disabled.disabled\:bg-\[\#D6CCC0\] {
+  background: #460A13;
+  background-color: #460A13;
+  border-color: #701926;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+html[data-theme="christmas"] button:disabled.disabled\:text-white {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* --- VIỀN, BÓNG ĐỔ & FOCUS RING (CHỈ ĐỎ ĐẬM & XANH LÁ) --- */
+html[data-theme="christmas"] .border-\[\#DED5C9\],
+html[data-theme="christmas"] .border-\[\#DED5C9\]\/70,
+html[data-theme="christmas"] .border-\[\#DFD5C8\],
+html[data-theme="christmas"] .border-\[\#E3DBD0\],
+html[data-theme="christmas"] .border-\[\#E6DDD1\],
+html[data-theme="christmas"] .border-\[\#ECE4D9\],
+html[data-theme="christmas"] .border-\[\#D7CCC8\],
+html[data-theme="christmas"] .border-\[\#D7CCC8\]\/60,
+html[data-theme="christmas"] .border-stone-200,
+html[data-theme="christmas"] .border-stone-300,
+html[data-theme="christmas"] .border-gray-300,
+html[data-theme="christmas"] .hover\:border-\[\#DED5C9\]:hover {
+  border-color: #831627;
+}
+
+html[data-theme="christmas"] .border-white\/15,
+html[data-theme="christmas"] .border-white\/20,
+html[data-theme="christmas"] .border-black\/15 {
+  border-color: #831627;
+}
+
+html[data-theme="christmas"] .border-\[\#EFE9DE\],
+html[data-theme="christmas"] .border-\[\#EFEBE9\],
+html[data-theme="christmas"] .border-stone-100,
+html[data-theme="christmas"] .divide-\[\#EFE9DE\] > :not(:last-child),
+html[data-theme="christmas"] .divide-\[\#EFEBE9\] > :not(:last-child) {
+  border-color: #6E0D1B;
+}
+
+html[data-theme="christmas"] .border-\[\#2B1D18\],
+html[data-theme="christmas"] .border-\[\#3D2922\],
+html[data-theme="christmas"] .border-\[\#3E2723\],
+html[data-theme="christmas"] .border-\[\#4A352D\],
+html[data-theme="christmas"] .border-\[\#4D372F\],
+html[data-theme="christmas"] .border-\[\#4E342E\] {
+  border-color: #831222;
+}
+
+html[data-theme="christmas"] .border-\[\#5A4238\],
+html[data-theme="christmas"] .border-\[\#5D4037\] {
+  border-color: #165B36;
+}
+
+html[data-theme="christmas"] .border-\[\#8F5E24\],
+html[data-theme="christmas"] .border-\[\#8D6E63\],
+html[data-theme="christmas"] .border-\[\#BCAAA4\],
+html[data-theme="christmas"] .hover\:border-\[\#8F5E24\]:hover,
+html[data-theme="christmas"] .hover\:border-\[\#8F5E24\]\/50:hover,
+html[data-theme="christmas"] .hover\:border-\[\#8F5E24\]\/60:hover,
+html[data-theme="christmas"] .hover\:border-\[\#8D6E63\]:hover,
+html[data-theme="christmas"] .focus\:border-\[\#8F5E24\]:focus,
+html[data-theme="christmas"] .focus\:border-\[\#4E342E\]:focus,
+html[data-theme="christmas"] .focus-within\:border-\[\#8D6E63\]\/50:focus-within {
+  border-color: #1B7A46;
+}
+
+html[data-theme="christmas"] .focus\:border-\[\#FFECB3\]\/60:focus {
+  border-color: #1E824C;
+}
+
+html[data-theme="christmas"] .border-\[\#8F5E24\]\/30,
+html[data-theme="christmas"] .border-\[\#8F5E24\]\/35,
+html[data-theme="christmas"] .border-\[\#8F5E24\]\/50,
+html[data-theme="christmas"] .border-\[\#8F5E24\]\/60 {
+  border-color: #19693E;
+}
+
+html[data-theme="christmas"] .ring-\[\#8F5E24\]\/25,
+html[data-theme="christmas"] .ring-\[\#8F5E24\]\/30,
+html[data-theme="christmas"] .ring-\[\#8F5E24\]\/35,
+html[data-theme="christmas"] .ring-\[\#8F5E24\]\/50,
+html[data-theme="christmas"] .focus\:ring-\[\#8F5E24\]:focus,
+html[data-theme="christmas"] .focus\:ring-\[\#8D6E63\]:focus,
+html[data-theme="christmas"] .focus-within\:ring-\[\#8D6E63\]\/20:focus-within {
+  --tw-ring-color: #19693E;
+}
+
+html[data-theme="christmas"] .shadow-\[0_24px_60px_-15px_rgba\(27\,17\,13\,0\.45\)\],
+html[data-theme="christmas"] .shadow-\[0_24px_60px_-20px_rgba\(43\,29\,24\,0\.18\)\] {
+  box-shadow: 0 24px 60px -15px rgba(24, 2, 6, 0.72);
+}
+
+html[data-theme="christmas"] .shadow-\[0_14px_34px_rgba\(43\,29\,24\,0\.22\)\],
+html[data-theme="christmas"] .shadow-\[0_14px_40px_rgba\(43\,29\,24\,0\.22\)\],
+html[data-theme="christmas"] .shadow-\[0_14px_34px_rgba\(43\,29\,24\,0\.2\)\],
+html[data-theme="christmas"] .shadow-\[0_8px_28px_-12px_rgba\(43\,29\,24\,0\.12\)\],
+html[data-theme="christmas"] .shadow-\[0_4px_20px_-10px_rgba\(43\,29\,24\,0\.1\)\] {
+  box-shadow: 0 10px 28px -8px rgba(24, 2, 6, 0.6);
+}
+
+html[data-theme="christmas"] .accent-\[\#2B1D18\] {
+  accent-color: #166534;
+}
+
+html[data-theme="christmas"] .border-\[\#EACA82\],
+html[data-theme="christmas"] .border-\[\#FFE082\],
+html[data-theme="christmas"] .border-\[\#FFD54F\],
+html[data-theme="christmas"] .border-\[\#F3D598\]\/35,
+html[data-theme="christmas"] .border-\[\#FFECB3\]\/20,
+html[data-theme="christmas"] .border-\[\#FFECB3\]\/25,
+html[data-theme="christmas"] .border-\[\#FFECB3\]\/30,
+html[data-theme="christmas"] .border-\[\#FFECB3\]\/40 {
+  border-color: #19693E;
+}
+
+/* --- MÀU TRẠNG THÁI & PHÂN LOẠI CHRISTMAS (TUYỆT ĐỐI CHỈ ĐỎ ĐẬM & XANH LÁ, CHỮ TRẮNG) --- */
+html[data-theme="christmas"] .bg-amber-50,
+html[data-theme="christmas"] .bg-amber-50\/50,
+html[data-theme="christmas"] .bg-amber-50\/70,
+html[data-theme="christmas"] .bg-amber-50\/90,
+html[data-theme="christmas"] .bg-amber-100,
+html[data-theme="christmas"] .bg-amber-100\/70,
+html[data-theme="christmas"] .bg-amber-100\/80,
+html[data-theme="christmas"] .bg-amber-200 {
+  background-color: #700F1E;
+}
+html[data-theme="christmas"] .hover\:bg-amber-50:hover,
+html[data-theme="christmas"] .hover\:bg-amber-100:hover,
+html[data-theme="christmas"] .hover\:bg-amber-100\/70:hover,
+html[data-theme="christmas"] .hover\:bg-amber-200\/80:hover {
+  background-color: #881324;
+}
+html[data-theme="christmas"] .bg-amber-700 {
+  background-color: #145331;
+}
+html[data-theme="christmas"] .hover\:bg-amber-800:hover {
+  background-color: #0E3E24;
+}
+html[data-theme="christmas"] .text-amber-600,
+html[data-theme="christmas"] .text-amber-700,
+html[data-theme="christmas"] .text-amber-800,
+html[data-theme="christmas"] .text-amber-900,
+html[data-theme="christmas"] .text-amber-950 {
+  color: #FFFFFF;
+}
+html[data-theme="christmas"] .border-amber-200,
+html[data-theme="christmas"] .border-amber-200\/80,
+html[data-theme="christmas"] .border-amber-200\/90,
+html[data-theme="christmas"] .border-amber-300 {
+  border-color: #9E1B2E;
+}
+html[data-theme="christmas"] .ring-amber-400 {
+  --tw-ring-color: #1B7A46;
+}
+
+html[data-theme="christmas"] .bg-red-50,
+html[data-theme="christmas"] .bg-red-50\/20,
+html[data-theme="christmas"] .bg-red-50\/70,
+html[data-theme="christmas"] .bg-red-100 {
+  background-color: #6E0D1B;
+}
+html[data-theme="christmas"] .hover\:bg-red-50:hover,
+html[data-theme="christmas"] .hover\:bg-red-100:hover,
+html[data-theme="christmas"] .hover\:bg-\[\#FFEBEE\]:hover {
+  background-color: #881324;
+}
+html[data-theme="christmas"] .bg-red-600 {
+  background-color: #9E1B2E;
+}
+html[data-theme="christmas"] .bg-red-700,
+html[data-theme="christmas"] .hover\:bg-red-700:hover {
+  background-color: #7F1D1D;
+}
+html[data-theme="christmas"] .hover\:bg-red-800:hover {
+  background-color: #5E0916;
+}
+html[data-theme="christmas"] .text-red-400,
+html[data-theme="christmas"] .text-red-500,
+html[data-theme="christmas"] .text-red-600,
+html[data-theme="christmas"] .text-red-700,
+html[data-theme="christmas"] .text-red-800,
+html[data-theme="christmas"] .text-red-900,
+html[data-theme="christmas"] .text-\[\#C62828\],
+html[data-theme="christmas"] .text-\[\#D32F2F\] {
+  color: #FFFFFF;
+}
+html[data-theme="christmas"] .hover\:text-red-600:hover,
+html[data-theme="christmas"] .hover\:text-red-700:hover,
+html[data-theme="christmas"] .hover\:text-red-800:hover,
+html[data-theme="christmas"] .hover\:text-red-900:hover,
+html[data-theme="christmas"] .hover\:text-\[\#D32F2F\]:hover {
+  color: #FFFFFF;
+}
+html[data-theme="christmas"] .border-red-200,
+html[data-theme="christmas"] .hover\:border-red-200:hover {
+  border-color: #9E1B2E;
+}
+html[data-theme="christmas"] .border-red-500,
+html[data-theme="christmas"] .focus\:border-red-500:focus {
+  border-color: #B91C32;
+}
+html[data-theme="christmas"] .focus\:ring-red-500:focus {
+  --tw-ring-color: #B91C32;
+}
+
+html[data-theme="christmas"] .bg-emerald-50,
+html[data-theme="christmas"] .bg-emerald-50\/75,
+html[data-theme="christmas"] .bg-emerald-100,
+html[data-theme="christmas"] .bg-emerald-200\/70,
+html[data-theme="christmas"] .bg-green-50,
+html[data-theme="christmas"] .bg-green-100 {
+  background-color: #114429;
+}
+html[data-theme="christmas"] .hover\:bg-emerald-50:hover,
+html[data-theme="christmas"] .hover\:bg-emerald-100:hover,
+html[data-theme="christmas"] .hover\:bg-emerald-100\/60:hover,
+html[data-theme="christmas"] .hover\:bg-green-50:hover {
+  background-color: #165B36;
+}
+html[data-theme="christmas"] .bg-emerald-600,
+html[data-theme="christmas"] .bg-emerald-700,
+html[data-theme="christmas"] .bg-green-500 {
+  background-color: #166534;
+}
+html[data-theme="christmas"] .hover\:bg-emerald-800:hover {
+  background-color: #0E3E24;
+}
+html[data-theme="christmas"] .bg-emerald-950\/60 {
+  background-color: #0E3B23;
+}
+html[data-theme="christmas"] .hover\:bg-emerald-900\/70:hover {
+  background-color: #145331;
+}
+html[data-theme="christmas"] .text-emerald-300,
+html[data-theme="christmas"] .text-emerald-600,
+html[data-theme="christmas"] .text-emerald-700,
+html[data-theme="christmas"] .text-emerald-800,
+html[data-theme="christmas"] .text-emerald-950,
+html[data-theme="christmas"] .text-green-600,
+html[data-theme="christmas"] .text-green-700,
+html[data-theme="christmas"] .hover\:text-emerald-900:hover,
+html[data-theme="christmas"] .hover\:text-emerald-950:hover {
+  color: #FFFFFF;
+}
+html[data-theme="christmas"] .border-emerald-200,
+html[data-theme="christmas"] .border-emerald-200\/80,
+html[data-theme="christmas"] .border-emerald-300,
+html[data-theme="christmas"] .border-green-200,
+html[data-theme="christmas"] .border-emerald-500\/40,
+html[data-theme="christmas"] .border-\[\#43A047\] {
+  border-color: #1F7A48;
+}
+html[data-theme="christmas"] .fill-emerald-100 {
+  fill: #145331;
+}
+
+html[data-theme="christmas"] .bg-blue-50,
+html[data-theme="christmas"] .bg-blue-50\/50,
+html[data-theme="christmas"] .bg-blue-100,
+html[data-theme="christmas"] .bg-sky-50 {
+  background-color: #114429;
+}
+html[data-theme="christmas"] .hover\:bg-blue-50:hover,
+html[data-theme="christmas"] .hover\:bg-blue-200:hover {
+  background-color: #165B36;
+}
+html[data-theme="christmas"] .text-blue-600,
+html[data-theme="christmas"] .text-blue-700,
+html[data-theme="christmas"] .text-blue-800,
+html[data-theme="christmas"] .text-sky-800 {
+  color: #FFFFFF;
+}
+html[data-theme="christmas"] .border-blue-100,
+html[data-theme="christmas"] .border-blue-200,
+html[data-theme="christmas"] .border-blue-300,
+html[data-theme="christmas"] .border-sky-200 {
+  border-color: #1F7A48;
+}
+
+html[data-theme="christmas"] .bg-purple-50,
+html[data-theme="christmas"] .bg-purple-100 {
+  background-color: #6E0D1B;
+}
+html[data-theme="christmas"] .text-purple-800,
+html[data-theme="christmas"] .text-\[\#6A1B9A\] {
+  color: #FFFFFF;
+}
+html[data-theme="christmas"] .border-purple-200,
+html[data-theme="christmas"] .border-purple-300 {
+  border-color: #9E1B2E;
+}
+
+html[data-theme="christmas"] .bg-indigo-100 {
+  background-color: #114429;
+}
+html[data-theme="christmas"] .text-indigo-600,
+html[data-theme="christmas"] .text-indigo-800,
+html[data-theme="christmas"] .text-\[\#283593\],
+html[data-theme="christmas"] .text-\[\#1565C0\] {
+  color: #FFFFFF;
+}
+html[data-theme="christmas"] .border-indigo-300 {
+  border-color: #1F7A48;
+}
+
+html[data-theme="christmas"] .bg-teal-100 {
+  background-color: #114429;
+}
+html[data-theme="christmas"] .text-teal-800,
+html[data-theme="christmas"] .text-\[\#00695C\] {
+  color: #FFFFFF;
+}
+html[data-theme="christmas"] .border-teal-300 {
+  border-color: #1F7A48;
+}
+
+html[data-theme="christmas"] .bg-orange-100 {
+  background-color: #6E0D1B;
+}
+html[data-theme="christmas"] .text-orange-800,
+html[data-theme="christmas"] .text-\[\#E65100\],
+html[data-theme="christmas"] .text-\[\#D84315\] {
+  color: #FFFFFF;
+}
+html[data-theme="christmas"] .border-orange-300 {
+  border-color: #9E1B2E;
+}
+
+html[data-theme="christmas"] .bg-rose-100,
+html[data-theme="christmas"] .bg-rose-950\/60 {
+  background-color: #6E0D1B;
+}
+html[data-theme="christmas"] .hover\:bg-rose-900\/70:hover {
+  background-color: #881324;
+}
+html[data-theme="christmas"] .text-rose-300,
+html[data-theme="christmas"] .text-rose-800,
+html[data-theme="christmas"] .text-\[\#C2185B\] {
+  color: #FFFFFF;
+}
+html[data-theme="christmas"] .border-rose-300,
+html[data-theme="christmas"] .border-rose-700\/40 {
+  border-color: #9E1B2E;
+}

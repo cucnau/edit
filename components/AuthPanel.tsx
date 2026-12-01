@@ -234,16 +234,16 @@ export const AuthPanel: React.FC<AuthPanelProps> = ({
   return (
     <>
       {user ? (
-        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 shrink-0">
           <button 
             onClick={handleOpenModal}
-            className="relative flex items-center justify-center sm:justify-start sm:gap-1.5 text-[10px] font-medium text-[#FFECB3] hover:text-white hover:bg-[#5D4037] bg-[#5D4037]/30 h-8 w-8 sm:w-auto sm:px-2.5 rounded-full border border-[#FFECB3]/20 transition-colors shrink-0 cursor-pointer"
+            className="relative flex items-center justify-center sm:justify-start sm:gap-1.5 text-[11px] font-medium text-[#F5EAD7] hover:text-white hover:bg-white/15 bg-white/10 h-8 w-8 sm:w-auto sm:px-2.5 rounded-lg border border-white/15 transition-colors shrink-0 cursor-pointer"
             title="Quản lý tài khoản"
           >
-            <UserIcon size={12} />
+            <UserIcon size={13} className="text-[#F3D598]" />
             <span className="hidden sm:inline max-w-[80px] sm:max-w-[120px] truncate">{user.displayName || user.email}</span>
             {isAdmin && pendingApprovalCount > 0 && (
-              <span className="px-1.5 py-0.2 rounded-full bg-red-600 text-white text-[9px] font-mono font-bold leading-tight">
+              <span className="px-1.5 py-0.2 rounded bg-red-600 text-white text-[9px] font-mono font-bold leading-tight tabular-nums">
                 {pendingApprovalCount}
               </span>
             )}
@@ -251,315 +251,315 @@ export const AuthPanel: React.FC<AuthPanelProps> = ({
           
           <button 
             onClick={handleSignOut} 
-            className="flex items-center justify-center w-8 h-8 rounded-full border border-[#5D4037] text-[#D7CCC8] hover:text-white hover:bg-[#5D4037] transition-all bg-[#5D4037]/20 shrink-0" 
+            className="flex items-center justify-center w-8 h-8 rounded-lg border border-white/15 text-[#E6D9C7] hover:text-white hover:bg-white/15 transition-all bg-white/5 shrink-0 cursor-pointer" 
             title="Đăng xuất"
           >
-            <LogOut size={12} />
+            <LogOut size={13} />
           </button>
         </div>
       ) : (
         <button 
           onClick={handleOpenModal} 
-          className="flex items-center justify-center sm:gap-1.5 text-[10px] font-medium text-[#FFECB3] hover:text-white bg-[#5D4037] hover:bg-[#4E342E] h-8 w-8 sm:w-auto sm:px-3 rounded-full border border-[#FFECB3]/30 transition-colors shrink-0"
+          className="flex items-center justify-center sm:gap-1.5 text-[11px] font-medium text-[#F5EAD7] hover:text-white bg-white/10 hover:bg-white/15 h-8 w-8 sm:w-auto sm:px-3 rounded-lg border border-white/20 transition-colors shrink-0 cursor-pointer"
           title="Đăng nhập"
         >
-          <LogIn size={12} />
-          <span className="hidden sm:inline">Đăng nhập</span>
+          <LogIn size={13} />
+          <span className="hidden sm:inline whitespace-nowrap">Đăng nhập</span>
         </button>
       )}
 
       {/* AUTHENTICATION MODAL */}
       {isModalOpen && createPortal(
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-fade-in">
-          {/* Backdrop Click */}
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-[#1F1410]/60 backdrop-blur-xs animate-fade-in">
           <div className="absolute inset-0" onClick={() => setIsModalOpen(false)} />
           
-          <div className="relative w-full max-w-md bg-[#F5E6D3] text-[#3E2723] rounded-2xl border border-[#D7CCC8] shadow-2xl overflow-hidden z-10 p-5 sm:p-6 animate-scale-up">
+          <div className="relative w-full max-w-md bg-[#FFFEFA] text-[#2B1D18] rounded-2xl border border-[#DFD5C8] shadow-2xl overflow-hidden z-10 animate-scale-up">
             
             {/* Header */}
-            <div className="flex items-center justify-between mb-4 pb-2 border-b border-[#D7CCC8]/60">
-              <h3 className="text-base font-bold text-[#3E2723] flex items-center gap-1.5">
+            <div className="flex items-center justify-between px-5 py-4 bg-[#2B1D18] text-[#F3D598]">
+              <h3 className="text-sm font-bold flex items-center gap-2">
                 <UserIcon size={16} />
                 {user ? 'Quản lý tài khoản' : authMode === 'signin' ? 'Đăng nhập hệ thống' : 'Đăng ký tài khoản'}
               </h3>
               <button 
                 onClick={() => setIsModalOpen(false)}
-                className="p-1 rounded-full text-[#5D4037] hover:bg-[#EFE5D9] transition-colors"
+                className="p-1 rounded-lg text-[#D8CBB9] hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
               >
                 <X size={16} />
               </button>
             </div>
 
-            {/* Error & Success Messages */}
-            {error && (
-              <div className="mb-4 p-2.5 rounded-lg bg-red-100 border border-red-200 text-red-800 text-[11px] flex items-start gap-1.5 leading-[1.3]">
-                <AlertCircle size={14} className="shrink-0 mt-0.5" />
-                <span>{error}</span>
-              </div>
-            )}
-            {success && (
-              <div className="mb-4 p-2.5 rounded-lg bg-green-100 border border-green-200 text-green-800 text-[11px] flex items-start gap-1.5 leading-[1.3]">
-                <CheckCircle2 size={14} className="shrink-0 mt-0.5" />
-                <span>{success}</span>
-              </div>
-            )}
-
-            {/* NOT LOGGED IN MODE */}
-            {!user ? (
-              <div className="flex flex-col gap-4">
-                {/* Mode Selector */}
-                <div className="flex bg-[#EFE5D9] p-0.5 rounded-lg border border-[#D7CCC8]">
-                  <button 
-                    onClick={() => { setAuthMode('signin'); setError(''); }}
-                    className={`flex-1 py-1 text-xs font-bold rounded-md transition-all ${authMode === 'signin' ? 'bg-[#4E342E] text-[#FFECB3]' : 'text-[#5D4037] hover:text-[#3E2723]'}`}
-                  >
-                    Đăng nhập
-                  </button>
-                  <button 
-                    onClick={() => { setAuthMode('register'); setError(''); }}
-                    className={`flex-1 py-1 text-xs font-bold rounded-md transition-all ${authMode === 'register' ? 'bg-[#4E342E] text-[#FFECB3]' : 'text-[#5D4037] hover:text-[#3E2723]'}`}
-                  >
-                    Đăng ký mới
-                  </button>
+            <div className="p-5 sm:p-6">
+              {/* Error & Success Messages */}
+              {error && (
+                <div className="mb-4 p-2.5 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs flex items-start gap-2 leading-relaxed">
+                  <AlertCircle size={14} className="shrink-0 mt-0.5 text-red-600" />
+                  <span>{error}</span>
                 </div>
-
-                {/* Google Sign-in Button */}
-                <button
-                  type="button"
-                  onClick={handleGoogleSignIn}
-                  disabled={loading}
-                  className="w-full flex items-center justify-center gap-2 py-2 px-4 border border-[#D7CCC8] rounded-xl bg-white text-[#3E2723] font-semibold text-xs hover:bg-[#F5F5F5] transition-all shadow-xs disabled:opacity-50"
-                >
-                  <Chrome size={14} className="text-red-500" />
-                  <span>Đăng nhập nhanh bằng Google</span>
-                </button>
-
-                {/* Divider */}
-                <div className="relative flex py-1 items-center">
-                  <div className="flex-grow border-t border-[#D7CCC8]"></div>
-                  <span className="flex-shrink mx-3 text-[10px] text-[#8D6E63] uppercase tracking-wider font-semibold">hoặc sử dụng Email</span>
-                  <div className="flex-grow border-t border-[#D7CCC8]"></div>
+              )}
+              {success && (
+                <div className="mb-4 p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-start gap-2 leading-relaxed">
+                  <CheckCircle2 size={14} className="shrink-0 mt-0.5 text-emerald-600" />
+                  <span>{success}</span>
                 </div>
+              )}
 
-                {/* Email Form */}
-                <form onSubmit={handleEmailAuthSubmit} className="flex flex-col gap-3">
-                  <div>
-                    <label className="block text-[10px] font-bold uppercase text-[#5D4037] mb-1">Địa chỉ Email</label>
-                    <div className="relative">
-                      <Mail size={14} className="absolute left-3 top-2.5 text-[#8D6E63]" />
-                      <input 
-                        type="email"
-                        placeholder="ten@example.com"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        disabled={loading}
-                        required
-                        className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-[#D7CCC8] bg-white text-[#3E2723] focus:border-[#4E342E] focus:ring-1 focus:ring-[#4E342E] focus:outline-hidden disabled:opacity-50"
-                      />
-                    </div>
+              {/* NOT LOGGED IN MODE */}
+              {!user ? (
+                <div className="flex flex-col gap-4">
+                  {/* Mode Selector */}
+                  <div className="flex bg-[#EFE9DE] p-1 rounded-xl border border-[#E3DBD0]">
+                    <button 
+                      onClick={() => { setAuthMode('signin'); setError(''); }}
+                      className={`flex-1 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${authMode === 'signin' ? 'bg-[#2B1D18] text-[#F3D598] shadow-xs' : 'text-[#5C4338] hover:text-[#2B1D18]'}`}
+                    >
+                      Đăng nhập
+                    </button>
+                    <button 
+                      onClick={() => { setAuthMode('register'); setError(''); }}
+                      className={`flex-1 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${authMode === 'register' ? 'bg-[#2B1D18] text-[#F3D598] shadow-xs' : 'text-[#5C4338] hover:text-[#2B1D18]'}`}
+                    >
+                      Đăng ký mới
+                    </button>
                   </div>
 
-                  <div>
-                    <label className="block text-[10px] font-bold uppercase text-[#5D4037] mb-1">Mật khẩu</label>
-                    <div className="relative">
-                      <Lock size={14} className="absolute left-3 top-2.5 text-[#8D6E63]" />
-                      <input 
-                        type="password"
-                        placeholder="••••••"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        disabled={loading}
-                        required
-                        className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-[#D7CCC8] bg-white text-[#3E2723] focus:border-[#4E342E] focus:ring-1 focus:ring-[#4E342E] focus:outline-hidden disabled:opacity-50"
-                      />
-                    </div>
+                  {/* Google Sign-in Button */}
+                  <button
+                    type="button"
+                    onClick={handleGoogleSignIn}
+                    disabled={loading}
+                    className="w-full flex items-center justify-center gap-2 py-2.5 px-4 border border-[#DED5C9] rounded-xl bg-white text-[#2B1D18] font-semibold text-xs hover:bg-[#F6F2EA] transition-all shadow-xs disabled:opacity-50 cursor-pointer"
+                  >
+                    <Chrome size={14} className="text-red-500" />
+                    <span>Đăng nhập nhanh bằng Google</span>
+                  </button>
+
+                  {/* Divider */}
+                  <div className="relative flex py-1 items-center">
+                    <div className="flex-grow border-t border-[#E6DDD1]"></div>
+                    <span className="flex-shrink mx-3 text-[10px] text-[#7C655A] uppercase tracking-wider font-semibold">hoặc sử dụng Email</span>
+                    <div className="flex-grow border-t border-[#E6DDD1]"></div>
                   </div>
 
-                  {authMode === 'register' && (
+                  {/* Email Form */}
+                  <form onSubmit={handleEmailAuthSubmit} className="flex flex-col gap-3">
                     <div>
-                      <label className="block text-[10px] font-bold uppercase text-[#5D4037] mb-1">Xác nhận mật khẩu</label>
+                      <label className="block text-[10px] font-bold uppercase text-[#5C4338] mb-1">Địa chỉ Email</label>
                       <div className="relative">
-                        <Lock size={14} className="absolute left-3 top-2.5 text-[#8D6E63]" />
+                        <Mail size={14} className="absolute left-3 top-2.5 text-[#8E766B]" />
                         <input 
-                          type="password"
-                          placeholder="••••••"
-                          value={confirmPassword}
-                          onChange={(e) => setConfirmPassword(e.target.value)}
+                          type="email"
+                          placeholder="ten@example.com"
+                          value={email}
+                          onChange={(e) => setEmail(e.target.value)}
                           disabled={loading}
                           required
-                          className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-[#D7CCC8] bg-white text-[#3E2723] focus:border-[#4E342E] focus:ring-1 focus:ring-[#4E342E] focus:outline-hidden disabled:opacity-50"
+                          className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-[#DED5C9] bg-[#FBF9F4] text-[#2B1D18] focus:bg-white focus:border-[#8F5E24] focus:outline-hidden disabled:opacity-50"
                         />
                       </div>
                     </div>
-                  )}
 
-                  <button
-                    type="submit"
-                    disabled={loading}
-                    className="mt-2 w-full flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-[#4E342E] text-[#FFECB3] font-bold text-xs hover:bg-[#3E2723] transition-all disabled:opacity-50 shadow-md"
-                  >
-                    {loading ? (
-                      <Loader2 size={14} className="animate-spin" />
-                    ) : authMode === 'signin' ? (
-                      <LogIn size={14} />
-                    ) : (
-                      <UserIcon size={14} />
-                    )}
-                    <span>{authMode === 'signin' ? 'Đăng nhập' : 'Đăng ký tài khoản'}</span>
-                  </button>
-                </form>
-              </div>
-            ) : (
-              /* LOGGED IN & ACCOUNT LINKING MANAGEMENT MODE */
-              <div className="flex flex-col gap-4">
-                {/* User Info card */}
-                <div className="bg-[#EFE5D9] p-3 rounded-xl border border-[#D7CCC8] flex flex-col gap-1">
-                  <span className="text-[10px] font-bold text-[#8D6E63] uppercase tracking-wider">Tài khoản hiện tại</span>
-                  <div className="text-xs font-bold text-[#3E2723] truncate">{user.displayName || 'Người dùng mới'}</div>
-                  <div className="text-[11px] text-[#5D4037] truncate">{user.email || 'Chưa cung cấp email'}</div>
-                </div>
-
-                {isAdmin && onOpenAdminApprovals && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIsModalOpen(false);
-                      onOpenAdminApprovals();
-                    }}
-                    className="w-full flex items-center justify-between gap-2 p-3 rounded-xl border border-[#D7CCC8] bg-white hover:bg-[#FAF3E8] text-[#3E2723] transition-colors shadow-xs cursor-pointer"
-                  >
-                    <div className="flex items-center gap-2 min-w-0">
-                      <div className="w-7 h-7 rounded-lg bg-[#4E342E] text-[#FFECB3] flex items-center justify-center shrink-0">
-                        <UserCheck size={14} />
-                      </div>
-                      <div className="text-left min-w-0">
-                        <div className="text-xs font-bold text-[#3E2723]">Duyệt mail truy cập</div>
-                        <div className="text-[10px] text-[#795548] truncate">
-                          Quản lý yêu cầu đăng nhập mới
-                        </div>
+                    <div>
+                      <label className="block text-[10px] font-bold uppercase text-[#5C4338] mb-1">Mật khẩu</label>
+                      <div className="relative">
+                        <Lock size={14} className="absolute left-3 top-2.5 text-[#8E766B]" />
+                        <input 
+                          type="password"
+                          placeholder="••••••"
+                          value={password}
+                          onChange={(e) => setPassword(e.target.value)}
+                          disabled={loading}
+                          required
+                          className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-[#DED5C9] bg-[#FBF9F4] text-[#2B1D18] focus:bg-white focus:border-[#8F5E24] focus:outline-hidden disabled:opacity-50"
+                        />
                       </div>
                     </div>
-                    {pendingApprovalCount > 0 ? (
-                      <span className="px-2 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-mono font-bold shrink-0">
-                        {pendingApprovalCount} chờ
-                      </span>
-                    ) : (
-                      <span className="text-[10px] font-semibold text-[#8D6E63] shrink-0">Mở</span>
-                    )}
-                  </button>
-                )}
 
-                <div className="border-t border-[#D7CCC8]/60 pt-3">
-                  <h4 className="text-xs font-bold text-[#5D4037] mb-3 flex items-center gap-1">
-                    <LinkIcon size={14} />
-                    <span>Trạng thái liên kết đăng nhập</span>
-                  </h4>
-
-                  <div className="flex flex-col gap-3">
-                    {/* Google Provider Status */}
-                    <div className="flex items-center justify-between p-2.5 rounded-xl border bg-white border-[#D7CCC8]/60 text-xs">
-                      <div className="flex items-center gap-2">
-                        <Chrome size={14} className="text-red-500" />
-                        <span className="font-semibold text-[#3E2723]">Google Auth</span>
+                    {authMode === 'register' && (
+                      <div>
+                        <label className="block text-[10px] font-bold uppercase text-[#5C4338] mb-1">Xác nhận mật khẩu</label>
+                        <div className="relative">
+                          <Lock size={14} className="absolute left-3 top-2.5 text-[#8E766B]" />
+                          <input 
+                            type="password"
+                            placeholder="••••••"
+                            value={confirmPassword}
+                            onChange={(e) => setConfirmPassword(e.target.value)}
+                            disabled={loading}
+                            required
+                            className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-[#DED5C9] bg-[#FBF9F4] text-[#2B1D18] focus:bg-white focus:border-[#8F5E24] focus:outline-hidden disabled:opacity-50"
+                          />
+                        </div>
                       </div>
-                      {hasGoogleProvider ? (
-                        <span className="text-[10px] font-bold bg-green-100 text-green-700 px-2 py-0.5 rounded-full flex items-center gap-1">
-                          <CheckCircle2 size={10} /> Đã liên kết
+                    )}
+
+                    <button
+                      type="submit"
+                      disabled={loading}
+                      className="mt-2 w-full flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-[#2B1D18] text-[#F3D598] font-bold text-xs hover:bg-[#3B2821] transition-all disabled:opacity-50 shadow-sm cursor-pointer"
+                    >
+                      {loading ? (
+                        <Loader2 size={14} className="animate-spin" />
+                      ) : authMode === 'signin' ? (
+                        <LogIn size={14} />
+                      ) : (
+                        <UserIcon size={14} />
+                      )}
+                      <span>{authMode === 'signin' ? 'Đăng nhập' : 'Đăng ký tài khoản'}</span>
+                    </button>
+                  </form>
+                </div>
+              ) : (
+                /* LOGGED IN & ACCOUNT LINKING MANAGEMENT MODE */
+                <div className="flex flex-col gap-4">
+                  {/* User Info card */}
+                  <div className="bg-[#F6F2EA] p-3.5 rounded-xl border border-[#E3DBD0] flex flex-col gap-0.5">
+                    <span className="text-[10px] font-bold text-[#7C655A] uppercase tracking-wider">Tài khoản hiện tại</span>
+                    <div className="text-sm font-bold text-[#2B1D18] truncate">{user.displayName || 'Người dùng'}</div>
+                    <div className="text-xs text-[#5C4338] truncate">{user.email || 'Chưa cung cấp email'}</div>
+                  </div>
+
+                  {isAdmin && onOpenAdminApprovals && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsModalOpen(false);
+                        onOpenAdminApprovals();
+                      }}
+                      className="w-full flex items-center justify-between gap-2 p-3.5 rounded-xl border border-[#DED5C9] bg-white hover:bg-[#F7F1E6] text-[#2B1D18] transition-colors shadow-2xs cursor-pointer"
+                    >
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <div className="w-8 h-8 rounded-lg bg-[#2B1D18] text-[#F3D598] flex items-center justify-center shrink-0">
+                          <UserCheck size={15} />
+                        </div>
+                        <div className="text-left min-w-0">
+                          <div className="text-xs font-bold text-[#2B1D18]">Duyệt mail truy cập</div>
+                          <div className="text-[11px] text-[#7C655A] truncate">
+                            Quản lý yêu cầu đăng nhập mới
+                          </div>
+                        </div>
+                      </div>
+                      {pendingApprovalCount > 0 ? (
+                        <span className="px-2 py-0.5 rounded bg-red-600 text-white text-[10px] font-mono font-bold shrink-0 tabular-nums">
+                          {pendingApprovalCount} chờ
                         </span>
                       ) : (
-                        <button
-                          onClick={handleLinkGoogle}
-                          disabled={loading}
-                          className="text-[10px] font-bold text-[#FFECB3] bg-[#4E342E] hover:bg-[#3E2723] px-2.5 py-1 rounded-lg transition-colors flex items-center gap-1"
-                        >
-                          Liên kết Google
-                        </button>
+                        <span className="text-[11px] font-semibold text-[#7C655A] shrink-0">Mở</span>
                       )}
-                    </div>
+                    </button>
+                  )}
 
-                    {/* Email/Password Provider Status & Form */}
-                    <div className="p-2.5 rounded-xl border bg-white border-[#D7CCC8]/60 text-xs">
-                      <div className="flex items-center justify-between mb-2">
+                  <div className="border-t border-[#E6DDD1] pt-3.5">
+                    <h4 className="text-xs font-bold text-[#5C4338] mb-3 flex items-center gap-1.5">
+                      <LinkIcon size={13} />
+                      <span>Trạng thái liên kết đăng nhập</span>
+                    </h4>
+
+                    <div className="flex flex-col gap-2.5">
+                      {/* Google Provider Status */}
+                      <div className="flex items-center justify-between p-3 rounded-xl border bg-white border-[#E3DBD0] text-xs">
                         <div className="flex items-center gap-2">
-                          <Mail size={14} className="text-blue-500" />
-                          <span className="font-semibold text-[#3E2723]">Email + Mật khẩu</span>
+                          <Chrome size={14} className="text-red-500" />
+                          <span className="font-semibold text-[#2B1D18]">Google Auth</span>
                         </div>
-                        {hasEmailProvider ? (
-                          <span className="text-[10px] font-bold bg-green-100 text-green-700 px-2 py-0.5 rounded-full flex items-center gap-1">
-                            <CheckCircle2 size={10} /> Đã liên kết
+                        {hasGoogleProvider ? (
+                          <span className="text-[11px] font-semibold text-emerald-700 flex items-center gap-1">
+                            <CheckCircle2 size={12} /> Đã liên kết
                           </span>
                         ) : (
-                          <span className="text-[10px] font-medium text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full">
-                            Chưa có liên kết
-                          </span>
+                          <button
+                            onClick={handleLinkGoogle}
+                            disabled={loading}
+                            className="text-[11px] font-bold text-[#F3D598] bg-[#2B1D18] hover:bg-[#3B2821] px-2.5 py-1 rounded-lg transition-colors flex items-center gap-1 cursor-pointer"
+                          >
+                            Liên kết Google
+                          </button>
                         )}
                       </div>
 
-                      {/* Link Email/Password Form if not linked */}
-                      {!hasEmailProvider && (
-                        <form onSubmit={handleLinkEmailPassword} className="mt-3 flex flex-col gap-2 border-t border-[#EFE5D9] pt-2">
-                          <p className="text-[10px] text-[#8D6E63] italic mb-1">
-                            Để có thể đăng nhập bằng email + mật khẩu vào tài khoản Google hiện tại, vui lòng điền thông tin bên dưới:
-                          </p>
-                          
-                          <div>
-                            <input 
-                              type="email"
-                              placeholder="Nhập Email của bạn"
-                              value={email}
-                              onChange={(e) => setEmail(e.target.value)}
-                              disabled={loading}
-                              required
-                              className="w-full px-2.5 py-1.5 text-[11px] rounded-lg border border-[#D7CCC8] bg-white text-[#3E2723] focus:border-[#4E342E] focus:outline-hidden disabled:opacity-50"
-                            />
+                      {/* Email/Password Provider Status & Form */}
+                      <div className="p-3 rounded-xl border bg-white border-[#E3DBD0] text-xs">
+                        <div className="flex items-center justify-between mb-1">
+                          <div className="flex items-center gap-2">
+                            <Mail size={14} className="text-[#8F5E24]" />
+                            <span className="font-semibold text-[#2B1D18]">Email + Mật khẩu</span>
                           </div>
+                          {hasEmailProvider ? (
+                            <span className="text-[11px] font-semibold text-emerald-700 flex items-center gap-1">
+                              <CheckCircle2 size={12} /> Đã liên kết
+                            </span>
+                          ) : (
+                            <span className="text-[11px] font-medium text-amber-700">
+                              Chưa có liên kết
+                            </span>
+                          )}
+                        </div>
 
-                          <div className="grid grid-cols-2 gap-2">
-                            <input 
-                              type="password"
-                              placeholder="Đặt mật khẩu"
-                              value={password}
-                              onChange={(e) => setPassword(e.target.value)}
-                              disabled={loading}
-                              required
-                              className="w-full px-2.5 py-1.5 text-[11px] rounded-lg border border-[#D7CCC8] bg-white text-[#3E2723] focus:border-[#4E342E] focus:outline-hidden disabled:opacity-50"
-                            />
-                            <input 
-                              type="password"
-                              placeholder="Xác nhận lại"
-                              value={confirmPassword}
-                              onChange={(e) => setConfirmPassword(e.target.value)}
-                              disabled={loading}
-                              required
-                              className="w-full px-2.5 py-1.5 text-[11px] rounded-lg border border-[#D7CCC8] bg-white text-[#3E2723] focus:border-[#4E342E] focus:outline-hidden disabled:opacity-50"
-                            />
-                          </div>
+                        {/* Link Email/Password Form if not linked */}
+                        {!hasEmailProvider && (
+                          <form onSubmit={handleLinkEmailPassword} className="mt-3 flex flex-col gap-2 border-t border-[#EFE9DE] pt-2.5">
+                            <p className="text-[10px] text-[#7C655A] leading-relaxed">
+                              Để đăng nhập bằng email + mật khẩu vào tài khoản Google hiện tại, hãy thiết lập bên dưới:
+                            </p>
+                            
+                            <div>
+                              <input 
+                                type="email"
+                                placeholder="Nhập Email của bạn"
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                disabled={loading}
+                                required
+                                className="w-full px-2.5 py-1.5 text-[11px] rounded-lg border border-[#DED5C9] bg-[#FBF9F4] text-[#2B1D18] focus:bg-white focus:border-[#8F5E24] focus:outline-hidden disabled:opacity-50"
+                              />
+                            </div>
 
-                          <button
-                            type="submit"
-                            disabled={loading}
-                            className="mt-1 w-full py-1.5 rounded-lg bg-[#4E342E] text-[#FFECB3] font-bold text-[10px] hover:bg-[#3E2723] transition-colors flex items-center justify-center gap-1 shadow-xs"
-                          >
-                            {loading ? <Loader2 size={10} className="animate-spin" /> : <LinkIcon size={10} />}
-                            <span>Tạo liên kết Email & Mật khẩu</span>
-                          </button>
-                        </form>
-                      )}
+                            <div className="grid grid-cols-2 gap-2">
+                              <input 
+                                type="password"
+                                placeholder="Đặt mật khẩu"
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                disabled={loading}
+                                required
+                                className="w-full px-2.5 py-1.5 text-[11px] rounded-lg border border-[#DED5C9] bg-[#FBF9F4] text-[#2B1D18] focus:bg-white focus:border-[#8F5E24] focus:outline-hidden disabled:opacity-50"
+                              />
+                              <input 
+                                type="password"
+                                placeholder="Xác nhận lại"
+                                value={confirmPassword}
+                                onChange={(e) => setConfirmPassword(e.target.value)}
+                                disabled={loading}
+                                required
+                                className="w-full px-2.5 py-1.5 text-[11px] rounded-lg border border-[#DED5C9] bg-[#FBF9F4] text-[#2B1D18] focus:bg-white focus:border-[#8F5E24] focus:outline-hidden disabled:opacity-50"
+                              />
+                            </div>
+
+                            <button
+                              type="submit"
+                              disabled={loading}
+                              className="mt-1 w-full py-2 rounded-lg bg-[#2B1D18] text-[#F3D598] font-bold text-[11px] hover:bg-[#3B2821] transition-colors flex items-center justify-center gap-1 shadow-xs cursor-pointer"
+                            >
+                              {loading ? <Loader2 size={11} className="animate-spin" /> : <LinkIcon size={11} />}
+                              <span>Tạo liên kết Email & Mật khẩu</span>
+                            </button>
+                          </form>
+                        )}
+                      </div>
                     </div>
                   </div>
+
+                  {/* Logout Action */}
+                  <button
+                    onClick={handleSignOut}
+                    className="mt-1 w-full flex items-center justify-center gap-1.5 py-2.5 rounded-xl border border-red-200 text-red-700 bg-red-50/70 font-bold text-xs hover:bg-red-100 transition-all cursor-pointer"
+                  >
+                    <LogOut size={14} />
+                    <span>Đăng xuất khỏi thiết bị</span>
+                  </button>
                 </div>
-
-                {/* Logout Action */}
-                <button
-                  onClick={handleSignOut}
-                  className="mt-2 w-full flex items-center justify-center gap-1.5 py-2 rounded-xl border border-red-200 text-red-700 bg-red-50 font-bold text-xs hover:bg-red-100 transition-all shadow-xs"
-                >
-                  <LogOut size={14} />
-                  <span>Đăng xuất khỏi thiết bị</span>
-                </button>
-              </div>
-            )}
-
+              )}
+            </div>
           </div>
         </div>,
         document.body

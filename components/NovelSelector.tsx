@@ -100,15 +100,15 @@ export const NovelSelector: React.FC<NovelSelectorProps> = ({ currentNovelId, on
 
   return (
     <div className="flex items-center gap-1 shrink-0">
-      <div className="flex items-center gap-1 bg-[#5D4037]/80 hover:bg-[#5D4037] rounded-full border border-[#FFECB3]/30 px-2 py-1 transition-colors h-8 shrink-0">
-        <Book size={12} className="text-[#FFECB3] shrink-0" />
+      <div className="flex items-center gap-1 bg-white/10 hover:bg-white/15 rounded-lg border border-white/15 px-1.5 sm:px-2.5 transition-colors h-8 shrink-0">
+        <Book size={13} className="text-[#F3D598] shrink-0" />
         {loading ? (
           <Loader2 size={12} className="animate-spin text-[#D7CCC8]" />
         ) : (
           <select 
             value={currentNovelId || ''} 
             onChange={(e) => onSelectNovel(e.target.value)}
-            className="bg-transparent text-[#FFECB3] font-medium text-[10px] sm:text-[11px] outline-none max-w-[85px] sm:max-w-[130px] md:max-w-[170px] truncate cursor-pointer"
+            className="bg-transparent text-[#FBF6EC] font-medium text-[10px] sm:text-[11px] outline-none max-w-[54px] sm:max-w-[135px] md:max-w-[175px] truncate cursor-pointer"
             title="Chọn bộ truyện để edit & đồng bộ"
           >
             <option value="" disabled className="text-black bg-white">-- Chọn truyện --</option>
@@ -119,7 +119,7 @@ export const NovelSelector: React.FC<NovelSelectorProps> = ({ currentNovelId, on
         )}
         <button 
           onClick={handleCreate} 
-          className="text-[#D7CCC8] hover:text-[#FFECB3] p-0.5 rounded transition-colors" 
+          className="text-[#E6D9C7]/80 hover:text-[#F3D598] p-0.5 rounded transition-colors cursor-pointer" 
           title="Tạo truyện mới"
         >
           <Plus size={12} />
@@ -127,7 +127,7 @@ export const NovelSelector: React.FC<NovelSelectorProps> = ({ currentNovelId, on
       </div>
       {error && (
         <span 
-          className="text-[9px] text-red-500 font-bold bg-red-100 border border-red-200 px-1.5 py-0.5 rounded cursor-pointer flex items-center gap-1" 
+          className="text-[9px] text-red-700 font-bold bg-red-100 border border-red-200 px-1.5 py-0.5 rounded-md cursor-pointer flex items-center gap-1" 
           title={`${error} - Bấm để tải lại`}
           onClick={fetchNovels}
         >

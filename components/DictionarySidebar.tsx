@@ -430,27 +430,27 @@ export const DictionarySidebar: React.FC<DictionarySidebarProps> = ({
   };
 
   return (
-    <div className="flex flex-col h-full bg-[#EFE5D9] border-r border-[#D7CCC8] w-80 shrink-0">
+    <div className="flex flex-col h-full bg-[#EFE9DE] border-r border-[#DED5C9] w-80 shrink-0">
       {/* Header */}
-      <div className="p-3 border-b border-[#D7CCC8] bg-[#D7CCC8]/30 flex items-center justify-between">
-         <div className="flex items-center gap-2 text-[#3E2723] font-bold">
-            <BookUser size={16} className="text-[#5D4037]" />
-            <span className="text-sm">Kho Từ Vựng</span>
+      <div className="px-3 py-2.5 border-b border-[#DED5C9] bg-[#F3EEE5] flex items-center justify-between">
+         <div className="flex items-center gap-2 text-[#2B1D18] font-semibold">
+            <BookUser size={16} className="text-[#8F5E24]" />
+            <span className="font-editorial text-base font-semibold tracking-tight">Kho Từ Vựng</span>
          </div>
          <div className="flex items-center gap-1">
             {/* Quick Button for VP status */}
             <button
                 onClick={() => setShowSettings(true)}
-                className={`p-1 rounded-full transition-colors flex items-center gap-1 ${vpCount > 0 ? 'text-[#3E2723] bg-[#EFE5D9] border border-[#D7CCC8]' : 'text-red-500 hover:bg-red-50 animate-pulse'}`}
+                className={`px-1.5 py-1 rounded-lg transition-colors flex items-center gap-1 border ${vpCount > 0 ? 'text-[#2B1D18] bg-[#FFFEFA] border-[#DED5C9] hover:bg-[#EFE9DE]' : 'text-red-700 bg-red-50 border-red-200 hover:bg-red-100'}`}
                 title={vpCount > 0 ? `Đã nạp ${vpCount} từ` : "Chưa có Vietphrase! Bấm để nạp"}
             >
-                {vpCount > 0 ? <CheckCircle size={14} className="text-green-600" /> : <FileText size={14} />}
-                {vpCount > 0 && <span className="text-[9px] font-mono">{Math.floor(vpCount/1000)}k</span>}
+                {vpCount > 0 ? <CheckCircle size={13} className="text-[#2B6B4F]" /> : <FileText size={13} />}
+                {vpCount > 0 && <span className="text-[9.5px] font-mono tabular-nums">{Math.floor(vpCount/1000)}k</span>}
             </button>
             {onExportExcel && (
               <button
                   onClick={onExportExcel}
-                  className="p-1 rounded-full text-[#8D6E63] hover:text-[#3E2723] hover:bg-[#D7CCC8] transition-colors"
+                  className="p-1.5 rounded-lg text-[#5C4338] hover:text-[#2B1D18] hover:bg-[#E3DBD0] transition-colors"
                   title="Xuất Excel (Tất cả từ vựng, nhân vật, quan hệ)"
               >
                   <FileSpreadsheet size={14} />
@@ -458,7 +458,7 @@ export const DictionarySidebar: React.FC<DictionarySidebarProps> = ({
             
             <button
                 onClick={() => setShowSettings(!showSettings)}
-                className={`p-1 rounded-full transition-colors ${showSettings ? 'bg-[#3E2723] text-[#F5E6D3]' : 'text-[#8D6E63] hover:text-[#3E2723] hover:bg-[#D7CCC8]'}`}
+                className={`p-1.5 rounded-lg transition-colors ${showSettings ? 'bg-[#2B1D18] text-[#F3D598]' : 'text-[#5C4338] hover:text-[#2B1D18] hover:bg-[#E3DBD0]'}`}
                 title="Cài đặt"
             >
                 <Settings size={14} />
@@ -468,30 +468,30 @@ export const DictionarySidebar: React.FC<DictionarySidebarProps> = ({
 
       {/* Settings Panel */}
       {showSettings && (
-          <div className="bg-[#EFEBE9] border-b border-[#D7CCC8] p-3 text-sm animate-in slide-in-from-top-2 overflow-y-auto max-h-[60vh]">
+          <div className="bg-[#F6F2EA] border-b border-[#DED5C9] p-3 text-sm animate-in slide-in-from-top-2 overflow-y-auto max-h-[60vh]">
              
              {/* VIETPHRASE SECTION */}
-             <div className="mb-4 bg-white border border-[#D7CCC8] rounded-lg p-3">
+             <div className="mb-4 bg-[#FFFEFA] border border-[#DED5C9] rounded-xl p-3">
                 <div className="flex justify-between items-center mb-2">
-                    <label className="text-[10px] font-bold text-[#5D4037] uppercase flex items-center gap-1"><FileText size={12}/> Vietphrase (Offline)</label>
-                    <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded-full ${vpCount > 0 ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
+                    <label className="text-[10px] font-bold text-[#5C4338] uppercase flex items-center gap-1"><FileText size={12}/> Vietphrase (Offline)</label>
+                    <span className={`text-[9.5px] font-semibold px-1.5 py-0.5 rounded-md border tabular-nums ${vpCount > 0 ? 'bg-emerald-50 text-[#2B6B4F] border-emerald-200' : 'bg-red-50 text-red-700 border-red-200'}`}>
                         {vpCount > 0 ? `${vpCount.toLocaleString()} từ` : 'Chưa có dữ liệu'}
                     </span>
                 </div>
                 <button 
                     onClick={() => fileInputRef.current?.click()}
-                    className="w-full flex items-center justify-center gap-2 bg-[#F5E6D3] hover:bg-[#D7CCC8] text-[#3E2723] py-2 rounded border border-dashed border-[#8D6E63] transition-colors text-xs font-bold"
+                    className="w-full flex items-center justify-center gap-2 bg-[#F6F2EA] hover:bg-[#EFE9DE] text-[#2B1D18] py-2 rounded-lg border border-dashed border-[#8F5E24]/50 transition-colors text-xs font-semibold"
                 >
-                    <FileUp size={14} />
+                    <FileUp size={14} className="text-[#8F5E24]" />
                     <span>+ Thêm file Vietphrase.txt</span>
                 </button>
 
                 {/* List of Loaded Vietphrase Files */}
                 {vpFiles.length > 0 && (
-                  <div className="mt-3 space-y-2 border-t border-[#D7CCC8]/40 pt-2.5 max-h-60 overflow-y-auto pr-1">
+                  <div className="mt-3 space-y-2 border-t border-[#DED5C9] pt-2.5 max-h-60 overflow-y-auto pr-1">
                     <div className="flex items-center justify-between mb-1">
-                      <span className="text-[9px] font-bold text-[#8D6E63] uppercase tracking-wider block">Các file đã nạp ({vpFiles.length})</span>
-                      <span className="text-[8.5px] text-[#A1887F] font-mono">Ưu tiên cao &gt; thấp</span>
+                      <span className="text-[9px] font-bold text-[#7C655A] uppercase tracking-wider block">Các file đã nạp ({vpFiles.length})</span>
+                      <span className="text-[8.5px] text-[#9C8A80] font-mono">Ưu tiên cao &gt; thấp</span>
                     </div>
 
                     {vpFiles.map(file => {
@@ -511,21 +511,21 @@ export const DictionarySidebar: React.FC<DictionarySidebarProps> = ({
                       }
 
                       return (
-                        <div key={file.id} className="p-2 rounded-lg bg-[#F5E6D3]/20 border border-[#D7CCC8]/40 hover:bg-[#F5E6D3]/40 transition-all text-xs space-y-1">
+                        <div key={file.id} className="p-2 rounded-lg bg-[#FFFEFA] border border-[#DED5C9] hover:border-[#8F5E24]/50 transition-all text-xs space-y-1">
                           <div className="flex items-center justify-between">
                             <div className="flex items-center gap-1.5 min-w-0 flex-1">
                               <input 
-                                type="checkbox"
+                                type="checkbox" 
                                 checked={file.enabled}
                                 onChange={() => vietphraseEngine.toggleFile(file.id)}
-                                className="rounded text-[#5D4037] focus:ring-[#8D6E63] h-3.5 w-3.5 cursor-pointer shrink-0"
+                                className="rounded text-[#2B1D18] focus:ring-[#8F5E24] h-3.5 w-3.5 cursor-pointer shrink-0 accent-[#2B1D18]"
                                 title={file.enabled ? "Đang bật file này" : "Đã tắt file này"}
                               />
                               <div className="min-w-0 flex-1">
-                                <span className={`block text-[11px] font-bold truncate ${file.enabled ? 'text-[#3E2723]' : 'text-[#8D6E63] line-through'}`} title={file.name}>
+                                <span className={`block text-[11px] font-bold truncate ${file.enabled ? 'text-[#2B1D18]' : 'text-[#9C8A80] line-through'}`} title={file.name}>
                                   {file.name}
                                 </span>
-                                <span className="text-[9px] text-[#8D6E63] block">
+                                <span className="text-[9px] text-[#7C655A] block tabular-nums">
                                   {wordsCount.toLocaleString()} từ
                                 </span>
                               </div>
@@ -536,7 +536,7 @@ export const DictionarySidebar: React.FC<DictionarySidebarProps> = ({
                                   vietphraseEngine.removeFile(file.id);
                                 }
                               }}
-                              className="p-1 text-[#8D6E63] hover:text-[#D32F2F] rounded hover:bg-red-50 transition-colors shrink-0"
+                              className="p-1 text-[#7C655A] hover:text-red-700 rounded-md hover:bg-red-50 transition-colors shrink-0"
                               title="Xóa file"
                             >
                               <Trash2 size={12} />
@@ -544,8 +544,8 @@ export const DictionarySidebar: React.FC<DictionarySidebarProps> = ({
                           </div>
 
                           {/* QuickTrans category badge and selector */}
-                          <div className="flex items-center justify-between gap-1 pt-1 border-t border-[#D7CCC8]/20">
-                            <span className="text-[9px] text-[#8D6E63] shrink-0">Phân loại:</span>
+                          <div className="flex items-center justify-between gap-1 pt-1 border-t border-[#EFE9DE]">
+                            <span className="text-[9px] text-[#7C655A] shrink-0">Phân loại:</span>
                             <select
                               value={currentType}
                               onChange={(e) => {
@@ -566,7 +566,7 @@ export const DictionarySidebar: React.FC<DictionarySidebarProps> = ({
                                   priority: priorityMap[newType]
                                 });
                               }}
-                              className={`text-[9px] font-semibold px-1.5 py-0.5 rounded border outline-none cursor-pointer bg-white ${meta.color} max-w-[155px] truncate`}
+                              className={`text-[9px] font-semibold px-1.5 py-0.5 rounded-md border outline-none cursor-pointer bg-[#FBF9F4] ${meta.color} max-w-[155px] truncate`}
                               title="Thay đổi loại từ điển để căn chỉnh độ ưu tiên"
                             >
                               <option value="names">Names (Tên riêng) [80]</option>
@@ -587,15 +587,15 @@ export const DictionarySidebar: React.FC<DictionarySidebarProps> = ({
                 )}
 
                 {/* Priority explanation box */}
-                <div className="bg-[#FFFDF7] border border-[#D7CCC8] rounded-md p-2 text-[9.5px] text-[#5D4037] mt-2.5 space-y-1">
-                  <div className="font-bold flex items-center gap-1 text-[#3E2723]">
-                    <SlidersHorizontal size={11} />
+                <div className="bg-[#FBF9F4] border border-[#DED5C9] rounded-lg p-2.5 text-[9.5px] text-[#5C4338] mt-2.5 space-y-1">
+                  <div className="font-bold flex items-center gap-1 text-[#2B1D18]">
+                    <SlidersHorizontal size={11} className="text-[#8F5E24]" />
                     <span>Thứ tự phân tầng chuẩn QuickTrans 2025:</span>
                   </div>
-                  <p className="leading-tight text-[#8D6E63]">
+                  <p className="leading-tight text-[#7C655A]">
                     <strong className="text-[#6A1B9A]">Names</strong> &gt; <strong className="text-[#283593]">Danh Từ</strong> &gt; <strong className="text-[#1565C0]">Pronouns</strong> &gt; <strong className="text-[#00695C]">Luật Nhân</strong> &gt; <strong className="text-[#E65100]">Vietphrase</strong> &gt; <strong className="text-[#D84315]">Hậu Từ</strong> &gt; <strong className="text-[#C2185B]">Họ Người</strong> &gt; <strong className="text-[#2E7D32]">Lạc Việt</strong>.
                   </p>
-                  <p className="text-[9px] text-[#A1887F] leading-tight">
+                  <p className="text-[9px] text-[#9C8A80] leading-tight">
                     * Hệ thống tự động nạp từ điển nền (Lạc Việt) trước, sau đó nạp Vietphrase, đại từ và tên riêng đè lên theo đúng chuẩn, giúp bạn nạp nhiều file cùng lúc mà không lo bị lẫn lộn nghĩa.
                   </p>
                 </div>
@@ -610,25 +610,25 @@ export const DictionarySidebar: React.FC<DictionarySidebarProps> = ({
              </div>
 
              {/* OMIT GRAMMAR PARTICLES SECTION */}
-             <div className="mb-4 bg-white border border-[#D7CCC8] rounded-lg p-3">
+             <div className="mb-4 bg-[#FFFEFA] border border-[#DED5C9] rounded-xl p-3 shadow-2xs">
                 <div className="flex justify-between items-center mb-1.5">
-                    <label className="text-[10px] font-bold text-[#5D4037] uppercase flex items-center gap-1">
-                      <SlidersHorizontal size={12}/> Ẩn trợ từ kết cấu & ngữ khí (Hư từ)
+                    <label className="text-[10px] font-bold text-[#2B1D18] uppercase tracking-wider flex items-center gap-1.5">
+                      <SlidersHorizontal size={12} className="text-[#8F5E24]"/> Ẩn trợ từ kết cấu & ngữ khí (Hư từ)
                     </label>
                     <button 
                       onClick={handleToggleOmitParticles}
-                      className={`w-8 h-4 rounded-full relative transition-colors ${omitParticlesEnabled ? 'bg-green-600' : 'bg-[#D7CCC8]'}`}
+                      className={`w-8 h-4 rounded-md relative transition-colors cursor-pointer ${omitParticlesEnabled ? 'bg-[#2B6B4F]' : 'bg-[#DED5C9]'}`}
                       title={omitParticlesEnabled ? "Đang bật ẩn trợ từ đơn" : "Đang tắt ẩn trợ từ"}
                     >
-                      <div className={`absolute top-0.5 w-3 h-3 bg-white rounded-full transition-all`} style={{left: omitParticlesEnabled ? '18px' : '2px'}} />
+                      <div className="absolute top-0.5 w-3 h-3 bg-white rounded-sm transition-all shadow-2xs" style={{left: omitParticlesEnabled ? '18px' : '2px'}} />
                     </button>
                 </div>
-                <p className="text-[10px] text-[#8D6E63] leading-relaxed mb-2">
-                  Tự động bỏ qua các trợ từ nối/ngữ khí khi đứng đơn lẻ (như <span className="font-bold text-[#3E2723]">地</span> thành "địa", <span className="font-bold text-[#3E2723]">了</span> thành "liễu"), giúp câu văn Vietphrase mượt mà, không bị chèn âm Hán Việt thô. Từ ghép như <em>địa cầu</em>, <em>tìm hiểu</em> vẫn dịch bình thường.
+                <p className="text-[10px] text-[#7C655A] leading-relaxed mb-2">
+                  Tự động bỏ qua các trợ từ nối/ngữ khí khi đứng đơn lẻ (như <span className="font-bold text-[#2B1D18]">地</span> thành "địa", <span className="font-bold text-[#2B1D18]">了</span> thành "liễu"), giúp câu văn Vietphrase mượt mà, không bị chèn âm Hán Việt thô. Từ ghép như <em>địa cầu</em>, <em>tìm hiểu</em> vẫn dịch bình thường.
                 </p>
 
                 {omitParticlesEnabled && (
-                  <div className="space-y-2 pt-1 border-t border-[#D7CCC8]/30">
+                  <div className="space-y-2 pt-1.5 border-t border-[#EFE9DE]">
                     <div className="flex flex-wrap gap-1.5 items-center">
                       {omittedList.map(particle => {
                         const info = DEFAULT_OMITTED_PARTICLES.find(p => p.char === particle);
@@ -636,14 +636,14 @@ export const DictionarySidebar: React.FC<DictionarySidebarProps> = ({
                           <span 
                             key={particle} 
                             title={info ? info.note : particle}
-                            className="inline-flex items-center gap-1 bg-[#FFF8E1] border border-[#FFE082] px-1.5 py-0.5 rounded text-[11px] text-[#3E2723] shadow-2xs hover:bg-[#FFECB3] transition-colors"
+                            className="inline-flex items-center gap-1 bg-amber-50 border border-[#8F5E24]/30 px-1.5 py-0.5 rounded-md text-[11px] text-[#2B1D18] hover:bg-amber-100/70 transition-colors"
                           >
                             <span className="font-serif-sc font-bold text-xs">{particle}</span>
-                            {info && <span className="text-[9px] text-[#8D6E63] font-medium">({info.hanViet})</span>}
+                            {info && <span className="text-[9px] text-[#7C655A] font-medium">({info.hanViet})</span>}
                             <button
                               type="button"
                               onClick={() => handleRemoveParticle(particle)}
-                              className="text-[#8D6E63] hover:text-red-600 font-bold ml-0.5 leading-none px-0.5"
+                              className="text-[#7C655A] hover:text-red-700 font-bold ml-0.5 leading-none px-0.5"
                               title={`Bỏ ẩn từ ${particle}`}
                             >
                               ×
@@ -654,11 +654,11 @@ export const DictionarySidebar: React.FC<DictionarySidebarProps> = ({
                     </div>
 
                     <div className="flex items-center justify-between pt-1">
-                      <span className="text-[9px] text-[#8D6E63] italic">Đã cài sẵn trọn bộ {DEFAULT_OMITTED_PARTICLES.length} hư từ chuẩn (có 的, 之, 地, 了, 着...)</span>
+                      <span className="text-[9px] text-[#7C655A] italic">Đã cài sẵn trọn bộ {DEFAULT_OMITTED_PARTICLES.length} hư từ chuẩn (có 的, 之, 地, 了, 着...)</span>
                       <button
                         type="button"
                         onClick={handleResetDefaultParticles}
-                        className="text-[9.5px] text-[#5D4037] hover:text-[#3E2723] hover:underline flex items-center gap-1 font-semibold cursor-pointer"
+                        className="text-[9.5px] text-[#5C4338] hover:text-[#2B1D18] hover:underline flex items-center gap-1 font-semibold cursor-pointer"
                         title={`Khôi phục lại danh sách ${DEFAULT_OMITTED_PARTICLES.length} trợ từ chuẩn`}
                       >
                         <RefreshCw size={10} /> Khôi phục danh sách chuẩn
@@ -672,13 +672,13 @@ export const DictionarySidebar: React.FC<DictionarySidebarProps> = ({
                         onChange={(e) => setNewParticleInput(e.target.value)}
                         onKeyDown={(e) => { if (e.key === 'Enter') handleAddParticle(); }}
                         placeholder="Thêm trợ từ muốn ẩn nếu có..."
-                        className="flex-1 bg-[#FFFDF7] border border-[#D7CCC8] rounded px-2 py-1 text-xs text-[#3E2723] outline-none focus:border-[#8D6E63] font-serif-sc"
+                        className="flex-1 bg-[#FBF9F4] border border-[#DED5C9] rounded-lg px-2 py-1 text-xs text-[#2B1D18] outline-none focus:border-[#8F5E24] font-serif-sc placeholder:text-[#B5A89F]"
                       />
                       <button
                         type="button"
                         onClick={handleAddParticle}
                         disabled={!newParticleInput.trim()}
-                        className="px-2.5 py-1 bg-[#5D4037] hover:bg-[#3E2723] disabled:opacity-40 text-white rounded text-xs font-bold transition-colors cursor-pointer"
+                        className="px-2.5 py-1 bg-[#2B1D18] hover:bg-[#3B2821] disabled:opacity-40 text-[#F3D598] rounded-lg text-xs font-bold transition-colors cursor-pointer"
                       >
                         + Thêm
                       </button>
@@ -688,34 +688,34 @@ export const DictionarySidebar: React.FC<DictionarySidebarProps> = ({
              </div>
 
              {/* CLOUD SYNC SECTION */}
-             <div className="border-t border-[#D7CCC8] pt-3">
-             <label className="block text-[10px] font-bold text-[#5D4037] uppercase mb-1 flex items-center gap-1"><Settings size={12}/> Đồng bộ Đám mây</label>
+             <div className="border-t border-[#DED5C9] pt-3">
+             <label className="block text-[10px] font-bold text-[#5C4338] uppercase tracking-wider mb-1.5 flex items-center gap-1"><Settings size={12} className="text-[#8F5E24]"/> Đồng bộ Đám mây</label>
 
              {/* Auto Sync Toggle */}
-             <div className="flex items-center justify-between bg-white border border-[#D7CCC8] p-2 rounded mb-2">
+             <div className="flex items-center justify-between bg-[#FFFEFA] border border-[#DED5C9] p-2 rounded-lg mb-2">
                  <div className="flex items-center gap-2">
-                   <RefreshCw size={14} className={autoSync ? "text-green-600 animate-spin-slow" : "text-[#A1887F]"} />
-                   <span className="text-xs font-medium text-[#5D4037]">Tự động đồng bộ</span>
+                   <RefreshCw size={14} className={autoSync ? "text-[#2B6B4F] animate-spin-slow" : "text-[#9C8A80]"} />
+                   <span className="text-xs font-medium text-[#2B1D18]">Tự động đồng bộ</span>
                  </div>
                  <button 
                    onClick={() => setAutoSync(!autoSync)}
-                   className={`w-8 h-4 rounded-full relative transition-colors ${autoSync ? 'bg-green-500' : 'bg-[#D7CCC8]'}`}
+                   className={`w-8 h-4 rounded-md relative transition-colors cursor-pointer ${autoSync ? 'bg-[#2B6B4F]' : 'bg-[#DED5C9]'}`}
                  >
-                   <div className={`absolute top-0.5 w-3 h-3 bg-white rounded-full transition-all ${autoSync ? 'left-4.5' : 'left-0.5'}`} style={{left: autoSync ? '18px' : '2px'}} />
+                   <div className="absolute top-0.5 w-3 h-3 bg-white rounded-sm transition-all shadow-2xs" style={{left: autoSync ? '18px' : '2px'}} />
                  </button>
                </div>
                
-               {!isSignedIn && <div className="text-[10px] text-red-500 mt-1">Đăng nhập để đồng bộ dữ liệu.</div>}
+               {!isSignedIn && <div className="text-[10px] text-red-700 mt-1">Đăng nhập để đồng bộ dữ liệu.</div>}
              </div>
 
              {/* BULK IMPORT & OVERWRITE SECTION */}
-             <div className="border-t border-[#D7CCC8] pt-3 mt-3">
-                <label className="block text-[10px] font-bold text-[#5D4037] uppercase mb-1 flex items-center gap-1"><FileText size={12}/> Import hàng loạt / Ghi đè từ Excel</label>
+             <div className="border-t border-[#DED5C9] pt-3 mt-3">
+                <label className="block text-[10px] font-bold text-[#5C4338] uppercase tracking-wider mb-1.5 flex items-center gap-1"><FileText size={12} className="text-[#8F5E24]"/> Import hàng loạt / Ghi đè từ Excel</label>
                 <textarea
                   value={bulkText}
                   onChange={(e) => setBulkText(e.target.value)}
                   placeholder="Dán từ Excel vào đây:&#10;Cột 1: Tiếng Trung&#10;Cột 2: Tiếng Việt (hoặc Trung = Việt)&#10;Cột 3: Loại từ (tùy chọn)"
-                  className="w-full h-24 text-[10px] p-2 border border-[#D7CCC8] rounded bg-white outline-none resize-none mb-1.5 focus:ring-1 focus:ring-[#8D6E63]"
+                  className="w-full h-24 text-[10px] p-2 border border-[#DED5C9] rounded-lg bg-[#FFFEFA] text-[#2B1D18] outline-none resize-none mb-1.5 focus:border-[#8F5E24] focus:ring-1 focus:ring-[#8F5E24] placeholder:text-[#B5A89F]"
                 />
                 <div className="flex gap-1.5">
                   <button 
@@ -782,7 +782,7 @@ export const DictionarySidebar: React.FC<DictionarySidebarProps> = ({
                           setTimeout(() => setSyncMessage(null), 3000);
                       }
                     }}
-                   className="flex-1 bg-[#5D4037] text-white text-[10px] py-1.5 rounded hover:bg-[#4E342E] transition-colors font-medium"
+                   className="flex-1 bg-[#2B1D18] text-[#F3D598] text-[10px] py-1.5 rounded-lg hover:bg-[#3B2821] transition-colors font-semibold"
                  >
                    + Thêm nối tiếp
                  </button>
@@ -863,7 +863,7 @@ export const DictionarySidebar: React.FC<DictionarySidebarProps> = ({
                      setSyncMessage({ type: 'success', text: `Đã ghi đè thành công ${parsedItems.length} từ vào kho!` });
                      setTimeout(() => setSyncMessage(null), 4000);
                    }}
-                   className="flex-1 bg-red-700 text-white text-[10px] py-1.5 rounded hover:bg-red-800 transition-colors font-bold shadow-sm"
+                   className="flex-1 bg-red-700 text-white text-[10px] py-1.5 rounded-lg hover:bg-red-800 transition-colors font-bold shadow-2xs"
                    title="Thay thế toàn bộ từ vựng hiện có của bộ truyện bằng các từ vừa dán"
                  >
                    Ghi đè toàn bộ
@@ -876,12 +876,12 @@ export const DictionarySidebar: React.FC<DictionarySidebarProps> = ({
 )} 
       {/* Sync Buttons */}
       {!showSettings && (
-          <div className="px-2 py-1.5 border-b border-[#D7CCC8] flex flex-col gap-1.5 bg-[#EFE5D9]">
+          <div className="px-2.5 py-2 border-b border-[#DED5C9] flex flex-col gap-1.5 bg-[#EFE9DE]">
              <div className="flex gap-2 justify-center">
-                <button onClick={() => handlePullFromCloud(false)} disabled={isSyncing || !isSignedIn} className="flex-1 flex items-center justify-center gap-1 text-[10px] font-bold uppercase bg-white border border-blue-200 text-blue-700 py-1 rounded hover:bg-blue-50 shadow-sm disabled:opacity-50">
-                   {isSyncing ? <Loader2 className="animate-spin" size={12} /> : <Download size={12} />} Tải về
+                <button onClick={() => handlePullFromCloud(false)} disabled={isSyncing || !isSignedIn} className="flex-1 flex items-center justify-center gap-1 text-[10px] font-semibold uppercase bg-[#FFFEFA] border border-[#DED5C9] text-[#2B1D18] py-1 rounded-lg hover:bg-[#F3EEE5] shadow-2xs disabled:opacity-50 transition-colors">
+                   {isSyncing ? <Loader2 className="animate-spin" size={12} /> : <Download size={12} className="text-[#8F5E24]" />} Tải về
                 </button>
-                <button onClick={() => handlePushToCloud(false)} disabled={isSyncing || !isSignedIn} className="flex-1 flex items-center justify-center gap-1 text-[10px] font-bold uppercase bg-white border border-green-200 text-green-700 py-1 rounded hover:bg-green-50 shadow-sm disabled:opacity-50">
+                <button onClick={() => handlePushToCloud(false)} disabled={isSyncing || !isSignedIn} className="flex-1 flex items-center justify-center gap-1 text-[10px] font-semibold uppercase bg-[#FFFEFA] border border-[#DED5C9] text-[#2B6B4F] py-1 rounded-lg hover:bg-emerald-50 shadow-2xs disabled:opacity-50 transition-colors">
                    {isSyncing ? <Loader2 className="animate-spin" size={12} /> : <Upload size={12} />} Đẩy lên
                 </button>
              </div>
@@ -890,46 +890,46 @@ export const DictionarySidebar: React.FC<DictionarySidebarProps> = ({
       
       
       {syncMessage && (
-         <div className={`px-2 py-0.5 text-[10px] text-center font-bold ${syncMessage.type === 'success' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'} transition-all`}>
+         <div className={`px-2 py-1 text-[10px] text-center font-semibold ${syncMessage.type === 'success' ? 'bg-emerald-50 text-[#2B6B4F]' : 'bg-red-50 text-red-700'} transition-all`}>
             {syncMessage.text}
          </div>
       )}
       {/* Search Bar */}
-      <div className="px-2 py-1.5 border-b border-[#D7CCC8] bg-[#EFE5D9] sticky top-0 z-10">
+      <div className="px-2.5 py-1.5 border-b border-[#DED5C9] bg-[#EFE9DE] sticky top-0 z-10">
         <div className="relative">
-          <Search size={12} className="absolute left-2 top-1/2 -translate-y-1/2 text-[#A1887F]" />
+          <Search size={12} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[#9C8A80]" />
           <input 
             type="text" 
             placeholder="Tìm kiếm..." 
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-7 pr-6 py-1 text-xs bg-white border border-[#D7CCC8] rounded-full focus:ring-1 focus:ring-[#8D6E63] outline-none transition-all placeholder:text-[#D7CCC8]"
+            className="w-full pl-7 pr-6 py-1 text-xs bg-[#FFFEFA] border border-[#DED5C9] rounded-lg focus:border-[#8F5E24] focus:ring-1 focus:ring-[#8F5E24] outline-none transition-all text-[#2B1D18] placeholder:text-[#B5A89F]"
           />
           {searchTerm && (
             <button 
               onClick={() => setSearchTerm('')}
-              className="absolute right-2 top-1/2 -translate-y-1/2 text-[#A1887F] hover:text-[#5D4037]"
+              className="absolute right-2 top-1/2 -translate-y-1/2 text-[#7C655A] hover:text-[#2B1D18]"
             >
               <X size={10} />
-</button>
+            </button>
           )}
           
         </div>
       </div>
 
       {/* Table Content */}
-      <div className="flex-1 overflow-y-auto bg-white">
+      <div className="flex-1 overflow-y-auto bg-[#FFFEFA]">
         <table className="w-full text-left border-collapse">
-          <thead className="bg-[#EFEBE9] sticky top-0 z-10 shadow-sm">
+          <thead className="bg-[#F3EEE5] sticky top-0 z-10 border-b border-[#DED5C9]">
             <tr>
-              <th className="py-0.5 px-1 text-[10px] font-bold text-[#5D4037] uppercase tracking-wider w-1/2 border-r border-[#D7CCC8]">Trung</th>
-              <th className="py-0.5 px-1 text-[10px] font-bold text-[#5D4037] uppercase tracking-wider w-1/2">Việt</th>
+              <th className="py-1 px-1.5 text-[10px] font-bold text-[#5C4338] uppercase tracking-wider w-1/2 border-r border-[#DED5C9]">Trung</th>
+              <th className="py-1 px-1.5 text-[10px] font-bold text-[#5C4338] uppercase tracking-wider w-1/2">Việt</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#EFEBE9] bg-white">
+          <tbody className="divide-y divide-[#EFE9DE] bg-[#FFFEFA]">
             {filteredTerms.length === 0 ? (
               <tr>
-                <td colSpan={2} className="py-8 text-center text-xs text-[#BCAAA4] italic">
+                <td colSpan={2} className="py-8 text-center text-xs text-[#9C8A80] italic">
                   {searchTerm ? 'Không tìm thấy kết quả' : 'Chưa có dữ liệu'}
                 </td>
               </tr>
@@ -938,8 +938,8 @@ export const DictionarySidebar: React.FC<DictionarySidebarProps> = ({
                 const isEditing = editingId === item.id;
                 if (isEditing) {
                   return (
-                    <tr key={item.id} className="bg-[#FFF9C4]/80 border-y-2 border-[#8D6E63] transition-colors">
-                      <td className="py-1 px-1 text-[11px] align-top border-r border-[#D7CCC8]">
+                    <tr key={item.id} className="bg-amber-50/90 border-y-2 border-[#8F5E24] transition-colors">
+                      <td className="py-1 px-1 text-[11px] align-top border-r border-[#DED5C9]">
                         <input
                           type="text"
                           autoFocus
@@ -950,7 +950,7 @@ export const DictionarySidebar: React.FC<DictionarySidebarProps> = ({
                             if (e.key === 'Escape') handleCancelEdit();
                           }}
                           placeholder="Từ Trung..."
-                          className="w-full text-[11px] font-serif-sc font-bold px-1 py-0.5 border border-[#8D6E63] rounded bg-white text-[#3E2723] outline-none shadow-xs"
+                          className="w-full text-[11px] font-serif-sc font-bold px-1 py-0.5 border border-[#8F5E24] rounded-md bg-[#FFFEFA] text-[#2B1D18] outline-none shadow-2xs"
                         />
                       </td>
                       <td className="py-1 px-1 text-[11px] align-top relative pb-1.5 pr-1">
@@ -963,7 +963,7 @@ export const DictionarySidebar: React.FC<DictionarySidebarProps> = ({
                             if (e.key === 'Escape') handleCancelEdit();
                           }}
                           placeholder="Nghĩa Việt..."
-                          className="w-full text-[11px] font-medium px-1 py-0.5 border border-[#8D6E63] rounded bg-white text-[#4E342E] outline-none shadow-xs mb-1"
+                          className="w-full text-[11px] font-medium px-1 py-0.5 border border-[#8F5E24] rounded-md bg-[#FFFEFA] text-[#2B1D18] outline-none shadow-2xs mb-1"
                         />
                         <div className="flex items-center justify-between gap-1 mt-0.5">
                           <select
@@ -976,25 +976,25 @@ export const DictionarySidebar: React.FC<DictionarySidebarProps> = ({
                                 setEditCategory(e.target.value);
                               }
                             }}
-                            className="text-[9px] px-1 bg-white text-[#5D4037] border border-[#D7CCC8] rounded cursor-pointer max-w-[105px] truncate focus:outline-none focus:ring-1 focus:ring-[#8D6E63] py-0.5"
+                            className="text-[9px] px-1 bg-[#FFFEFA] text-[#5C4338] border border-[#DED5C9] rounded-md cursor-pointer max-w-[105px] truncate focus:outline-none focus:ring-1 focus:ring-[#8F5E24] py-0.5"
                           >
                             <option value="">Chưa phân loại</option>
                             {allCategories.map(cat => (
                               <option key={cat} value={cat}>{cat}</option>
                             ))}
-                            <option value="__new__" className="text-blue-600 font-bold">+ Thêm mới...</option>
+                            <option value="__new__" className="text-[#8F5E24] font-bold">+ Thêm mới...</option>
                           </select>
                           <div className="flex items-center gap-1">
                             <button
                               onClick={() => handleSaveEdit(item.id)}
-                              className="px-1.5 py-0.5 bg-[#5D4037] text-white rounded text-[9px] font-bold flex items-center gap-0.5 hover:bg-[#3E2723] shadow-xs cursor-pointer"
+                              className="px-1.5 py-0.5 bg-[#2B1D18] text-[#F3D598] rounded-md text-[9px] font-bold flex items-center gap-0.5 hover:bg-[#3B2821] shadow-2xs cursor-pointer"
                               title="Lưu thay đổi (Enter)"
                             >
                               <Check size={10} /> Lưu
                             </button>
                             <button
                               onClick={handleCancelEdit}
-                              className="px-1.5 py-0.5 bg-[#EFEBE9] text-[#5D4037] rounded text-[9px] font-bold flex items-center gap-0.5 hover:bg-[#D7CCC8] cursor-pointer"
+                              className="px-1.5 py-0.5 bg-[#EFE9DE] text-[#5C4338] rounded-md text-[9px] font-bold flex items-center gap-0.5 hover:bg-[#DED5C9] cursor-pointer"
                               title="Hủy (Esc)"
                             >
                               <X size={10} /> Hủy
@@ -1010,14 +1010,14 @@ export const DictionarySidebar: React.FC<DictionarySidebarProps> = ({
                   <tr 
                     key={item.id} 
                     onDoubleClick={() => handleStartEdit(item)}
-                    className="group hover:bg-[#FFF8E1] transition-colors cursor-pointer"
+                    className="group hover:bg-[#F6F2EA] transition-colors cursor-pointer"
                     title="Nhấp đúp hoặc bấm nút cây bút để sửa"
                   >
-                    <td className="py-0.5 px-1 text-[11px] font-serif-sc font-medium text-[#3E2723] align-top relative border-r border-[#EFEBE9] leading-tight">
+                    <td className="py-1 px-1.5 text-[11px] font-serif-sc font-medium text-[#2B1D18] align-top relative border-r border-[#EFE9DE] leading-tight">
                        {item.term}
                     </td>
-                    <td className="py-0.5 px-1 text-[11px] text-[#4E342E] align-top relative leading-tight pb-2 pr-12">
-                       <span className="font-medium text-[#795548] block">{item.meaning}</span>
+                    <td className="py-1 px-1.5 text-[11px] text-[#4A332B] align-top relative leading-tight pb-2 pr-12">
+                       <span className="font-medium text-[#5C4338] block">{item.meaning}</span>
                        
                        {/* Category Dropdown (Google Sheets Style) */}
                        <div className="mt-0.5">
@@ -1033,13 +1033,13 @@ export const DictionarySidebar: React.FC<DictionarySidebarProps> = ({
                                handleUpdateCategory(item.id, e.target.value);
                              }
                            }}
-                           className="text-[9px] px-1 bg-[#F5E6D3] text-[#5D4037] border border-[#D7CCC8] rounded cursor-pointer max-w-[120px] truncate focus:outline-none focus:ring-1 focus:ring-[#8D6E63] py-0"
+                           className="text-[9px] px-1 bg-[#EFE9DE] text-[#5C4338] border border-[#DED5C9] rounded-md cursor-pointer max-w-[120px] truncate focus:outline-none focus:ring-1 focus:ring-[#8F5E24] py-0"
                          >
                            <option value="">Chưa phân loại</option>
                            {allCategories.map(cat => (
                              <option key={cat} value={cat}>{cat}</option>
                            ))}
-                           <option value="__new__" className="text-blue-600 font-bold">+ Thêm mới...</option>
+                           <option value="__new__" className="text-[#8F5E24] font-bold">+ Thêm mới...</option>
                          </select>
                        </div>
 
@@ -1047,14 +1047,14 @@ export const DictionarySidebar: React.FC<DictionarySidebarProps> = ({
                        <div className="absolute right-1 top-1/2 -translate-y-1/2 flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-all z-10">
                          <button
                             onClick={(e) => { e.stopPropagation(); handleStartEdit(item); }}
-                            className="p-1 bg-white shadow-xs border border-[#D7CCC8] rounded text-[#8D6E63] hover:text-[#3E2723] hover:bg-[#EFEBE9] transition-all cursor-pointer"
+                            className="p-1 bg-[#FFFEFA] shadow-2xs border border-[#DED5C9] rounded-md text-[#7C655A] hover:text-[#2B1D18] hover:bg-[#EFE9DE] transition-all cursor-pointer"
                             title="Sửa từ này"
                          >
                             <Pencil size={10} />
                          </button>
                          <button
                             onClick={(e) => { e.stopPropagation(); handleDelete(item.id); }}
-                            className="p-1 bg-white shadow-xs border border-[#D7CCC8] rounded text-[#BCAAA4] hover:text-[#D32F2F] hover:bg-[#FFEBEE] transition-all cursor-pointer"
+                            className="p-1 bg-[#FFFEFA] shadow-2xs border border-[#DED5C9] rounded-md text-[#9C8A80] hover:text-red-700 hover:bg-red-50 transition-all cursor-pointer"
                             title="Xóa"
                          >
                             <Trash2 size={10} />
@@ -1070,15 +1070,15 @@ export const DictionarySidebar: React.FC<DictionarySidebarProps> = ({
       </div>
 
       {/* Add New */}
-      <div className="p-1 border-t border-[#D7CCC8] bg-[#EFE5D9] space-y-1">
-         <div className="flex gap-1">
+      <div className="p-2 border-t border-[#DED5C9] bg-[#EFE9DE] space-y-1.5">
+         <div className="flex gap-1.5">
             <input
                 type="text"
                 placeholder="Từ gốc"
                 value={newTerm}
                
                 onChange={(e) => setNewTerm(e.target.value)}
-                className={`w-1/2 px-1 py-0.5 text-[10px] border border-[#D7CCC8] rounded outline-none focus:border-[#8D6E63] font-serif-sc`}
+                className={`w-1/2 px-1.5 py-1 text-[11px] bg-[#FFFEFA] border border-[#DED5C9] rounded-md outline-none focus:border-[#8F5E24] font-serif-sc text-[#2B1D18] placeholder:text-[#B5A89F]`}
             />
             <input
                type="text"
@@ -1087,7 +1087,7 @@ export const DictionarySidebar: React.FC<DictionarySidebarProps> = ({
               
                onChange={(e) => setNewMeaning(e.target.value)}
                onKeyDown={(e) => e.key === 'Enter' && handleAdd()}
-               className={`w-1/2 px-1 py-0.5 text-[10px] border border-[#D7CCC8] rounded outline-none focus:border-[#8D6E63]`}
+               className={`w-1/2 px-1.5 py-1 text-[11px] bg-[#FFFEFA] border border-[#DED5C9] rounded-md outline-none focus:border-[#8F5E24] text-[#2B1D18] placeholder:text-[#B5A89F]`}
             />
          </div>
          <div className="flex gap-1 items-center">
@@ -1105,7 +1105,7 @@ export const DictionarySidebar: React.FC<DictionarySidebarProps> = ({
                       setIsCreatingCat(false);
                     }
                   }}
-                  className="w-full text-[10px] px-1 py-0.5 border border-[#D7CCC8] rounded outline-none focus:border-[#8D6E63] bg-white"
+                  className="w-full text-[10px] px-1.5 py-1 border border-[#DED5C9] rounded-md outline-none focus:border-[#8F5E24] bg-[#FFFEFA] text-[#2B1D18]"
                   autoFocus
                 />
                 <button
@@ -1114,14 +1114,14 @@ export const DictionarySidebar: React.FC<DictionarySidebarProps> = ({
                     if (newCatInput.trim()) setCategoryVal(newCatInput.trim());
                     setIsCreatingCat(false);
                   }}
-                  className="px-1.5 py-0.5 bg-[#3E2723] text-[#F5E6D3] rounded text-[10px] font-bold"
+                  className="px-2 py-1 bg-[#2B1D18] text-[#F3D598] rounded-md text-[10px] font-bold hover:bg-[#3B2821]"
                 >
                   Lưu
                 </button>
                 <button
                   type="button"
                   onClick={() => setIsCreatingCat(false)}
-                  className="px-1.5 py-0.5 bg-[#D7CCC8] text-[#3E2723] rounded text-[10px] font-bold"
+                  className="px-2 py-1 bg-[#DED5C9] text-[#2B1D18] rounded-md text-[10px] font-bold hover:bg-[#D0C5B6]"
                 >
                   Hủy
                 </button>
@@ -1137,22 +1137,22 @@ export const DictionarySidebar: React.FC<DictionarySidebarProps> = ({
                      setCategoryVal(e.target.value);
                    }
                  }}
-                 className={`w-full text-[10px] px-1 py-0.5 border border-[#D7CCC8] rounded outline-none focus:border-[#8D6E63] bg-white cursor-pointer`}
+                 className={`w-full text-[10px] px-1.5 py-1 border border-[#DED5C9] rounded-md outline-none focus:border-[#8F5E24] bg-[#FFFEFA] text-[#4A332B] cursor-pointer`}
               >
                  <option value="">-- Chọn phân loại --</option>
                  {allCategories.map(cat => (
                    <option key={cat} value={cat}>{cat}</option>
                  ))}
-                 <option value="__new__" className="text-blue-600 font-bold">+ Thêm phân loại mới...</option>
+                 <option value="__new__" className="text-[#8F5E24] font-bold">+ Thêm phân loại mới...</option>
               </select>
             )}
          </div>
          <button 
             onClick={handleAdd}
             disabled={!newTerm.trim() || !newMeaning.trim()}
-            className="w-full bg-[#3E2723] text-[#F5E6D3] py-0.5 rounded text-[10px] font-bold uppercase hover:bg-[#4E342E] disabled:opacity-50 flex justify-center items-center gap-1 shadow-sm"
+            className="w-full bg-[#2B1D18] text-[#F3D598] py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider hover:bg-[#3B2821] disabled:opacity-45 flex justify-center items-center gap-1 shadow-xs transition-colors"
          >
-            <Plus size={10} /> Thêm
+            <Plus size={11} /> Thêm
          </button>
       </div>
     </div>

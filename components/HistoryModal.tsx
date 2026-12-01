@@ -72,59 +72,61 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#3E2723]/70 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="bg-white rounded-xl shadow-xl w-full max-w-2xl overflow-hidden flex flex-col max-h-[85vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1B110D]/55 backdrop-blur-xs animate-in fade-in duration-200">
+      <div className="bg-[#FFFEFA] border border-[#DED5C9] rounded-2xl shadow-[0_24px_60px_-15px_rgba(27,17,13,0.45)] w-full max-w-2xl overflow-hidden flex flex-col max-h-[85vh]">
         
         {/* Header */}
-        <div className="px-6 py-4 border-b border-[#D7CCC8] flex justify-between items-center bg-[#EFE5D9]">
-          <div className="flex items-center gap-2 text-[#3E2723]">
-            <Clock size={20} className="text-[#5D4037]" />
-            <h2 className="text-lg font-bold">Lịch Sử Dịch Thuật</h2>
+        <div className="px-5 py-3.5 flex justify-between items-center bg-[#2B1D18] text-[#FBF6EC]">
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center shrink-0">
+              <Clock size={16} className="text-[#F3D598]" />
+            </div>
+            <h2 className="font-editorial text-lg font-semibold">Lịch Sử Dịch Thuật</h2>
           </div>
           <button 
             onClick={onClose}
-            className="text-[#A1887F] hover:text-[#3E2723] hover:bg-[#D7CCC8] p-1.5 rounded-full transition-colors"
+            className="text-[#C8BCB3] hover:text-white hover:bg-white/10 p-1.5 rounded-lg transition-colors"
           >
-            <X size={20} />
+            <X size={18} />
           </button>
         </div>
 
         {/* Search Bar */}
-        <div className="p-4 border-b border-[#D7CCC8] bg-white">
+        <div className="p-3.5 border-b border-[#DED5C9] bg-[#EFE9DE]">
           <div className="relative">
-            <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#A1887F]" />
+            <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9C8A80]" />
             <input 
               type="text" 
               placeholder="Tìm kiếm trong lịch sử..." 
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 text-sm bg-[#EFE5D9] border-none rounded-lg focus:ring-2 focus:ring-[#D7CCC8] outline-none transition-all placeholder:text-[#BCAAA4]"
+              className="w-full pl-9 pr-4 py-2 text-sm bg-[#FFFEFA] border border-[#DED5C9] rounded-lg focus:border-[#8F5E24] focus:ring-1 focus:ring-[#8F5E24] outline-none transition-all text-[#2B1D18] placeholder:text-[#B5A89F]"
             />
           </div>
         </div>
 
         {/* List Content */}
-        <div className="flex-1 overflow-y-auto p-4 bg-[#F5E6D3] space-y-4">
+        <div className="flex-1 overflow-y-auto p-4 bg-[#F6F2EA] space-y-4">
           {Object.keys(groupedHistory).length === 0 ? (
-            <div className="text-center py-12 text-[#BCAAA4] italic">
+            <div className="text-center py-12 text-[#9C8A80] italic">
               {searchTerm ? 'Không tìm thấy kết quả phù hợp.' : 'Chưa có lịch sử edit.'}
             </div>
           ) : (
             Object.entries(groupedHistory).map(([dateLabel, items]) => (
               <div key={dateLabel}>
-                <div className="flex items-center gap-2 mb-2 px-2">
-                   <Calendar size={12} className="text-[#A1887F]"/>
-                   <span className="text-xs font-bold text-[#8D6E63] uppercase tracking-wider">{dateLabel}</span>
+                <div className="flex items-center gap-2 mb-2 px-1">
+                   <Calendar size={12} className="text-[#8F5E24]"/>
+                   <span className="text-xs font-bold text-[#7C655A] uppercase tracking-wider">{dateLabel}</span>
                 </div>
                 <div className="space-y-2">
                   {(items as HistoryItem[]).map(item => (
-                    <div key={item.id} className="bg-white p-3 rounded-lg shadow-sm border border-[#D7CCC8] hover:shadow-md transition-shadow group relative">
+                    <div key={item.id} className="bg-[#FFFEFA] p-3 rounded-xl shadow-2xs border border-[#DED5C9] hover:border-[#8F5E24]/50 transition-all group relative">
                        {/* Time */}
-                       <div className="text-[10px] text-[#A1887F] mb-1 flex justify-between items-center">
+                       <div className="text-[10.5px] text-[#7C655A] mb-1.5 flex justify-between items-center tabular-nums">
                           <div className="flex items-center gap-2">
                              <span>{new Date(item.timestamp).toLocaleTimeString('vi-VN', {hour: '2-digit', minute:'2-digit'})}</span>
                              {item.modelId && (
-                                <span className="bg-[#EFEBE9] text-[#5D4037] px-1.5 py-0.5 rounded text-[8px] font-mono border border-[#D7CCC8]">
+                                <span className="bg-[#EFE9DE] text-[#5C4338] px-1.5 py-0.5 rounded-md text-[9px] font-mono border border-[#DED5C9]">
                                    {item.modelId}
                                 </span>
                              )}
@@ -132,7 +134,7 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                           <div className="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
                              <button 
                                onClick={(e) => { e.stopPropagation(); onDelete(item.id); }}
-                               className="hover:text-red-600 flex items-center gap-1"
+                               className="hover:text-red-700 flex items-center gap-1"
                                title="Xóa mục này"
                              >
                                 <Trash2 size={12} />
@@ -141,22 +143,22 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                        </div>
                        
                        {/* Content Snippet */}
-                       <div className="grid grid-cols-2 gap-4 cursor-pointer" onClick={() => onSelect(item)}>
-                          <div className="border-r border-[#EFEBE9] pr-2">
-                             <p className="text-sm font-serif-sc text-[#3E2723] line-clamp-2">{item.sourceText}</p>
+                       <div className="grid grid-cols-2 gap-4 cursor-pointer pr-10" onClick={() => onSelect(item)}>
+                          <div className="border-r border-[#EFE9DE] pr-2">
+                             <p className="text-sm font-serif-sc text-[#2B1D18] line-clamp-2">{item.sourceText}</p>
                           </div>
                           <div>
-                             <p className="text-sm text-[#5D4037] line-clamp-2">{item.result?.naturalTranslation || '...'}</p>
+                             <p className="text-sm text-[#5C4338] line-clamp-2">{item.result?.naturalTranslation || '...'}</p>
                           </div>
                        </div>
 
-                       {/* Restore Button (Floating) */}
+                       {/* Restore Button */}
                        <button
                           onClick={() => onSelect(item)}
-                          className="absolute right-3 top-1/2 -translate-y-1/2 bg-[#3E2723] text-[#FFECB3] p-2 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-all hover:bg-[#4E342E] hover:scale-105"
+                          className="absolute right-3 top-1/2 -translate-y-1/2 bg-[#2B1D18] text-[#F3D598] p-2 rounded-lg shadow-sm opacity-0 group-hover:opacity-100 transition-all hover:bg-[#3B2821]"
                           title="Khôi phục bản edit này"
                        >
-                          <RotateCcw size={16} />
+                          <RotateCcw size={15} />
                        </button>
                     </div>
                   ))}
@@ -168,15 +170,15 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
 
         {/* Footer */}
         {history.length > 0 && (
-          <div className="p-4 border-t border-[#D7CCC8] bg-white flex justify-between items-center">
-             <span className="text-xs text-[#A1887F]">{history.length} bản ghi</span>
+          <div className="px-5 py-3 border-t border-[#DED5C9] bg-[#FFFEFA] flex justify-between items-center">
+             <span className="text-xs text-[#7C655A] tabular-nums">{history.length} bản ghi</span>
              <button 
                onClick={() => {
                  if (window.confirm("Bạn có chắc chắn muốn xóa toàn bộ lịch sử?")) {
                    onClearAll();
                  }
                }}
-               className="text-[#D32F2F] text-xs font-bold hover:bg-red-50 px-3 py-1.5 rounded transition-colors flex items-center gap-1"
+               className="text-red-700 text-xs font-semibold hover:bg-red-50 px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1"
              >
                <Trash2 size={14} /> Xóa tất cả
              </button>

@@ -61,19 +61,9 @@ const HomeHeaderThemeArt: React.FC<{ themeId: AppThemeId }> = ({ themeId }) => {
       className="hidden lg:flex flex-1 self-stretch items-start justify-center min-w-[160px] px-2 overflow-visible pointer-events-none select-none"
     >
       {themeId === 'default' && (
-        <svg viewBox="0 0 460 54" className="h-[52px] w-full max-w-[460px] overflow-visible" fill="none">
-          {/* Dây treo uốn võng từ mép trên header */}
-          <path
-            d="M 10 2 Q 230 14, 450 2"
-            stroke="#F3D598"
-            strokeOpacity="0.6"
-            strokeWidth="1.4"
-            strokeLinecap="round"
-          />
-
+        <svg viewBox="0 0 460 54" preserveAspectRatio="xMidYMin meet" className="h-[52px] w-full max-w-[460px] overflow-visible" fill="none">
           {/* 1. Hạnh nhân rang & lá bạc hà */}
-          <g transform="translate(65, 4.6)">
-            <circle cx="0" cy="0" r="2.1" fill="#F3D598" />
+          <g transform="translate(65, 0)">
             <g>
               <animateTransform
                 attributeName="transform"
@@ -86,9 +76,9 @@ const HomeHeaderThemeArt: React.FC<{ themeId: AppThemeId }> = ({ themeId }) => {
                 begin="0s"
                 repeatCount="indefinite"
               />
-              <line x1="0" y1="0" x2="0" y2="12" stroke="#F3D598" strokeOpacity="0.75" strokeWidth="1.15" />
-              <circle cx="0" cy="13" r="1.7" stroke="#F3D598" strokeWidth="1" fill="#2B1D18" />
-              <g transform="translate(0, 24)">
+              <line x1="0" y1="0" x2="0" y2="13" stroke="#F3D598" strokeOpacity="0.8" strokeWidth="1.2" />
+              <circle cx="0" cy="14" r="1.7" stroke="#F3D598" strokeWidth="1" fill="#2B1D18" />
+              <g transform="translate(0, 25)">
                 <path d="M-9 -4 C-11 -9, -5 -13, 0 -9 C-1 -4, -5 -1, -9 -4 Z" fill="#93A86C" stroke="#FFFDF7" strokeWidth="0.9" />
                 <ellipse cx="2" cy="1" rx="7.5" ry="10" transform="rotate(14 2 1)" fill="#A96E3C" stroke="#FFFDF7" strokeWidth="1.1" />
                 <path d="M-1 -4 Q2.5 1 0.5 6" stroke="#F3D598" strokeOpacity="0.65" strokeWidth="1" strokeLinecap="round" />
@@ -97,8 +87,7 @@ const HomeHeaderThemeArt: React.FC<{ themeId: AppThemeId }> = ({ themeId }) => {
           </g>
 
           {/* 2. Bánh quy chân mèo kem & cacao */}
-          <g transform="translate(147.5, 7.2)">
-            <circle cx="0" cy="0" r="2.1" fill="#F3D598" />
+          <g transform="translate(147.5, 0)">
             <g>
               <animateTransform
                 attributeName="transform"
@@ -111,9 +100,9 @@ const HomeHeaderThemeArt: React.FC<{ themeId: AppThemeId }> = ({ themeId }) => {
                 begin="0s"
                 repeatCount="indefinite"
               />
-              <line x1="0" y1="0" x2="0" y2="14" stroke="#F3D598" strokeOpacity="0.75" strokeWidth="1.15" />
-              <circle cx="0" cy="15" r="1.7" stroke="#F3D598" strokeWidth="1" fill="#2B1D18" />
-              <g transform="translate(0, 27)">
+              <line x1="0" y1="0" x2="0" y2="16" stroke="#F3D598" strokeOpacity="0.8" strokeWidth="1.2" />
+              <circle cx="0" cy="17" r="1.7" stroke="#F3D598" strokeWidth="1" fill="#2B1D18" />
+              <g transform="translate(0, 29)">
                 <circle cx="0" cy="0" r="11.5" fill="#FFFDF7" stroke="#8D6E63" strokeWidth="1.3" />
                 <ellipse cx="0" cy="2.6" rx="4.4" ry="3.4" fill="#5D4037" />
                 <circle cx="-5.2" cy="-2.8" r="1.7" fill="#5D4037" />
@@ -125,8 +114,7 @@ const HomeHeaderThemeArt: React.FC<{ themeId: AppThemeId }> = ({ themeId }) => {
           </g>
 
           {/* 3. Charm giữa: Mèo trắng nhỏ ôm tim socola sữa */}
-          <g transform="translate(230, 8)">
-            <circle cx="0" cy="0" r="2.3" fill="#FFFDF7" />
+          <g transform="translate(230, 0)">
             <g>
               <animateTransform
                 attributeName="transform"
@@ -139,9 +127,9 @@ const HomeHeaderThemeArt: React.FC<{ themeId: AppThemeId }> = ({ themeId }) => {
                 begin="0s"
                 repeatCount="indefinite"
               />
-              <line x1="0" y1="0" x2="0" y2="11" stroke="#F3D598" strokeOpacity="0.82" strokeWidth="1.25" />
-              <circle cx="0" cy="12" r="1.8" stroke="#F3D598" strokeWidth="1.1" fill="#2B1D18" />
-              <g transform="translate(0, 27)">
+              <line x1="0" y1="0" x2="0" y2="13" stroke="#F3D598" strokeOpacity="0.85" strokeWidth="1.25" />
+              <circle cx="0" cy="14" r="1.8" stroke="#F3D598" strokeWidth="1.1" fill="#2B1D18" />
+              <g transform="translate(0, 29)">
                 {/* Tim socola sữa */}
                 <path
                   d="M-3 12 C-11 6.5, -15 0.5, -15 -4.5 C-15 -8.5, -11.5 -11.5, -7.8 -11.5 C-5.3 -11.5, -3.7 -10, -3 -8.2 C-2.3 -10, -0.7 -11.5, 1.8 -11.5 C5.5 -11.5, 9 -8.5, 9 -4.5 C9 0.5, 5 6.5, -3 12 Z"
@@ -167,8 +155,7 @@ const HomeHeaderThemeArt: React.FC<{ themeId: AppThemeId }> = ({ themeId }) => {
           </g>
 
           {/* 4. Kẹo tim socola rưới kem & lá bạc hà */}
-          <g transform="translate(312.5, 7.2)">
-            <circle cx="0" cy="0" r="2.1" fill="#F3D598" />
+          <g transform="translate(312.5, 0)">
             <g>
               <animateTransform
                 attributeName="transform"
@@ -181,9 +168,9 @@ const HomeHeaderThemeArt: React.FC<{ themeId: AppThemeId }> = ({ themeId }) => {
                 begin="0s"
                 repeatCount="indefinite"
               />
-              <line x1="0" y1="0" x2="0" y2="14" stroke="#F3D598" strokeOpacity="0.75" strokeWidth="1.15" />
-              <circle cx="0" cy="15" r="1.7" stroke="#F3D598" strokeWidth="1" fill="#2B1D18" />
-              <g transform="translate(0, 27)">
+              <line x1="0" y1="0" x2="0" y2="16" stroke="#F3D598" strokeOpacity="0.8" strokeWidth="1.2" />
+              <circle cx="0" cy="17" r="1.7" stroke="#F3D598" strokeWidth="1" fill="#2B1D18" />
+              <g transform="translate(0, 29)">
                 <path d="M7 -5 C11 -5, 14 -8.5, 12.5 -12.5 C8.5 -12.5, 6 -9.5, 7 -5 Z" fill="#93A86C" stroke="#241612" strokeWidth="0.9" />
                 <path
                   d="M0 11 C-7 6, -11 0.8, -11 -4.2 C-11 -7.8, -8 -10.4, -4.7 -10.4 C-2.3 -10.4, -0.8 -9, 0 -7.3 C0.8 -9, 2.3 -10.4, 4.7 -10.4 C8 -10.4, 11 -7.8, 11 -4.2 C11 0.8, 7 6, 0 11 Z"
@@ -197,8 +184,7 @@ const HomeHeaderThemeArt: React.FC<{ themeId: AppThemeId }> = ({ themeId }) => {
           </g>
 
           {/* 5. Viên socola đầu mèo đen */}
-          <g transform="translate(395, 4.6)">
-            <circle cx="0" cy="0" r="2.1" fill="#F3D598" />
+          <g transform="translate(395, 0)">
             <g>
               <animateTransform
                 attributeName="transform"
@@ -211,9 +197,9 @@ const HomeHeaderThemeArt: React.FC<{ themeId: AppThemeId }> = ({ themeId }) => {
                 begin="0s"
                 repeatCount="indefinite"
               />
-              <line x1="0" y1="0" x2="0" y2="12" stroke="#F3D598" strokeOpacity="0.75" strokeWidth="1.15" />
-              <circle cx="0" cy="13" r="1.7" stroke="#F3D598" strokeWidth="1" fill="#2B1D18" />
-              <g transform="translate(0, 25)">
+              <line x1="0" y1="0" x2="0" y2="13" stroke="#F3D598" strokeOpacity="0.8" strokeWidth="1.2" />
+              <circle cx="0" cy="14" r="1.7" stroke="#F3D598" strokeWidth="1" fill="#2B1D18" />
+              <g transform="translate(0, 26)">
                 <path
                   d="M-9.5 9 C-11 3, -9.5 -3.5, -10 -10 L-3.8 -5 L3.8 -5 L10 -10 C9.5 -3.5, 11 3, 9.5 9 C5 11.2, -5 11.2, -9.5 9 Z"
                   fill="#2B1D18"
@@ -229,19 +215,9 @@ const HomeHeaderThemeArt: React.FC<{ themeId: AppThemeId }> = ({ themeId }) => {
       )}
 
       {themeId === 'winter' && (
-        <svg viewBox="0 0 460 54" className="h-[52px] w-full max-w-[460px] overflow-visible" fill="none">
-          {/* Dây treo sương băng mảnh mai */}
-          <path
-            d="M 10 2 Q 230 14, 450 2"
-            stroke="#B1CCDF"
-            strokeOpacity="0.72"
-            strokeWidth="1.4"
-            strokeLinecap="round"
-          />
-
+        <svg viewBox="0 0 460 54" preserveAspectRatio="xMidYMin meet" className="h-[52px] w-full max-w-[460px] overflow-visible" fill="none">
           {/* 1. Nhành quả mọng đỏ mùa đông */}
-          <g transform="translate(65, 4.6)">
-            <circle cx="0" cy="0" r="2.1" fill="#FEFEFE" />
+          <g transform="translate(65, 0)">
             <g>
               <animateTransform
                 attributeName="transform"
@@ -254,9 +230,9 @@ const HomeHeaderThemeArt: React.FC<{ themeId: AppThemeId }> = ({ themeId }) => {
                 begin="0s"
                 repeatCount="indefinite"
               />
-              <line x1="0" y1="0" x2="0" y2="12" stroke="#B1CCDF" strokeWidth="1.15" />
-              <circle cx="0" cy="13" r="1.7" stroke="#FEFEFE" strokeWidth="1" fill="#384556" />
-              <g transform="translate(0, 24)">
+              <line x1="0" y1="0" x2="0" y2="13" stroke="#B1CCDF" strokeWidth="1.2" />
+              <circle cx="0" cy="14" r="1.7" stroke="#FEFEFE" strokeWidth="1" fill="#384556" />
+              <g transform="translate(0, 25)">
                 <path d="M-6 -6 Q0 -2 6 -5 M0 -4 L-4 2 M0 -4 L4 3" stroke="#ABB9C4" strokeWidth="1.4" strokeLinecap="round" />
                 <circle cx="-5" cy="3.5" r="3.4" fill="#D96B4B" stroke="#FEFEFE" strokeWidth="1" />
                 <circle cx="4.5" cy="4" r="3.1" fill="#E59044" stroke="#FEFEFE" strokeWidth="1" />
@@ -266,8 +242,7 @@ const HomeHeaderThemeArt: React.FC<{ themeId: AppThemeId }> = ({ themeId }) => {
           </g>
 
           {/* 2. Bé chim tuyết Shimaenaga tròn xoe */}
-          <g transform="translate(147.5, 7.2)">
-            <circle cx="0" cy="0" r="2.1" fill="#FEFEFE" />
+          <g transform="translate(147.5, 0)">
             <g>
               <animateTransform
                 attributeName="transform"
@@ -280,9 +255,9 @@ const HomeHeaderThemeArt: React.FC<{ themeId: AppThemeId }> = ({ themeId }) => {
                 begin="0s"
                 repeatCount="indefinite"
               />
-              <line x1="0" y1="0" x2="0" y2="14" stroke="#B1CCDF" strokeWidth="1.15" />
-              <circle cx="0" cy="15" r="1.7" stroke="#FEFEFE" strokeWidth="1" fill="#384556" />
-              <g transform="translate(0, 27)">
+              <line x1="0" y1="0" x2="0" y2="16" stroke="#B1CCDF" strokeWidth="1.2" />
+              <circle cx="0" cy="17" r="1.7" stroke="#FEFEFE" strokeWidth="1" fill="#384556" />
+              <g transform="translate(0, 29)">
                 <circle cx="0" cy="0" r="10.2" fill="#FEFEFE" stroke="#7497B6" strokeWidth="1.25" />
                 <path d="M-9.8 1.5 L-13.5 5.2 L-8.2 5.4 Z" fill="#4A5568" />
                 <circle cx="-3.1" cy="-1.4" r="1.35" fill="#263140" />
@@ -293,8 +268,7 @@ const HomeHeaderThemeArt: React.FC<{ themeId: AppThemeId }> = ({ themeId }) => {
           </g>
 
           {/* 3. Charm giữa: Hang tuyết tai mèo có quýt cam & bé Shimaenaga */}
-          <g transform="translate(230, 8)">
-            <circle cx="0" cy="0" r="2.3" fill="#FEFEFE" />
+          <g transform="translate(230, 0)">
             <g>
               <animateTransform
                 attributeName="transform"
@@ -307,9 +281,9 @@ const HomeHeaderThemeArt: React.FC<{ themeId: AppThemeId }> = ({ themeId }) => {
                 begin="0s"
                 repeatCount="indefinite"
               />
-              <line x1="0" y1="0" x2="0" y2="10" stroke="#B1CCDF" strokeWidth="1.25" />
-              <circle cx="0" cy="11" r="1.8" stroke="#FEFEFE" strokeWidth="1.1" fill="#384556" />
-              <g transform="translate(0, 27)">
+              <line x1="0" y1="0" x2="0" y2="12" stroke="#B1CCDF" strokeWidth="1.25" />
+              <circle cx="0" cy="13" r="1.8" stroke="#FEFEFE" strokeWidth="1.1" fill="#384556" />
+              <g transform="translate(0, 29)">
                 <path
                   d="M-16 11 C-16 0, -11 -6, -8 -10.5 L-3.8 -6 C-1.5 -6.8, 1.5 -6.8, 3.8 -6 L8 -10.5 C11 -6, 16 0, 16 11 Z"
                   fill="#FEFEFE"
@@ -330,8 +304,7 @@ const HomeHeaderThemeArt: React.FC<{ themeId: AppThemeId }> = ({ themeId }) => {
           </g>
 
           {/* 4. Bông tuyết pha lê */}
-          <g transform="translate(312.5, 7.2)">
-            <circle cx="0" cy="0" r="2.1" fill="#FEFEFE" />
+          <g transform="translate(312.5, 0)">
             <g>
               <animateTransform
                 attributeName="transform"
@@ -344,9 +317,9 @@ const HomeHeaderThemeArt: React.FC<{ themeId: AppThemeId }> = ({ themeId }) => {
                 begin="0s"
                 repeatCount="indefinite"
               />
-              <line x1="0" y1="0" x2="0" y2="14" stroke="#B1CCDF" strokeWidth="1.15" />
-              <circle cx="0" cy="15" r="1.7" stroke="#FEFEFE" strokeWidth="1" fill="#384556" />
-              <g transform="translate(0, 27)" stroke="#FEFEFE" strokeWidth="1.5" strokeLinecap="round">
+              <line x1="0" y1="0" x2="0" y2="16" stroke="#B1CCDF" strokeWidth="1.2" />
+              <circle cx="0" cy="17" r="1.7" stroke="#FEFEFE" strokeWidth="1" fill="#384556" />
+              <g transform="translate(0, 29)" stroke="#FEFEFE" strokeWidth="1.5" strokeLinecap="round">
                 <path d="M0 -10 V10 M-8.6 -5 L8.6 5 M8.6 -5 L-8.6 5" />
                 <circle cx="0" cy="0" r="2.6" fill="#B1CCDF" stroke="#FEFEFE" strokeWidth="1.2" />
               </g>
@@ -354,8 +327,7 @@ const HomeHeaderThemeArt: React.FC<{ themeId: AppThemeId }> = ({ themeId }) => {
           </g>
 
           {/* 5. Bé Shimaenaga đội quýt cam */}
-          <g transform="translate(395, 4.6)">
-            <circle cx="0" cy="0" r="2.1" fill="#FEFEFE" />
+          <g transform="translate(395, 0)">
             <g>
               <animateTransform
                 attributeName="transform"
@@ -368,9 +340,9 @@ const HomeHeaderThemeArt: React.FC<{ themeId: AppThemeId }> = ({ themeId }) => {
                 begin="0s"
                 repeatCount="indefinite"
               />
-              <line x1="0" y1="0" x2="0" y2="12" stroke="#B1CCDF" strokeWidth="1.15" />
-              <circle cx="0" cy="13" r="1.7" stroke="#FEFEFE" strokeWidth="1" fill="#384556" />
-              <g transform="translate(0, 25)">
+              <line x1="0" y1="0" x2="0" y2="13" stroke="#B1CCDF" strokeWidth="1.2" />
+              <circle cx="0" cy="14" r="1.7" stroke="#FEFEFE" strokeWidth="1" fill="#384556" />
+              <g transform="translate(0, 26)">
                 <circle cx="0" cy="1" r="9" fill="#FEFEFE" stroke="#7497B6" strokeWidth="1.2" />
                 <circle cx="-2.6" cy="-0.2" r="1.2" fill="#263140" />
                 <circle cx="2.6" cy="-0.2" r="1.2" fill="#263140" />
@@ -384,19 +356,9 @@ const HomeHeaderThemeArt: React.FC<{ themeId: AppThemeId }> = ({ themeId }) => {
       )}
 
       {themeId === 'christmas' && (
-        <svg viewBox="0 0 460 54" className="h-[52px] w-full max-w-[460px] overflow-visible" fill="none">
-          {/* Dây treo ruy băng vàng kem ấm */}
-          <path
-            d="M 10 2 Q 230 14, 450 2"
-            stroke="#F2E4D1"
-            strokeOpacity="0.65"
-            strokeWidth="1.4"
-            strokeLinecap="round"
-          />
-
+        <svg viewBox="0 0 460 54" preserveAspectRatio="xMidYMin meet" className="h-[52px] w-full max-w-[460px] overflow-visible" fill="none">
           {/* 1. Đèn lồng cửa sổ ấm */}
-          <g transform="translate(65, 4.6)">
-            <circle cx="0" cy="0" r="2.1" fill="#FACC15" />
+          <g transform="translate(65, 0)">
             <g>
               <animateTransform
                 attributeName="transform"
@@ -409,9 +371,9 @@ const HomeHeaderThemeArt: React.FC<{ themeId: AppThemeId }> = ({ themeId }) => {
                 begin="0s"
                 repeatCount="indefinite"
               />
-              <line x1="0" y1="0" x2="0" y2="12" stroke="#F2E4D1" strokeOpacity="0.8" strokeWidth="1.15" />
-              <circle cx="0" cy="13" r="1.7" stroke="#FACC15" strokeWidth="1" fill="#480F17" />
-              <g transform="translate(0, 25)">
+              <line x1="0" y1="0" x2="0" y2="13" stroke="#F2E4D1" strokeOpacity="0.85" strokeWidth="1.2" />
+              <circle cx="0" cy="14" r="1.7" stroke="#FACC15" strokeWidth="1" fill="#480F17" />
+              <g transform="translate(0, 26)">
                 <rect x="-6.5" y="-6" width="13" height="16" rx="2.5" fill="#FDE68A" stroke="#8B4E2F" strokeWidth="1.3" />
                 <path d="M-8.5 -6 L0 -10.5 L8.5 -6 Z" fill="#8B4E2F" stroke="#F2E4D1" strokeWidth="0.9" />
                 <line x1="0" y1="-6" x2="0" y2="10" stroke="#8B4E2F" strokeWidth="1" />
@@ -421,8 +383,7 @@ const HomeHeaderThemeArt: React.FC<{ themeId: AppThemeId }> = ({ themeId }) => {
           </g>
 
           {/* 2. Hộp quà Giáng sinh */}
-          <g transform="translate(147.5, 7.2)">
-            <circle cx="0" cy="0" r="2.1" fill="#FACC15" />
+          <g transform="translate(147.5, 0)">
             <g>
               <animateTransform
                 attributeName="transform"
@@ -435,9 +396,9 @@ const HomeHeaderThemeArt: React.FC<{ themeId: AppThemeId }> = ({ themeId }) => {
                 begin="0s"
                 repeatCount="indefinite"
               />
-              <line x1="0" y1="0" x2="0" y2="14" stroke="#F2E4D1" strokeOpacity="0.8" strokeWidth="1.15" />
-              <circle cx="0" cy="15" r="1.7" stroke="#FACC15" strokeWidth="1" fill="#480F17" />
-              <g transform="translate(0, 27)">
+              <line x1="0" y1="0" x2="0" y2="16" stroke="#F2E4D1" strokeOpacity="0.85" strokeWidth="1.2" />
+              <circle cx="0" cy="17" r="1.7" stroke="#FACC15" strokeWidth="1" fill="#480F17" />
+              <g transform="translate(0, 29)">
                 <path d="M-4.5 -8.5 C-6 -12, -1 -12, 0 -8.5 C1 -12, 6 -12, 4.5 -8.5" stroke="#C93B2B" strokeWidth="1.4" strokeLinecap="round" />
                 <rect x="-8.5" y="-8.5" width="17" height="15" rx="2" fill="#F2E4D1" stroke="#8B4E2F" strokeWidth="1.2" />
                 <path d="M0 -8.5 V6.5 M-8.5 -1 H8.5" stroke="#C93B2B" strokeWidth="2.1" />
@@ -446,8 +407,7 @@ const HomeHeaderThemeArt: React.FC<{ themeId: AppThemeId }> = ({ themeId }) => {
           </g>
 
           {/* 3. Charm giữa: Bé mèo đen quàng khăn đỏ */}
-          <g transform="translate(230, 8)">
-            <circle cx="0" cy="0" r="2.3" fill="#FACC15" />
+          <g transform="translate(230, 0)">
             <g>
               <animateTransform
                 attributeName="transform"
@@ -460,9 +420,9 @@ const HomeHeaderThemeArt: React.FC<{ themeId: AppThemeId }> = ({ themeId }) => {
                 begin="0s"
                 repeatCount="indefinite"
               />
-              <line x1="0" y1="0" x2="0" y2="10" stroke="#F2E4D1" strokeOpacity="0.85" strokeWidth="1.25" />
-              <circle cx="0" cy="11" r="1.8" stroke="#FACC15" strokeWidth="1.1" fill="#480F17" />
-              <g transform="translate(0, 26)">
+              <line x1="0" y1="0" x2="0" y2="12" stroke="#F2E4D1" strokeOpacity="0.88" strokeWidth="1.25" />
+              <circle cx="0" cy="13" r="1.8" stroke="#FACC15" strokeWidth="1.1" fill="#480F17" />
+              <g transform="translate(0, 28)">
                 <path
                   d="M-11 11 L-11 -4 L-13 -12.5 L-4.8 -7 L4.8 -7 L13 -12.5 L11 -4 L11 11 Z"
                   fill="#1C1917"
@@ -485,8 +445,7 @@ const HomeHeaderThemeArt: React.FC<{ themeId: AppThemeId }> = ({ themeId }) => {
           </g>
 
           {/* 4. Cây thông Noel sao vàng */}
-          <g transform="translate(312.5, 7.2)">
-            <circle cx="0" cy="0" r="2.1" fill="#FACC15" />
+          <g transform="translate(312.5, 0)">
             <g>
               <animateTransform
                 attributeName="transform"
@@ -499,9 +458,9 @@ const HomeHeaderThemeArt: React.FC<{ themeId: AppThemeId }> = ({ themeId }) => {
                 begin="0s"
                 repeatCount="indefinite"
               />
-              <line x1="0" y1="0" x2="0" y2="13" stroke="#F2E4D1" strokeOpacity="0.8" strokeWidth="1.15" />
-              <circle cx="0" cy="14" r="1.7" stroke="#FACC15" strokeWidth="1" fill="#480F17" />
-              <g transform="translate(0, 27)">
+              <line x1="0" y1="0" x2="0" y2="15" stroke="#F2E4D1" strokeOpacity="0.85" strokeWidth="1.2" />
+              <circle cx="0" cy="16" r="1.7" stroke="#FACC15" strokeWidth="1" fill="#480F17" />
+              <g transform="translate(0, 29)">
                 <rect x="-2.2" y="7" width="4.4" height="4.5" fill="#8B4E2F" />
                 <path d="M0 -8 L8.5 1 H-8.5 Z" fill="#1F3B2E" stroke="#F2E4D1" strokeWidth="0.95" strokeLinejoin="round" />
                 <path d="M0 -2 L10.5 7.5 H-10.5 Z" fill="#1F3B2E" stroke="#F2E4D1" strokeWidth="0.95" strokeLinejoin="round" />
@@ -518,8 +477,7 @@ const HomeHeaderThemeArt: React.FC<{ themeId: AppThemeId }> = ({ themeId }) => {
           </g>
 
           {/* 5. Ngôi sao vàng & nhánh lá nhựa ruồi */}
-          <g transform="translate(395, 4.6)">
-            <circle cx="0" cy="0" r="2.1" fill="#FACC15" />
+          <g transform="translate(395, 0)">
             <g>
               <animateTransform
                 attributeName="transform"
@@ -532,9 +490,9 @@ const HomeHeaderThemeArt: React.FC<{ themeId: AppThemeId }> = ({ themeId }) => {
                 begin="0s"
                 repeatCount="indefinite"
               />
-              <line x1="0" y1="0" x2="0" y2="12" stroke="#F2E4D1" strokeOpacity="0.8" strokeWidth="1.15" />
-              <circle cx="0" cy="13" r="1.7" stroke="#FACC15" strokeWidth="1" fill="#480F17" />
-              <g transform="translate(0, 24)">
+              <line x1="0" y1="0" x2="0" y2="13" stroke="#F2E4D1" strokeOpacity="0.85" strokeWidth="1.2" />
+              <circle cx="0" cy="14" r="1.7" stroke="#FACC15" strokeWidth="1" fill="#480F17" />
+              <g transform="translate(0, 25)">
                 <path
                   d="M0 -9 L2.4 -3.2 L8.8 -2.7 L4 1.5 L5.5 7.6 L0 4.3 L-5.5 7.6 L-4 1.5 L-8.8 -2.7 L-2.4 -3.2 Z"
                   fill="#FACC15"

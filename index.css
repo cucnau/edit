@@ -442,6 +442,7 @@ html[data-theme="winter"] header .text-\[\#E6D9C7\]\/80,
 html[data-theme="winter"] header .text-\[\#FBF6EC\],
 html[data-theme="winter"] header .text-\[\#F3D598\],
 html[data-theme="winter"] header .text-\[\#FFECB3\],
+html[data-theme="winter"] header .text-\[\#FFECB3\]\/95,
 html[data-theme="winter"] header .text-white,
 html[data-theme="winter"] header .text-\[\#A1887F\] {
   color: #FEFEFE;
@@ -919,7 +920,8 @@ html[data-theme="winter"] .text-\[\#FFFDF7\] {
 }
 
 html[data-theme="winter"] .text-\[\#F3D598\]\/90,
-html[data-theme="winter"] .text-\[\#FFECB3\]\/90 {
+html[data-theme="winter"] .text-\[\#FFECB3\]\/90,
+html[data-theme="winter"] .text-\[\#FFECB3\]\/95 {
   color: rgba(254, 254, 254, 0.92);
 }
 
@@ -1649,6 +1651,7 @@ html[data-theme="christmas"] header .text-\[\#E6D9C7\]\/80,
 html[data-theme="christmas"] header .text-\[\#FBF6EC\],
 html[data-theme="christmas"] header .text-\[\#F3D598\],
 html[data-theme="christmas"] header .text-\[\#FFECB3\],
+html[data-theme="christmas"] header .text-\[\#FFECB3\]\/95,
 html[data-theme="christmas"] header .text-white,
 html[data-theme="christmas"] header .text-\[\#A1887F\] {
   color: #F2E4D1;
@@ -2140,7 +2143,8 @@ html[data-theme="christmas"] .text-\[\#FFFDF7\] {
 }
 
 html[data-theme="christmas"] .text-\[\#F3D598\]\/90,
-html[data-theme="christmas"] .text-\[\#FFECB3\]\/90 {
+html[data-theme="christmas"] .text-\[\#FFECB3\]\/90,
+html[data-theme="christmas"] .text-\[\#FFECB3\]\/95 {
   color: rgba(242, 228, 209, 0.92);
 }
 

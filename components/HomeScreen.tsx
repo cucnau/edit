@@ -3,7 +3,7 @@ import { Novel, Chapter, CustomTerm } from '../types';
 import { AuthPanel } from './AuthPanel';
 import { PWAInstallButton } from './PWAControls';
 import { vietphraseEngine } from '../services/vietphraseService';
-import { useAppTheme } from '../services/themeService';
+import { AppThemeId, useAppTheme } from '../services/themeService';
 import { ChristmasLightGarland } from './ThemeBackdrop';
 import JSZip from 'jszip';
 import {
@@ -53,6 +53,504 @@ interface HomeScreenProps {
   pendingApprovalCount?: number;
   onOpenAdminApprovals?: () => void;
 }
+
+const HomeHeaderThemeArt: React.FC<{ themeId: AppThemeId }> = ({ themeId }) => {
+  return (
+    <div
+      aria-hidden="true"
+      className="hidden lg:flex flex-1 self-stretch items-start justify-center min-w-[160px] px-2 overflow-visible pointer-events-none select-none"
+    >
+      {themeId === 'default' && (
+        <svg viewBox="0 0 460 54" className="h-[52px] w-full max-w-[460px] overflow-visible" fill="none">
+          {/* Dây treo uốn võng từ mép trên header */}
+          <path
+            d="M 10 2 Q 230 14, 450 2"
+            stroke="#F3D598"
+            strokeOpacity="0.6"
+            strokeWidth="1.4"
+            strokeLinecap="round"
+          />
+
+          {/* 1. Hạnh nhân rang & lá bạc hà */}
+          <g transform="translate(65, 4.6)">
+            <circle cx="0" cy="0" r="2.1" fill="#F3D598" />
+            <g>
+              <animateTransform
+                attributeName="transform"
+                type="rotate"
+                values="-12 0 0; 12 0 0; -12 0 0"
+                keyTimes="0; 0.5; 1"
+                calcMode="spline"
+                keySplines="0.42 0 0.58 1; 0.42 0 0.58 1"
+                dur="2.4s"
+                begin="0s"
+                repeatCount="indefinite"
+              />
+              <line x1="0" y1="0" x2="0" y2="12" stroke="#F3D598" strokeOpacity="0.75" strokeWidth="1.15" />
+              <circle cx="0" cy="13" r="1.7" stroke="#F3D598" strokeWidth="1" fill="#2B1D18" />
+              <g transform="translate(0, 24)">
+                <path d="M-9 -4 C-11 -9, -5 -13, 0 -9 C-1 -4, -5 -1, -9 -4 Z" fill="#93A86C" stroke="#FFFDF7" strokeWidth="0.9" />
+                <ellipse cx="2" cy="1" rx="7.5" ry="10" transform="rotate(14 2 1)" fill="#A96E3C" stroke="#FFFDF7" strokeWidth="1.1" />
+                <path d="M-1 -4 Q2.5 1 0.5 6" stroke="#F3D598" strokeOpacity="0.65" strokeWidth="1" strokeLinecap="round" />
+              </g>
+            </g>
+          </g>
+
+          {/* 2. Bánh quy chân mèo kem & cacao */}
+          <g transform="translate(147.5, 7.2)">
+            <circle cx="0" cy="0" r="2.1" fill="#F3D598" />
+            <g>
+              <animateTransform
+                attributeName="transform"
+                type="rotate"
+                values="11 0 0; -11 0 0; 11 0 0"
+                keyTimes="0; 0.5; 1"
+                calcMode="spline"
+                keySplines="0.42 0 0.58 1; 0.42 0 0.58 1"
+                dur="2.8s"
+                begin="0s"
+                repeatCount="indefinite"
+              />
+              <line x1="0" y1="0" x2="0" y2="14" stroke="#F3D598" strokeOpacity="0.75" strokeWidth="1.15" />
+              <circle cx="0" cy="15" r="1.7" stroke="#F3D598" strokeWidth="1" fill="#2B1D18" />
+              <g transform="translate(0, 27)">
+                <circle cx="0" cy="0" r="11.5" fill="#FFFDF7" stroke="#8D6E63" strokeWidth="1.3" />
+                <ellipse cx="0" cy="2.6" rx="4.4" ry="3.4" fill="#5D4037" />
+                <circle cx="-5.2" cy="-2.8" r="1.7" fill="#5D4037" />
+                <circle cx="-1.9" cy="-5.4" r="1.7" fill="#5D4037" />
+                <circle cx="1.9" cy="-5.4" r="1.7" fill="#5D4037" />
+                <circle cx="5.2" cy="-2.8" r="1.7" fill="#5D4037" />
+              </g>
+            </g>
+          </g>
+
+          {/* 3. Charm giữa: Mèo trắng nhỏ ôm tim socola sữa */}
+          <g transform="translate(230, 8)">
+            <circle cx="0" cy="0" r="2.3" fill="#FFFDF7" />
+            <g>
+              <animateTransform
+                attributeName="transform"
+                type="rotate"
+                values="-10 0 0; 10 0 0; -10 0 0"
+                keyTimes="0; 0.5; 1"
+                calcMode="spline"
+                keySplines="0.42 0 0.58 1; 0.42 0 0.58 1"
+                dur="3.1s"
+                begin="0s"
+                repeatCount="indefinite"
+              />
+              <line x1="0" y1="0" x2="0" y2="11" stroke="#F3D598" strokeOpacity="0.82" strokeWidth="1.25" />
+              <circle cx="0" cy="12" r="1.8" stroke="#F3D598" strokeWidth="1.1" fill="#2B1D18" />
+              <g transform="translate(0, 27)">
+                {/* Tim socola sữa */}
+                <path
+                  d="M-3 12 C-11 6.5, -15 0.5, -15 -4.5 C-15 -8.5, -11.5 -11.5, -7.8 -11.5 C-5.3 -11.5, -3.7 -10, -3 -8.2 C-2.3 -10, -0.7 -11.5, 1.8 -11.5 C5.5 -11.5, 9 -8.5, 9 -4.5 C9 0.5, 5 6.5, -3 12 Z"
+                  fill="#8D6E63"
+                  stroke="#FFFDF7"
+                  strokeWidth="1.2"
+                />
+                {/* Chuột trắng xíu xiu */}
+                <circle cx="-4.2" cy="-12.5" r="2.3" fill="#FFFDF7" />
+                <circle cx="-5.8" cy="-14.4" r="1.2" fill="#FFFDF7" />
+                {/* Mèo trắng nhỏ */}
+                <path
+                  d="M2 12 C0.5 6, 3 0, 5.8 -2 L6 -6 L9.3 -3 C10.8 -3.4, 12.6 -3.4, 14 -3 L17.3 -6 L17.5 -2 C20 0, 20.5 6.5, 18 12 Z"
+                  fill="#FFFDF7"
+                  stroke="#4E342E"
+                  strokeWidth="1.1"
+                  strokeLinejoin="round"
+                />
+                <circle cx="9.6" cy="2.2" r="1" fill="#3E2723" />
+                <circle cx="14.2" cy="2.2" r="1" fill="#3E2723" />
+              </g>
+            </g>
+          </g>
+
+          {/* 4. Kẹo tim socola rưới kem & lá bạc hà */}
+          <g transform="translate(312.5, 7.2)">
+            <circle cx="0" cy="0" r="2.1" fill="#F3D598" />
+            <g>
+              <animateTransform
+                attributeName="transform"
+                type="rotate"
+                values="12 0 0; -12 0 0; 12 0 0"
+                keyTimes="0; 0.5; 1"
+                calcMode="spline"
+                keySplines="0.42 0 0.58 1; 0.42 0 0.58 1"
+                dur="2.6s"
+                begin="0s"
+                repeatCount="indefinite"
+              />
+              <line x1="0" y1="0" x2="0" y2="14" stroke="#F3D598" strokeOpacity="0.75" strokeWidth="1.15" />
+              <circle cx="0" cy="15" r="1.7" stroke="#F3D598" strokeWidth="1" fill="#2B1D18" />
+              <g transform="translate(0, 27)">
+                <path d="M7 -5 C11 -5, 14 -8.5, 12.5 -12.5 C8.5 -12.5, 6 -9.5, 7 -5 Z" fill="#93A86C" stroke="#241612" strokeWidth="0.9" />
+                <path
+                  d="M0 11 C-7 6, -11 0.8, -11 -4.2 C-11 -7.8, -8 -10.4, -4.7 -10.4 C-2.3 -10.4, -0.8 -9, 0 -7.3 C0.8 -9, 2.3 -10.4, 4.7 -10.4 C8 -10.4, 11 -7.8, 11 -4.2 C11 0.8, 7 6, 0 11 Z"
+                  fill="#3E2723"
+                  stroke="#F3D598"
+                  strokeWidth="1.2"
+                />
+                <path d="M-7 -1.5 L7 -4.8 M-5.5 2.5 L5.5 -0.5" stroke="#F3D598" strokeWidth="1.15" strokeLinecap="round" />
+              </g>
+            </g>
+          </g>
+
+          {/* 5. Viên socola đầu mèo đen */}
+          <g transform="translate(395, 4.6)">
+            <circle cx="0" cy="0" r="2.1" fill="#F3D598" />
+            <g>
+              <animateTransform
+                attributeName="transform"
+                type="rotate"
+                values="-13 0 0; 13 0 0; -13 0 0"
+                keyTimes="0; 0.5; 1"
+                calcMode="spline"
+                keySplines="0.42 0 0.58 1; 0.42 0 0.58 1"
+                dur="2.9s"
+                begin="0s"
+                repeatCount="indefinite"
+              />
+              <line x1="0" y1="0" x2="0" y2="12" stroke="#F3D598" strokeOpacity="0.75" strokeWidth="1.15" />
+              <circle cx="0" cy="13" r="1.7" stroke="#F3D598" strokeWidth="1" fill="#2B1D18" />
+              <g transform="translate(0, 25)">
+                <path
+                  d="M-9.5 9 C-11 3, -9.5 -3.5, -10 -10 L-3.8 -5 L3.8 -5 L10 -10 C9.5 -3.5, 11 3, 9.5 9 C5 11.2, -5 11.2, -9.5 9 Z"
+                  fill="#2B1D18"
+                  stroke="#F3D598"
+                  strokeWidth="1.2"
+                  strokeLinejoin="round"
+                />
+                <path d="M-5.5 2.2 Q0 -0.8 5.5 2.2" stroke="#F3D598" strokeWidth="1.15" strokeLinecap="round" />
+              </g>
+            </g>
+          </g>
+        </svg>
+      )}
+
+      {themeId === 'winter' && (
+        <svg viewBox="0 0 460 54" className="h-[52px] w-full max-w-[460px] overflow-visible" fill="none">
+          {/* Dây treo sương băng mảnh mai */}
+          <path
+            d="M 10 2 Q 230 14, 450 2"
+            stroke="#B1CCDF"
+            strokeOpacity="0.72"
+            strokeWidth="1.4"
+            strokeLinecap="round"
+          />
+
+          {/* 1. Nhành quả mọng đỏ mùa đông */}
+          <g transform="translate(65, 4.6)">
+            <circle cx="0" cy="0" r="2.1" fill="#FEFEFE" />
+            <g>
+              <animateTransform
+                attributeName="transform"
+                type="rotate"
+                values="-12 0 0; 12 0 0; -12 0 0"
+                keyTimes="0; 0.5; 1"
+                calcMode="spline"
+                keySplines="0.42 0 0.58 1; 0.42 0 0.58 1"
+                dur="2.4s"
+                begin="0s"
+                repeatCount="indefinite"
+              />
+              <line x1="0" y1="0" x2="0" y2="12" stroke="#B1CCDF" strokeWidth="1.15" />
+              <circle cx="0" cy="13" r="1.7" stroke="#FEFEFE" strokeWidth="1" fill="#384556" />
+              <g transform="translate(0, 24)">
+                <path d="M-6 -6 Q0 -2 6 -5 M0 -4 L-4 2 M0 -4 L4 3" stroke="#ABB9C4" strokeWidth="1.4" strokeLinecap="round" />
+                <circle cx="-5" cy="3.5" r="3.4" fill="#D96B4B" stroke="#FEFEFE" strokeWidth="1" />
+                <circle cx="4.5" cy="4" r="3.1" fill="#E59044" stroke="#FEFEFE" strokeWidth="1" />
+                <circle cx="0" cy="-2" r="2.7" fill="#D96B4B" stroke="#FEFEFE" strokeWidth="0.9" />
+              </g>
+            </g>
+          </g>
+
+          {/* 2. Bé chim tuyết Shimaenaga tròn xoe */}
+          <g transform="translate(147.5, 7.2)">
+            <circle cx="0" cy="0" r="2.1" fill="#FEFEFE" />
+            <g>
+              <animateTransform
+                attributeName="transform"
+                type="rotate"
+                values="11 0 0; -11 0 0; 11 0 0"
+                keyTimes="0; 0.5; 1"
+                calcMode="spline"
+                keySplines="0.42 0 0.58 1; 0.42 0 0.58 1"
+                dur="2.8s"
+                begin="0s"
+                repeatCount="indefinite"
+              />
+              <line x1="0" y1="0" x2="0" y2="14" stroke="#B1CCDF" strokeWidth="1.15" />
+              <circle cx="0" cy="15" r="1.7" stroke="#FEFEFE" strokeWidth="1" fill="#384556" />
+              <g transform="translate(0, 27)">
+                <circle cx="0" cy="0" r="10.2" fill="#FEFEFE" stroke="#7497B6" strokeWidth="1.25" />
+                <path d="M-9.8 1.5 L-13.5 5.2 L-8.2 5.4 Z" fill="#4A5568" />
+                <circle cx="-3.1" cy="-1.4" r="1.35" fill="#263140" />
+                <circle cx="3.1" cy="-1.4" r="1.35" fill="#263140" />
+                <path d="M-1.1 -0.3 L1.1 -0.3 L0 1.3 Z" fill="#384556" />
+              </g>
+            </g>
+          </g>
+
+          {/* 3. Charm giữa: Hang tuyết tai mèo có quýt cam & bé Shimaenaga */}
+          <g transform="translate(230, 8)">
+            <circle cx="0" cy="0" r="2.3" fill="#FEFEFE" />
+            <g>
+              <animateTransform
+                attributeName="transform"
+                type="rotate"
+                values="-10 0 0; 10 0 0; -10 0 0"
+                keyTimes="0; 0.5; 1"
+                calcMode="spline"
+                keySplines="0.42 0 0.58 1; 0.42 0 0.58 1"
+                dur="3.1s"
+                begin="0s"
+                repeatCount="indefinite"
+              />
+              <line x1="0" y1="0" x2="0" y2="10" stroke="#B1CCDF" strokeWidth="1.25" />
+              <circle cx="0" cy="11" r="1.8" stroke="#FEFEFE" strokeWidth="1.1" fill="#384556" />
+              <g transform="translate(0, 27)">
+                <path
+                  d="M-16 11 C-16 0, -11 -6, -8 -10.5 L-3.8 -6 C-1.5 -6.8, 1.5 -6.8, 3.8 -6 L8 -10.5 C11 -6, 16 0, 16 11 Z"
+                  fill="#FEFEFE"
+                  stroke="#7497B6"
+                  strokeWidth="1.25"
+                  strokeLinejoin="round"
+                />
+                <path d="M-9.5 11 C-9.5 3, -5.5 -2, 0 -2 C5.5 -2, 9.5 3, 9.5 11 Z" fill="#DEE7EE" />
+                <circle cx="0" cy="5.8" r="5.6" fill="#FEFEFE" stroke="#7497B6" strokeWidth="0.95" />
+                <circle cx="-2" cy="5" r="0.95" fill="#263140" />
+                <circle cx="2" cy="5" r="0.95" fill="#263140" />
+                <path d="M-0.7 5.7 L0.7 5.7 L0 6.8 Z" fill="#384556" />
+                {/* Quả quýt cam trên nóc */}
+                <circle cx="0" cy="-9.2" r="3.4" fill="#E59044" stroke="#384556" strokeWidth="0.95" />
+                <path d="M0 -12.6 L1.3 -14.2" stroke="#5D748D" strokeWidth="1.1" strokeLinecap="round" />
+              </g>
+            </g>
+          </g>
+
+          {/* 4. Bông tuyết pha lê */}
+          <g transform="translate(312.5, 7.2)">
+            <circle cx="0" cy="0" r="2.1" fill="#FEFEFE" />
+            <g>
+              <animateTransform
+                attributeName="transform"
+                type="rotate"
+                values="12 0 0; -12 0 0; 12 0 0"
+                keyTimes="0; 0.5; 1"
+                calcMode="spline"
+                keySplines="0.42 0 0.58 1; 0.42 0 0.58 1"
+                dur="2.6s"
+                begin="0s"
+                repeatCount="indefinite"
+              />
+              <line x1="0" y1="0" x2="0" y2="14" stroke="#B1CCDF" strokeWidth="1.15" />
+              <circle cx="0" cy="15" r="1.7" stroke="#FEFEFE" strokeWidth="1" fill="#384556" />
+              <g transform="translate(0, 27)" stroke="#FEFEFE" strokeWidth="1.5" strokeLinecap="round">
+                <path d="M0 -10 V10 M-8.6 -5 L8.6 5 M8.6 -5 L-8.6 5" />
+                <circle cx="0" cy="0" r="2.6" fill="#B1CCDF" stroke="#FEFEFE" strokeWidth="1.2" />
+              </g>
+            </g>
+          </g>
+
+          {/* 5. Bé Shimaenaga đội quýt cam */}
+          <g transform="translate(395, 4.6)">
+            <circle cx="0" cy="0" r="2.1" fill="#FEFEFE" />
+            <g>
+              <animateTransform
+                attributeName="transform"
+                type="rotate"
+                values="-13 0 0; 13 0 0; -13 0 0"
+                keyTimes="0; 0.5; 1"
+                calcMode="spline"
+                keySplines="0.42 0 0.58 1; 0.42 0 0.58 1"
+                dur="2.9s"
+                begin="0s"
+                repeatCount="indefinite"
+              />
+              <line x1="0" y1="0" x2="0" y2="12" stroke="#B1CCDF" strokeWidth="1.15" />
+              <circle cx="0" cy="13" r="1.7" stroke="#FEFEFE" strokeWidth="1" fill="#384556" />
+              <g transform="translate(0, 25)">
+                <circle cx="0" cy="1" r="9" fill="#FEFEFE" stroke="#7497B6" strokeWidth="1.2" />
+                <circle cx="-2.6" cy="-0.2" r="1.2" fill="#263140" />
+                <circle cx="2.6" cy="-0.2" r="1.2" fill="#263140" />
+                <path d="M-0.9 0.8 L0.9 0.8 L0 2.2 Z" fill="#384556" />
+                <circle cx="0" cy="-9.2" r="3.3" fill="#E59044" stroke="#384556" strokeWidth="0.95" />
+                <path d="M0 -12.5 L1.5 -13.8" stroke="#5D748D" strokeWidth="1.1" strokeLinecap="round" />
+              </g>
+            </g>
+          </g>
+        </svg>
+      )}
+
+      {themeId === 'christmas' && (
+        <svg viewBox="0 0 460 54" className="h-[52px] w-full max-w-[460px] overflow-visible" fill="none">
+          {/* Dây treo ruy băng vàng kem ấm */}
+          <path
+            d="M 10 2 Q 230 14, 450 2"
+            stroke="#F2E4D1"
+            strokeOpacity="0.65"
+            strokeWidth="1.4"
+            strokeLinecap="round"
+          />
+
+          {/* 1. Đèn lồng cửa sổ ấm */}
+          <g transform="translate(65, 4.6)">
+            <circle cx="0" cy="0" r="2.1" fill="#FACC15" />
+            <g>
+              <animateTransform
+                attributeName="transform"
+                type="rotate"
+                values="-12 0 0; 12 0 0; -12 0 0"
+                keyTimes="0; 0.5; 1"
+                calcMode="spline"
+                keySplines="0.42 0 0.58 1; 0.42 0 0.58 1"
+                dur="2.4s"
+                begin="0s"
+                repeatCount="indefinite"
+              />
+              <line x1="0" y1="0" x2="0" y2="12" stroke="#F2E4D1" strokeOpacity="0.8" strokeWidth="1.15" />
+              <circle cx="0" cy="13" r="1.7" stroke="#FACC15" strokeWidth="1" fill="#480F17" />
+              <g transform="translate(0, 25)">
+                <rect x="-6.5" y="-6" width="13" height="16" rx="2.5" fill="#FDE68A" stroke="#8B4E2F" strokeWidth="1.3" />
+                <path d="M-8.5 -6 L0 -10.5 L8.5 -6 Z" fill="#8B4E2F" stroke="#F2E4D1" strokeWidth="0.9" />
+                <line x1="0" y1="-6" x2="0" y2="10" stroke="#8B4E2F" strokeWidth="1" />
+                <line x1="-6.5" y1="2" x2="6.5" y2="2" stroke="#8B4E2F" strokeWidth="1" />
+              </g>
+            </g>
+          </g>
+
+          {/* 2. Hộp quà Giáng sinh */}
+          <g transform="translate(147.5, 7.2)">
+            <circle cx="0" cy="0" r="2.1" fill="#FACC15" />
+            <g>
+              <animateTransform
+                attributeName="transform"
+                type="rotate"
+                values="11 0 0; -11 0 0; 11 0 0"
+                keyTimes="0; 0.5; 1"
+                calcMode="spline"
+                keySplines="0.42 0 0.58 1; 0.42 0 0.58 1"
+                dur="2.8s"
+                begin="0s"
+                repeatCount="indefinite"
+              />
+              <line x1="0" y1="0" x2="0" y2="14" stroke="#F2E4D1" strokeOpacity="0.8" strokeWidth="1.15" />
+              <circle cx="0" cy="15" r="1.7" stroke="#FACC15" strokeWidth="1" fill="#480F17" />
+              <g transform="translate(0, 27)">
+                <path d="M-4.5 -8.5 C-6 -12, -1 -12, 0 -8.5 C1 -12, 6 -12, 4.5 -8.5" stroke="#C93B2B" strokeWidth="1.4" strokeLinecap="round" />
+                <rect x="-8.5" y="-8.5" width="17" height="15" rx="2" fill="#F2E4D1" stroke="#8B4E2F" strokeWidth="1.2" />
+                <path d="M0 -8.5 V6.5 M-8.5 -1 H8.5" stroke="#C93B2B" strokeWidth="2.1" />
+              </g>
+            </g>
+          </g>
+
+          {/* 3. Charm giữa: Bé mèo đen quàng khăn đỏ */}
+          <g transform="translate(230, 8)">
+            <circle cx="0" cy="0" r="2.3" fill="#FACC15" />
+            <g>
+              <animateTransform
+                attributeName="transform"
+                type="rotate"
+                values="-10 0 0; 10 0 0; -10 0 0"
+                keyTimes="0; 0.5; 1"
+                calcMode="spline"
+                keySplines="0.42 0 0.58 1; 0.42 0 0.58 1"
+                dur="3.1s"
+                begin="0s"
+                repeatCount="indefinite"
+              />
+              <line x1="0" y1="0" x2="0" y2="10" stroke="#F2E4D1" strokeOpacity="0.85" strokeWidth="1.25" />
+              <circle cx="0" cy="11" r="1.8" stroke="#FACC15" strokeWidth="1.1" fill="#480F17" />
+              <g transform="translate(0, 26)">
+                <path
+                  d="M-11 11 L-11 -4 L-13 -12.5 L-4.8 -7 L4.8 -7 L13 -12.5 L11 -4 L11 11 Z"
+                  fill="#1C1917"
+                  stroke="#F2E4D1"
+                  strokeWidth="1.25"
+                  strokeLinejoin="round"
+                />
+                <ellipse cx="-4.2" cy="-0.6" rx="2.6" ry="3" fill="#FFFBEB" />
+                <ellipse cx="4.2" cy="-0.6" rx="2.6" ry="3" fill="#FFFBEB" />
+                <circle cx="-3.8" cy="-0.4" r="1.05" fill="#1C1917" />
+                <circle cx="3.8" cy="-0.4" r="1.05" fill="#1C1917" />
+                <path
+                  d="M-12 4.5 Q0 8.5, 12 4.5 L12.5 10.5 Q0 13, -12.5 10.5 Z"
+                  fill="#C93B2B"
+                  stroke="#1C1917"
+                  strokeWidth="0.95"
+                />
+              </g>
+            </g>
+          </g>
+
+          {/* 4. Cây thông Noel sao vàng */}
+          <g transform="translate(312.5, 7.2)">
+            <circle cx="0" cy="0" r="2.1" fill="#FACC15" />
+            <g>
+              <animateTransform
+                attributeName="transform"
+                type="rotate"
+                values="12 0 0; -12 0 0; 12 0 0"
+                keyTimes="0; 0.5; 1"
+                calcMode="spline"
+                keySplines="0.42 0 0.58 1; 0.42 0 0.58 1"
+                dur="2.6s"
+                begin="0s"
+                repeatCount="indefinite"
+              />
+              <line x1="0" y1="0" x2="0" y2="13" stroke="#F2E4D1" strokeOpacity="0.8" strokeWidth="1.15" />
+              <circle cx="0" cy="14" r="1.7" stroke="#FACC15" strokeWidth="1" fill="#480F17" />
+              <g transform="translate(0, 27)">
+                <rect x="-2.2" y="7" width="4.4" height="4.5" fill="#8B4E2F" />
+                <path d="M0 -8 L8.5 1 H-8.5 Z" fill="#1F3B2E" stroke="#F2E4D1" strokeWidth="0.95" strokeLinejoin="round" />
+                <path d="M0 -2 L10.5 7.5 H-10.5 Z" fill="#1F3B2E" stroke="#F2E4D1" strokeWidth="0.95" strokeLinejoin="round" />
+                <path
+                  d="M0 -13 L1.3 -10 L4.5 -9.7 L2 -7.7 L2.8 -4.5 L0 -6.3 L-2.8 -4.5 L-2 -7.7 L-4.5 -9.7 L-1.3 -10 Z"
+                  fill="#FACC15"
+                  stroke="#5C151F"
+                  strokeWidth="0.6"
+                />
+                <circle cx="-2.5" cy="2" r="1.4" fill="#C93B2B" />
+                <circle cx="3" cy="4.8" r="1.4" fill="#FDE68A" />
+              </g>
+            </g>
+          </g>
+
+          {/* 5. Ngôi sao vàng & nhánh lá nhựa ruồi */}
+          <g transform="translate(395, 4.6)">
+            <circle cx="0" cy="0" r="2.1" fill="#FACC15" />
+            <g>
+              <animateTransform
+                attributeName="transform"
+                type="rotate"
+                values="-13 0 0; 13 0 0; -13 0 0"
+                keyTimes="0; 0.5; 1"
+                calcMode="spline"
+                keySplines="0.42 0 0.58 1; 0.42 0 0.58 1"
+                dur="2.9s"
+                begin="0s"
+                repeatCount="indefinite"
+              />
+              <line x1="0" y1="0" x2="0" y2="12" stroke="#F2E4D1" strokeOpacity="0.8" strokeWidth="1.15" />
+              <circle cx="0" cy="13" r="1.7" stroke="#FACC15" strokeWidth="1" fill="#480F17" />
+              <g transform="translate(0, 24)">
+                <path
+                  d="M0 -9 L2.4 -3.2 L8.8 -2.7 L4 1.5 L5.5 7.6 L0 4.3 L-5.5 7.6 L-4 1.5 L-8.8 -2.7 L-2.4 -3.2 Z"
+                  fill="#FACC15"
+                  stroke="#8B4E2F"
+                  strokeWidth="1"
+                  strokeLinejoin="round"
+                />
+                <circle cx="0" cy="-0.5" r="2" fill="#C93B2B" />
+              </g>
+            </g>
+          </g>
+        </svg>
+      )}
+    </div>
+  );
+};
 
 export const HomeScreen: React.FC<HomeScreenProps> = ({
   novels,
@@ -492,26 +990,13 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
   return (
     <div
-      className="min-h-screen flex flex-col bg-[#F5E6D3] text-[#3E2723] font-sans"
+      className="relative z-[1] min-h-screen flex flex-col bg-[#F5E6D3] text-[#3E2723] font-sans"
       onClick={() => openMenuId && setOpenMenuId(null)}
     >
       {/* HEADER BAR (1-row Google Docs Style) */}
       <header className="sticky top-0 z-30 h-14 bg-[#4E342E] text-[#F5E6D3] border-b border-[#3E2723] px-3 sm:px-6 flex items-center justify-between gap-3 shadow-sm">
-        <button
-          onClick={backToNovelList}
-          className="flex items-center gap-2.5 shrink-0 cursor-pointer hover:opacity-90 transition-opacity"
-          title="Về danh sách bộ truyện"
-        >
-          <div className="w-8 h-8 rounded-lg bg-[#3E2723] border border-[#5D4037] flex items-center justify-center text-[#FFECB3]">
-            <BookOpen size={17} />
-          </div>
-          <span className="font-bold text-sm sm:text-base tracking-tight text-[#FFECB3] whitespace-nowrap">
-            Kho Truyện
-          </span>
-        </button>
-
         {/* Search */}
-        <div className="flex-1 max-w-xl">
+        <div className="flex-1 max-w-md xl:max-w-lg min-w-0">
           <div className="relative flex items-center">
             <Search size={15} className="absolute left-3 text-[#D7CCC8] pointer-events-none" />
             <input
@@ -532,6 +1017,9 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             )}
           </div>
         </div>
+
+        {/* Họa tiết trang trí giữa header theo từng theme */}
+        <HomeHeaderThemeArt themeId={themeId} />
 
         <div className="flex items-center gap-2 shrink-0">
           {onOpenThemeStore && (
@@ -567,117 +1055,18 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
       {themeId === 'christmas' && <ChristmasLightGarland />}
 
-      {/* UPPER BAND: CẤP 1 (BỘ TRUYỆN) HOẶC CẤP 2 (BÊN TRONG 1 TRUYỆN) */}
-      <section className="bg-[#EFE5D9] border-b border-[#D7CCC8]">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 py-4">
-          {!selectedNovelFilter ? (
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <h1 className="text-sm sm:text-base font-bold text-[#3E2723]">
-                  Các bộ truyện của bạn
-                </h1>
-                <p className="text-xs text-[#795548] mt-0.5">
-                  Chọn một bộ truyện để xem và mở các chương bên trong.
-                </p>
-              </div>
-              <div className="flex items-center gap-2 shrink-0">
-                {isSignedIn && (
-                  <button
-                    onClick={() => {
-                      setNewNovelName('');
-                      setNovelError(null);
-                      setShowCreateNovel(true);
-                    }}
-                    className="h-9 px-4 rounded-lg bg-[#3E2723] hover:bg-[#4E342E] text-[#FFECB3] text-xs font-bold flex items-center gap-1.5 shadow-sm transition-colors whitespace-nowrap cursor-pointer"
-                  >
-                    <FolderPlus size={15} />
-                    <span>Tạo truyện mới</span>
-                  </button>
-                )}
-              </div>
-            </div>
-          ) : (
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2 min-w-0">
-                <button
-                  onClick={backToNovelList}
-                  className="h-8 px-2.5 rounded-lg border border-[#BCAAA4] bg-[#FFFDF7] hover:bg-white text-[#4E342E] text-xs font-bold flex items-center gap-1.5 transition-colors shrink-0 cursor-pointer"
-                >
-                  <ArrowLeft size={14} />
-                  <span>Các bộ truyện</span>
-                </button>
-                <ChevronRight size={15} className="text-[#8D6E63] shrink-0" />
-                {editingNovelId === selectedNovelFilter ? (
-                  <div className="flex items-center gap-1">
-                    <input
-                      type="text"
-                      value={editingNovelName}
-                      onChange={(e) => setEditingNovelName(e.target.value)}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter') handleSaveNovelRename(selectedNovelFilter);
-                        if (e.key === 'Escape') setEditingNovelId(null);
-                      }}
-                      autoFocus
-                      className="w-44 px-2 py-1 text-sm font-bold rounded border border-[#8D6E63] bg-white text-[#3E2723] outline-none"
-                    />
-                    <button
-                      onClick={() => handleSaveNovelRename(selectedNovelFilter)}
-                      className="p-1 text-emerald-700 hover:bg-emerald-50 rounded cursor-pointer"
-                      title="Lưu tên"
-                    >
-                      <Check size={14} />
-                    </button>
-                  </div>
-                ) : (
-                  <div className="flex items-center gap-1.5 min-w-0">
-                    <h1 className="text-sm sm:text-base font-bold text-[#3E2723] truncate">
-                      {selectedNovelName}
-                    </h1>
-                    {isSignedIn && selectedNovelFilter !== '__uncategorized__' && (
-                      <button
-                        onClick={() => {
-                          setEditingNovelId(selectedNovelFilter);
-                          setEditingNovelName(selectedNovelName);
-                        }}
-                        className="p-1 rounded text-[#8D6E63] hover:text-[#3E2723] hover:bg-white/60 transition-colors cursor-pointer"
-                        title="Đổi tên truyện"
-                      >
-                        <Pencil size={13} />
-                      </button>
-                    )}
-                  </div>
-                )}
-              </div>
-
-              <div className="flex items-center gap-2 shrink-0">
-                <button
-                  onClick={() => openCreateChapterModal(selectedNovelFilter === '__uncategorized__' ? undefined : selectedNovelFilter)}
-                  className="h-9 px-4 rounded-lg bg-[#3E2723] hover:bg-[#4E342E] text-[#FFECB3] text-xs font-bold flex items-center gap-1.5 shadow-sm transition-colors whitespace-nowrap cursor-pointer"
-                >
-                  <Plus size={16} />
-                  <span>Tạo chương mới</span>
-                </button>
-              </div>
-            </div>
-          )}
-        </div>
-      </section>
 
       {/* MAIN CONTENT */}
-      <main
-        className={`relative z-[1] flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 ${
-          themeId === 'christmas' ? 'pt-5 pb-40 sm:pb-48' : themeId === 'winter' ? 'py-5 pb-20 sm:pb-24' : 'py-5'
-        }`}
-      >
+      <main className="relative z-[2] flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5">
         {!selectedNovelFilter ? (
           /* CẤP 1: HIỂN THỊ DANH SÁCH CÁC BỘ TRUYỆN TRƯỚC */
           <>
-            <div className="flex items-center justify-between gap-3 mb-4">
-              <div className="text-xs font-bold text-[#6D4C41] uppercase tracking-wider tabular-nums">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div className="home-count-label text-xs font-bold text-[#6D4C41] uppercase tracking-wider tabular-nums">
                 Tổng cộng {filteredNovels.length + (uncategorizedCount > 0 ? 1 : 0)} bộ truyện
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as 'recent' | 'name-asc' | 'name-desc')}
@@ -708,6 +1097,20 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                     <List size={15} />
                   </button>
                 </div>
+
+                {isSignedIn && (
+                  <button
+                    onClick={() => {
+                      setNewNovelName('');
+                      setNovelError(null);
+                      setShowCreateNovel(true);
+                    }}
+                    className="home-create-btn h-8 px-3 rounded-lg bg-[#3E2723] hover:bg-[#4E342E] text-[#FFECB3] text-xs font-bold flex items-center gap-1.5 shadow-sm transition-colors whitespace-nowrap cursor-pointer"
+                  >
+                    <FolderPlus size={14} />
+                    <span>Tạo truyện mới</span>
+                  </button>
+                )}
               </div>
             </div>
 
@@ -931,6 +1334,69 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         ) : (
           /* CẤP 2: ĐÃ BẤM VÀO 1 BỘ TRUYỆN -> HIỆN CÁC CHƯƠNG CỦA TRUYỆN ĐÓ */
           <>
+            <div className="home-novel-bar flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-[#D7CCC8]/70">
+              <div className="flex items-center gap-2 min-w-0">
+                <button
+                  onClick={backToNovelList}
+                  className="h-8 px-2.5 rounded-lg border border-[#BCAAA4] bg-[#FFFDF7] hover:bg-white text-[#4E342E] text-xs font-bold flex items-center gap-1.5 transition-colors shrink-0 cursor-pointer"
+                >
+                  <ArrowLeft size={14} />
+                  <span>Các bộ truyện</span>
+                </button>
+                <ChevronRight size={15} className="text-[#8D6E63] shrink-0" />
+                {editingNovelId === selectedNovelFilter ? (
+                  <div className="flex items-center gap-1">
+                    <input
+                      type="text"
+                      value={editingNovelName}
+                      onChange={(e) => setEditingNovelName(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') handleSaveNovelRename(selectedNovelFilter);
+                        if (e.key === 'Escape') setEditingNovelId(null);
+                      }}
+                      autoFocus
+                      className="w-44 px-2 py-1 text-sm font-bold rounded border border-[#8D6E63] bg-white text-[#3E2723] outline-none"
+                    />
+                    <button
+                      onClick={() => handleSaveNovelRename(selectedNovelFilter)}
+                      className="p-1 text-emerald-700 hover:bg-emerald-50 rounded cursor-pointer"
+                      title="Lưu tên"
+                    >
+                      <Check size={14} />
+                    </button>
+                  </div>
+                ) : (
+                  <div className="flex items-center gap-1.5 min-w-0">
+                    <h1 className="text-sm sm:text-base font-bold text-[#3E2723] truncate">
+                      {selectedNovelName}
+                    </h1>
+                    {isSignedIn && selectedNovelFilter !== '__uncategorized__' && (
+                      <button
+                        onClick={() => {
+                          setEditingNovelId(selectedNovelFilter);
+                          setEditingNovelName(selectedNovelName);
+                        }}
+                        className="p-1 rounded text-[#8D6E63] hover:text-[#3E2723] hover:bg-white/60 transition-colors cursor-pointer"
+                        title="Đổi tên truyện"
+                      >
+                        <Pencil size={13} />
+                      </button>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  onClick={() => openCreateChapterModal(selectedNovelFilter === '__uncategorized__' ? undefined : selectedNovelFilter)}
+                  className="home-create-btn h-8 px-3.5 rounded-lg bg-[#3E2723] hover:bg-[#4E342E] text-[#FFECB3] text-xs font-bold flex items-center gap-1.5 shadow-sm transition-colors whitespace-nowrap cursor-pointer"
+                >
+                  <Plus size={15} />
+                  <span>Tạo chương mới</span>
+                </button>
+              </div>
+            </div>
+
             {/* Toolbar */}
             <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
               <div className="flex items-center gap-2">
@@ -1377,318 +1843,6 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         )}
       </main>
 
-      {/* TUYẾT ĐỌNG DƯỚI ĐÁY MÀN HÌNH NGOÀI GIAO DIỆN EDIT (THEME MÙA ĐÔNG) */}
-      {themeId === 'winter' && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed inset-x-0 bottom-0 h-16 sm:h-20 z-0 select-none overflow-hidden"
-        >
-          {/* Lớp tuyết nền phồng mềm sát đáy */}
-          <svg
-            viewBox="0 0 1200 90"
-            preserveAspectRatio="none"
-            className="w-full h-full block"
-          >
-            <defs>
-              <linearGradient id="snow-pile-back" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#DDEFFF" />
-                <stop offset="100%" stopColor="#CBE4FA" />
-              </linearGradient>
-              <linearGradient id="snow-pile-front" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#FFFFFF" />
-                <stop offset="55%" stopColor="#F5FAFF" />
-                <stop offset="100%" stopColor="#E4F2FF" />
-              </linearGradient>
-              <filter id="snow-soft-glow" x="-5%" y="-20%" width="110%" height="140%">
-                <feDropShadow dx="0" dy="-2" stdDeviation="3" floodColor="#BAE6FD" floodOpacity="0.45" />
-              </filter>
-            </defs>
-            {/* Gờ tuyết đọng phía sau tạo chiều sâu dày dặn */}
-            <path
-              d="M0,48 Q60,34 125,44 Q190,54 260,40 Q340,26 420,44 Q490,58 565,45 Q645,30 725,46 Q805,58 885,41 Q970,25 1055,44 Q1130,56 1200,42 L1200,90 L0,90 Z"
-              fill="url(#snow-pile-back)"
-              opacity="0.72"
-            />
-            {/* Lớp tuyết trắng phồng mịn đọng sát mép dưới */}
-            <path
-              d="M0,56 Q55,42 115,52 Q175,62 240,49 Q305,36 375,51 Q445,64 520,53 Q595,42 665,54 Q740,66 820,50 Q895,35 975,52 Q1050,65 1125,51 Q1165,44 1200,50 L1200,90 L0,90 Z"
-              fill="url(#snow-pile-front)"
-              filter="url(#snow-soft-glow)"
-            />
-            {/* Bóng râm xốp nhẹ dưới các ụ tuyết */}
-            <path
-              d="M0,74 Q140,66 280,75 Q440,84 610,73 Q780,63 950,75 Q1080,82 1200,72 L1200,90 L0,90 Z"
-              fill="#D9ECFF"
-              opacity="0.55"
-            />
-          </svg>
-        </div>
-      )}
-
-      {/* CÂY THÔNG NOEL NGOÀI GIAO DIỆN EDIT (CHỈ HIỆN Ở THEME CHRISTMAS, Z-0 KHÔNG CHE NỘI DUNG) */}
-      {themeId === 'christmas' && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed bottom-0 right-2 sm:right-7 z-0 select-none flex items-end"
-        >
-          <svg
-            viewBox="0 0 240 305"
-            className="w-40 h-52 sm:w-52 sm:h-64 drop-shadow-[0_14px_26px_rgba(24,2,7,0.62)]"
-            fill="none"
-          >
-            <defs>
-              {/* Tán thông xanh đậm nhiều sắc độ có chiều sâu */}
-              <linearGradient id="xmas-t-bough5" x1="0.15" y1="0" x2="0.85" y2="1">
-                <stop offset="0%" stopColor="#135A32" />
-                <stop offset="55%" stopColor="#0C4123" />
-                <stop offset="100%" stopColor="#062614" />
-              </linearGradient>
-              <linearGradient id="xmas-t-bough4" x1="0.15" y1="0" x2="0.85" y2="1">
-                <stop offset="0%" stopColor="#16683A" />
-                <stop offset="55%" stopColor="#0F4B29" />
-                <stop offset="100%" stopColor="#082D18" />
-              </linearGradient>
-              <linearGradient id="xmas-t-bough3" x1="0.15" y1="0" x2="0.85" y2="1">
-                <stop offset="0%" stopColor="#1A7541" />
-                <stop offset="55%" stopColor="#125530" />
-                <stop offset="100%" stopColor="#0A361D" />
-              </linearGradient>
-              <linearGradient id="xmas-t-bough2" x1="0.15" y1="0" x2="0.85" y2="1">
-                <stop offset="0%" stopColor="#1D8249" />
-                <stop offset="55%" stopColor="#156137" />
-                <stop offset="100%" stopColor="#0C3F22" />
-              </linearGradient>
-              <linearGradient id="xmas-t-bough1" x1="0.15" y1="0" x2="0.85" y2="1">
-                <stop offset="0%" stopColor="#229152" />
-                <stop offset="60%" stopColor="#176C3D" />
-                <stop offset="100%" stopColor="#0E4828" />
-              </linearGradient>
-
-              {/* Quả châu đỏ đậm & xanh ngọc */}
-              <radialGradient id="xmas-bauble-red" cx="34%" cy="28%" r="68%">
-                <stop offset="0%" stopColor="#FECACA" />
-                <stop offset="32%" stopColor="#EF4444" />
-                <stop offset="76%" stopColor="#991B1B" />
-                <stop offset="100%" stopColor="#4C0510" />
-              </radialGradient>
-              <radialGradient id="xmas-bauble-green" cx="34%" cy="28%" r="68%">
-                <stop offset="0%" stopColor="#BBF7D0" />
-                <stop offset="35%" stopColor="#16A34A" />
-                <stop offset="78%" stopColor="#14532D" />
-                <stop offset="100%" stopColor="#062614" />
-              </radialGradient>
-
-              {/* Dải ruy-băng đỏ nhung */}
-              <linearGradient id="xmas-ribbon-grad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#7F1D1D" />
-                <stop offset="45%" stopColor="#DC2626" />
-                <stop offset="100%" stopColor="#881324" />
-              </linearGradient>
-
-              {/* Hào quang ngôi sao đỉnh cây */}
-              <radialGradient id="xmas-star-halo" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor="#EF4444" stopOpacity="0.65" />
-                <stop offset="55%" stopColor="#B91C1C" stopOpacity="0.22" />
-                <stop offset="100%" stopColor="#7F1D1D" stopOpacity="0" />
-              </radialGradient>
-            </defs>
-
-            {/* Thảm tròn đỏ nhung dưới gốc cây */}
-            <ellipse cx="120" cy="291" rx="92" ry="12" fill="#4C0611" />
-            <ellipse cx="120" cy="289" rx="84" ry="9.5" fill="#780E1E" />
-            <ellipse cx="120" cy="288" rx="74" ry="7" fill="none" stroke="#145331" strokeWidth="2.5" strokeDasharray="6 4" />
-
-            {/* Thân cây vững chãi */}
-            <path d="M107 248 L133 248 L136 289 Q120 293 104 289 Z" fill="#3D040D" />
-            <path d="M111 248 L119 248 L118 290 L108 289 Z" fill="#5E0916" opacity="0.65" />
-
-            {/* TẦNG 5 (ĐÁY): Rậm rạp với viền lá uốn cong tự nhiên */}
-            <path
-              d="M120 165 C92 198 62 222 26 244 Q39 253 56 247 Q74 257 94 250 Q120 261 146 250 Q166 257 184 247 Q201 253 214 244 C178 222 148 198 120 165 Z"
-              fill="url(#xmas-t-bough5)"
-            />
-            <path
-              d="M36 239 Q55 247 72 241 M168 241 Q185 247 204 239"
-              stroke="#1E7B47"
-              strokeOpacity="0.45"
-              strokeWidth="1.4"
-              strokeLinecap="round"
-            />
-
-            {/* TẦNG 4 */}
-            <path
-              d="M120 128 C94 157 68 179 40 200 Q54 209 72 203 Q95 213 120 206 Q145 213 168 203 Q186 209 200 200 C172 179 146 157 120 128 Z"
-              fill="url(#xmas-t-bough4)"
-            />
-
-            {/* TẦNG 3 */}
-            <path
-              d="M120 93 C98 119 76 140 54 159 Q69 167 88 161 Q104 169 120 164 Q136 169 152 161 Q171 167 186 159 C164 140 142 119 120 93 Z"
-              fill="url(#xmas-t-bough3)"
-            />
-
-            {/* TẦNG 2 */}
-            <path
-              d="M120 60 C103 83 86 102 68 118 Q84 125 102 120 Q120 126 138 120 Q156 125 172 118 C154 102 137 83 120 60 Z"
-              fill="url(#xmas-t-bough2)"
-            />
-
-            {/* TẦNG 1 (NGỌN) */}
-            <path
-              d="M120 29 C108 50 96 67 84 82 Q98 88 120 84 Q142 88 156 82 C144 67 132 50 120 29 Z"
-              fill="url(#xmas-t-bough1)"
-            />
-
-            {/* Dải ruy-băng lụa đỏ uốn mềm vắt qua các tầng */}
-            <g>
-              {/* Ruy băng tầng 1-2 */}
-              <path d="M90 73 Q122 89 151 79" stroke="#450610" strokeOpacity="0.35" strokeWidth="6" strokeLinecap="round" />
-              <path d="M90 72 Q122 88 151 78" stroke="url(#xmas-ribbon-grad)" strokeWidth="4.4" strokeLinecap="round" />
-              <path d="M92 70.6 Q122 86 149 76.8" stroke="#FCA5A5" strokeOpacity="0.45" strokeWidth="1" strokeLinecap="round" />
-
-              {/* Ruy băng tầng 2-3 */}
-              <path d="M71 112 Q122 137 171 117" stroke="#450610" strokeOpacity="0.35" strokeWidth="6.5" strokeLinecap="round" />
-              <path d="M71 111 Q122 136 171 116" stroke="url(#xmas-ribbon-grad)" strokeWidth="4.8" strokeLinecap="round" />
-              <path d="M74 109.5 Q122 134 168 114.6" stroke="#FCA5A5" strokeOpacity="0.45" strokeWidth="1" strokeLinecap="round" />
-
-              {/* Ruy băng tầng 3-4 */}
-              <path d="M56 154 Q122 186 187 159" stroke="#450610" strokeOpacity="0.35" strokeWidth="7" strokeLinecap="round" />
-              <path d="M56 153 Q122 185 187 158" stroke="url(#xmas-ribbon-grad)" strokeWidth="5.2" strokeLinecap="round" />
-              <path d="M59 151.3 Q122 182.8 184 156.4" stroke="#FCA5A5" strokeOpacity="0.42" strokeWidth="1.1" strokeLinecap="round" />
-
-              {/* Ruy băng tầng 4-5 */}
-              <path d="M40 198 Q122 234 202 201" stroke="#450610" strokeOpacity="0.35" strokeWidth="7.2" strokeLinecap="round" />
-              <path d="M40 197 Q122 233 202 200" stroke="url(#xmas-ribbon-grad)" strokeWidth="5.4" strokeLinecap="round" />
-              <path d="M44 195.2 Q122 230.6 198 198.2" stroke="#FCA5A5" strokeOpacity="0.42" strokeWidth="1.1" strokeLinecap="round" />
-            </g>
-
-            {/* Quả châu thủy tinh bóng (đỏ đậm chủ đạo xen xanh lá) */}
-            {[
-              { cx: 112, cy: 62, r: 4.5, red: true },
-              { cx: 132, cy: 68, r: 4.2, red: false },
-              { cx: 92, cy: 100, r: 5.5, red: true },
-              { cx: 124, cy: 96, r: 5.2, red: true },
-              { cx: 150, cy: 104, r: 5, red: false },
-              { cx: 74, cy: 141, r: 6.2, red: true },
-              { cx: 108, cy: 136, r: 5.8, red: false },
-              { cx: 142, cy: 142, r: 6.2, red: true },
-              { cx: 168, cy: 146, r: 5.6, red: true },
-              { cx: 56, cy: 184, r: 6.6, red: true },
-              { cx: 94, cy: 180, r: 6.4, red: true },
-              { cx: 132, cy: 184, r: 6.2, red: false },
-              { cx: 174, cy: 186, r: 6.5, red: true },
-              { cx: 48, cy: 230, r: 7, red: true },
-              { cx: 88, cy: 226, r: 6.8, red: false },
-              { cx: 124, cy: 234, r: 7.2, red: true },
-              { cx: 162, cy: 228, r: 6.8, red: true },
-              { cx: 194, cy: 232, r: 6.4, red: false },
-            ].map((b, idx) => (
-              <g key={idx} transform={`translate(${b.cx}, ${b.cy})`}>
-                <rect x="-1.6" y={-b.r - 1.8} width="3.2" height="2.2" rx="0.6" fill="#0B3B21" />
-                <circle
-                  cx="0"
-                  cy="0"
-                  r={b.r}
-                  fill={`url(#${b.red ? 'xmas-bauble-red' : 'xmas-bauble-green'})`}
-                />
-                <ellipse
-                  cx={-b.r * 0.34}
-                  cy={-b.r * 0.34}
-                  rx={b.r * 0.22}
-                  ry={b.r * 0.34}
-                  transform={`rotate(-25 ${-b.r * 0.34} ${-b.r * 0.34})`}
-                  fill={b.red ? '#FCA5A5' : '#86EFAC'}
-                  fillOpacity="0.58"
-                />
-              </g>
-            ))}
-
-            {/* Đèn nhấp nháy đỏ & xanh lá dịu ấm trên tán thông */}
-            {[
-              { cx: 120, cy: 48, red: false, delay: '0s' },
-              { cx: 102, cy: 84, red: true, delay: '0.35s' },
-              { cx: 138, cy: 89, red: false, delay: '0.7s' },
-              { cx: 84, cy: 125, red: false, delay: '0.2s' },
-              { cx: 118, cy: 120, red: true, delay: '0.55s' },
-              { cx: 156, cy: 127, red: true, delay: '0.95s' },
-              { cx: 66, cy: 167, red: true, delay: '0.15s' },
-              { cx: 106, cy: 162, red: false, delay: '0.6s' },
-              { cx: 148, cy: 166, red: true, delay: '1.05s' },
-              { cx: 184, cy: 170, red: false, delay: '0.4s' },
-              { cx: 68, cy: 212, red: false, delay: '0.8s' },
-              { cx: 112, cy: 214, red: true, delay: '0.25s' },
-              { cx: 152, cy: 210, red: false, delay: '0.65s' },
-              { cx: 188, cy: 216, red: true, delay: '1.1s' },
-            ].map((l, idx) => (
-              <g
-                key={idx}
-                className="theme-fairy-bulb-svg"
-                style={{ animationDelay: l.delay }}
-              >
-                <circle
-                  cx={l.cx}
-                  cy={l.cy}
-                  r="6"
-                  fill={l.red ? '#EF4444' : '#22C55E'}
-                  fillOpacity="0.3"
-                />
-                <circle
-                  cx={l.cx}
-                  cy={l.cy}
-                  r="2.6"
-                  fill={l.red ? '#FCA5A5' : '#86EFAC'}
-                />
-              </g>
-            ))}
-
-            {/* Ngôi sao đỉnh cây đa giác cắt khối đỏ ruby */}
-            <g transform="translate(120, 20)">
-              <circle cx="0" cy="0" r="22" fill="url(#xmas-star-halo)" />
-              <path
-                d="M0 -15 L4.2 -4.6 L15.4 -4.6 L6.4 2.2 L9.8 13 L0 6.6 L-9.8 13 L-6.4 2.2 L-15.4 -4.6 L-4.2 -4.6 Z"
-                fill="#DC2626"
-                stroke="#FCA5A5"
-                strokeWidth="0.9"
-                strokeLinejoin="round"
-              />
-              {/* Mặt cắt tạo khối 3D trên ngôi sao */}
-              <path d="M0 -15 L0 6.6 L9.8 13 L6.4 2.2 L15.4 -4.6 L4.2 -4.6 Z" fill="#991B1B" fillOpacity="0.45" />
-              <circle cx="0" cy="0" r="2.2" fill="#FCA5A5" fillOpacity="0.85" />
-            </g>
-
-            {/* Hộp quà 3D đỏ đậm - xanh lá dưới gốc cây */}
-            {/* Hộp trái (Đỏ đậm thắt nơ xanh lá) */}
-            <g transform="translate(46, 256)">
-              <rect x="2" y="8" width="38" height="28" rx="2.5" fill="#881324" />
-              <rect x="28" y="8" width="12" height="28" rx="1.5" fill="#5E0916" />
-              <rect x="0" y="3" width="42" height="7" rx="2" fill="#B91C1C" />
-              <rect x="18" y="3" width="6" height="33" fill="#15803D" />
-              <rect x="2" y="18" width="38" height="5" fill="#15803D" />
-              {/* Nơ */}
-              <path d="M21 3 C14 -4, 9 1, 18 3 M21 3 C28 -4, 33 1, 24 3" stroke="#22C55E" strokeWidth="2.4" strokeLinecap="round" />
-            </g>
-
-            {/* Hộp phải (Xanh lá thắt nơ đỏ) */}
-            <g transform="translate(152, 252)">
-              <rect x="2" y="8" width="40" height="31" rx="2.5" fill="#145331" />
-              <rect x="29" y="8" width="13" height="31" rx="1.5" fill="#0B331D" />
-              <rect x="0" y="3" width="44" height="7" rx="2" fill="#166534" />
-              <rect x="19" y="3" width="6" height="36" fill="#DC2626" />
-              <rect x="2" y="20" width="40" height="5" fill="#DC2626" />
-              {/* Nơ */}
-              <path d="M22 3 C15 -4, 10 1, 19 3 M22 3 C29 -4, 34 1, 25 3" stroke="#EF4444" strokeWidth="2.4" strokeLinecap="round" />
-            </g>
-
-            {/* Hộp nhỏ phía trước bên trái thân cây */}
-            <g transform="translate(88, 268)">
-              <rect x="1" y="5" width="26" height="20" rx="2" fill="#991B1B" />
-              <rect x="0" y="2" width="28" height="5" rx="1.5" fill="#DC2626" />
-              <rect x="11.5" y="2" width="5" height="23" fill="#16A34A" />
-              <path d="M14 2 C9 -3, 6 0.5, 12 2 M14 2 C19 -3, 22 0.5, 16 2" stroke="#22C55E" strokeWidth="2" strokeLinecap="round" />
-            </g>
-          </svg>
-        </div>
-      )}
 
       {/* CREATE NOVEL MODAL */}
       {showCreateNovel && (

@@ -92,7 +92,7 @@ class ErrorBoundary extends React.Component<{children: React.ReactNode}, {hasErr
   render() {
     if (this.state.hasError) {
        return (
-         <div className="h-screen flex flex-col items-center justify-center bg-[#F5E6D3] text-[#3E2723] p-8 text-center font-sans">
+         <div className="relative z-[1] h-screen flex flex-col items-center justify-center bg-[#F5E6D3] text-[#3E2723] p-8 text-center font-sans">
             <div className="bg-red-100 p-4 rounded-full mb-4">
                 <AlertTriangle size={48} className="text-red-600" />
             </div>
@@ -594,19 +594,29 @@ function AppContent() {
     setTimeout(() => setRealtimeNotify(null), 2400);
   };
 
-  const saveChapterOfflineSafe = async (chapter: Chapter) => {
+  const saveChapterOfflineSafe = async (chapter: Chapter, waitForCloud = true) => {
     const localPending: Chapter = { ...chapter, pendingSync: true };
     setChapters(prev => [localPending, ...prev.filter(c => c.id !== localPending.id)].sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0)));
-    await db.saveChapter(localPending).catch(console.warn);
+    const localSavePromise = db.saveChapter(localPending).catch(console.warn);
+    if (waitForCloud) {
+      await localSavePromise;
+    } else {
+      await Promise.race([localSavePromise, new Promise<void>(res => setTimeout(res, 80))]);
+    }
 
     if (auth.currentUser && (typeof navigator === 'undefined' || navigator.onLine)) {
-      try {
-        await saveChapterToCloud(localPending);
-        const syncedChap: Chapter = { ...chapter, pendingSync: false };
-        await db.saveChapter(syncedChap).catch(console.warn);
-        setChapters(prev => prev.map(c => (c.id === syncedChap.id ? syncedChap : c)));
-      } catch (err) {
-        console.warn("Lưu chương lên Cloud thất bại (đã giữ bản ngoại tuyến để đồng bộ lại sau):", err);
+      const cloudSavePromise = (async () => {
+        try {
+          await saveChapterToCloud(localPending);
+          const syncedChap: Chapter = { ...chapter, pendingSync: false };
+          await db.saveChapter(syncedChap).catch(console.warn);
+          setChapters(prev => prev.map(c => (c.id === syncedChap.id ? syncedChap : c)));
+        } catch (err) {
+          console.warn("Lưu chương lên Cloud thất bại (đã giữ bản ngoại tuyến để đồng bộ lại sau):", err);
+        }
+      })();
+      if (waitForCloud) {
+        await cloudSavePromise;
       }
     }
   };
@@ -969,7 +979,8 @@ function AppContent() {
   const flushChapterProgressNow = async (
     overrideResult?: TranslationResponse,
     overrideCompleted?: number[],
-    overrideFields?: { inputText?: string; deeplText?: string; preEditedText?: string }
+    overrideFields?: { inputText?: string; deeplText?: string; preEditedText?: string },
+    waitForCloud = true
   ) => {
     if (chapterSaveTimerRef.current) {
       clearTimeout(chapterSaveTimerRef.current);
@@ -1004,7 +1015,7 @@ function AppContent() {
       timestamp: now
     };
 
-    await saveChapterOfflineSafe(updatedChap);
+    await saveChapterOfflineSafe(updatedChap, waitForCloud);
   };
 
   const scheduleChapterProgressSave = () => {
@@ -2420,13 +2431,13 @@ function AppContent() {
 
   // Kiểm tra và tự động lưu kho khi người dùng quên lưu (trước khi phân tích mới hoặc xóa)
   // Chỉ tự động lưu nếu trong kho CHƯA CÓ, còn nếu đã có thì cập nhật đúng chương đó
-  const autoSaveIfUnsaved = async (currentSession: TranslationSession) => {
+  const autoSaveIfUnsaved = async (currentSession: TranslationSession, waitForCloud = true) => {
     if (!currentSession.result?.segments || currentSession.result.segments.length === 0) return;
     const inputTrim = currentSession.inputText.trim();
     if (!inputTrim) return;
 
     // Kiểm tra xem trong kho đã có hay chưa (chỉ xét các chương chưa bị chuyển vào thùng rác)
-    const existingChapter = chapters.find(c => 
+    const existingChapter = chaptersRef.current.find(c => 
       !c.deletedAt && (
         (currentSession.currentChapterId && c.id === currentSession.currentChapterId) || 
         (c.inputText && c.inputText.trim() === inputTrim)
@@ -2443,7 +2454,7 @@ function AppContent() {
         deeplText: currentSession.deeplText || '',
         timestamp: Date.now()
       };
-      await saveChapterOfflineSafe(updatedChapter);
+      await saveChapterOfflineSafe(updatedChapter, waitForCloud);
     } else {
       // CHƯA CÓ TRONG KHO: Người dùng quên lưu nên tự động lưu kho
       const firstLine = inputTrim.split('\n')[0].trim();
@@ -2465,7 +2476,7 @@ function AppContent() {
         completedSegments: currentSession.completedSegments || []
       };
 
-      await saveChapterOfflineSafe(newChapter);
+      await saveChapterOfflineSafe(newChapter, waitForCloud);
     }
   };
 
@@ -3019,7 +3030,7 @@ function AppContent() {
     setActiveView('editor');
   };
 
-  // Quay về Màn hình chính (tự động lưu các thay đổi đang dở)
+  // Quay về Màn hình chính (lưu cục bộ tức thì, đồng bộ Cloud chạy nền để không bị khựng)
   const handleBackToHome = async () => {
     if (fieldSyncTimerRef.current) {
       clearTimeout(fieldSyncTimerRef.current);
@@ -3037,10 +3048,10 @@ function AppContent() {
       }
     }
 
-    if (sessionRef.current.currentChapterId && sessionRef.current.result) {
-      await flushChapterProgressNow();
+    if (sessionRef.current.currentChapterId) {
+      await flushChapterProgressNow(undefined, undefined, undefined, false);
     } else if (sessionRef.current.result?.segments?.length) {
-      await autoSaveIfUnsaved(sessionRef.current);
+      await autoSaveIfUnsaved(sessionRef.current, false);
     }
 
     setIsFocusMode(false);
@@ -3213,16 +3224,16 @@ function AppContent() {
   }
 
   return (
-    <div className="min-h-screen lg:h-screen flex flex-col bg-[#F5E6D3] text-[#3E2723] font-sans lg:overflow-hidden">
+    <div className="relative z-[1] min-h-screen lg:h-screen flex flex-col bg-[#F5E6D3] text-[#3E2723] font-sans lg:overflow-hidden">
       
       {/* HEADER */}
       {!isFocusMode && (
-      <header className="sticky top-0 bg-[#4E342E] text-[#F5E6D3] border-b border-[#3E2723] h-14 flex items-center justify-between px-2 sm:px-4 shrink-0 z-20 shadow-md overflow-x-auto no-scrollbar touch-pan-x w-full max-w-full select-none">
-        <div className="flex items-center gap-1.5 sm:gap-3 shrink-0 pr-2">
-          {/* Nút Quay lại Màn hình chính (Google Docs Home) */}
+      <header className="sticky top-0 bg-[#4E342E] text-[#F5E6D3] border-b border-[#3E2723]/80 h-14 flex items-center justify-between px-2.5 sm:px-4 shrink-0 z-20 overflow-x-auto no-scrollbar touch-pan-x w-full max-w-full select-none">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0 pr-2">
+          {/* Nút Quay lại Màn hình chính */}
           <button
             onClick={handleBackToHome}
-            className="h-8 px-2 sm:px-2.5 rounded-lg bg-[#3E2723] hover:bg-[#5D4037] border border-[#5D4037] text-[#FFECB3] text-[11px] font-bold flex items-center gap-1.5 transition-colors shrink-0 cursor-pointer"
+            className="studio-ghost-btn h-8 px-2.5 sm:px-3 rounded-lg border text-[#FFECB3] text-xs font-semibold flex items-center gap-1.5 transition-colors shrink-0 cursor-pointer whitespace-nowrap"
             title="Quay lại màn hình chính (Danh sách truyện & chương)"
           >
             <ArrowLeft size={14} />
@@ -3230,10 +3241,10 @@ function AppContent() {
           </button>
 
           {/* Segmented Mode Control */}
-          <div className="flex bg-[#3E2723] p-0.5 rounded-lg border border-[#5D4037] shrink-0">
+          <div className="flex bg-black/20 p-0.5 rounded-lg border border-white/10 shrink-0">
             <button
               onClick={() => setMode('edit')}
-              className={`w-7 h-7 sm:w-auto sm:px-3 sm:py-1 rounded-md text-[11px] font-bold transition-all flex items-center justify-center shrink-0 ${mode === 'edit' ? 'bg-[#FFECB3] text-[#3E2723] shadow-sm' : 'text-[#D7CCC8] hover:text-[#FFECB3]'}`}
+              className={`w-7 h-7 sm:w-auto sm:px-3 sm:py-1 rounded-md text-[11px] font-bold transition-all flex items-center justify-center shrink-0 cursor-pointer ${mode === 'edit' ? 'bg-[#FFECB3] text-[#3E2723] shadow-sm' : 'text-[#D7CCC8] hover:text-[#FFECB3]'}`}
             >
               <span className="sm:hidden">E</span>
               <span className="hidden sm:inline">Edit</span>
@@ -3248,7 +3259,7 @@ function AppContent() {
                   }));
                 }
               }}
-              className={`w-7 h-7 sm:w-auto sm:px-3 sm:py-1 rounded-md text-[11px] font-bold transition-all flex items-center justify-center shrink-0 ${mode === 'beta' ? 'bg-[#FFECB3] text-[#3E2723] shadow-sm' : 'text-[#D7CCC8] hover:text-[#FFECB3]'}`}
+              className={`w-7 h-7 sm:w-auto sm:px-3 sm:py-1 rounded-md text-[11px] font-bold transition-all flex items-center justify-center shrink-0 cursor-pointer ${mode === 'beta' ? 'bg-[#FFECB3] text-[#3E2723] shadow-sm' : 'text-[#D7CCC8] hover:text-[#FFECB3]'}`}
             >
               <span className="sm:hidden">B</span>
               <span className="hidden sm:inline">Beta</span>
@@ -3256,26 +3267,26 @@ function AppContent() {
           </div>
 
           {activeChapterObj && (
-            <span className="hidden xl:inline-block text-xs font-semibold text-[#FFECB3]/90 max-w-[180px] truncate" title={activeChapterObj.name}>
+            <span className="hidden xl:inline-block font-editorial text-sm font-bold text-[#FFECB3]/95 max-w-[200px] truncate" title={activeChapterObj.name}>
               {activeChapterObj.name}
             </span>
           )}
         </div>
         
         {/* RIGHT CONTROLS */}
-        <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 shrink-0">
             <NovelSelector 
               currentNovelId={session.currentNovelId || ''} 
               onSelectNovel={handleSelectNovel} 
             />
 
             {/* Font chữ toàn web */}
-            <div className="flex items-center gap-0.5 sm:gap-1 bg-[#5D4037]/80 hover:bg-[#5D4037] rounded-full border border-[#FFECB3]/30 px-1.5 sm:px-2 py-1 transition-colors h-8 shrink-0" title="Chỉnh font chữ toàn trang">
+            <div className="studio-ghost-btn flex items-center gap-1 rounded-lg border px-2 py-1 transition-colors h-8 shrink-0" title="Chỉnh font chữ toàn trang">
               <Type size={12} className="text-[#FFECB3] shrink-0" />
               <select 
                 value={currentFont} 
                 onChange={(e) => setCurrentFont(e.target.value)}
-                className="bg-transparent text-[#FFECB3] font-medium text-[10px] sm:text-[11px] outline-none cursor-pointer max-w-[44px] sm:max-w-[125px] truncate"
+                className="bg-transparent text-[#FFECB3] font-medium text-[11px] outline-none cursor-pointer max-w-[46px] sm:max-w-[120px] truncate"
               >
                 <option value="default" className="text-black bg-white">Mặc định</option>
                 <option value="times" className="text-black bg-white">Times New Roman</option>
@@ -3289,18 +3300,16 @@ function AppContent() {
             {/* 1. Icon Từ điển di động - Chỉ hiện trên mobile/tablet (< lg) */}
             <button 
               onClick={() => setShowMobileDict(true)}
-              className="lg:hidden flex items-center justify-center w-8 h-8 rounded-full border border-[#5D4037] text-[#D7CCC8] hover:text-white hover:bg-[#5D4037] transition-all bg-[#5D4037]/20 shrink-0"
+              className="lg:hidden studio-ghost-btn flex items-center justify-center w-8 h-8 rounded-lg border text-[#D7CCC8] hover:text-white transition-all shrink-0 cursor-pointer"
               title="Từ điển riêng"
             >
-              <div className="w-5 h-5 border border-[#FFECB3]/40 rounded flex items-center justify-center font-bold text-[10px] text-[#FFECB3]">
-                A
-              </div>
+              <span className="font-bold text-xs text-[#FFECB3]">A</span>
             </button>
 
             {/* 2. Icon Nhân vật di động - Chỉ hiện trên mobile/tablet (< lg) */}
             <button 
               onClick={() => setShowMobileWorld(true)}
-              className="lg:hidden flex items-center justify-center w-8 h-8 rounded-full border border-[#5D4037] text-[#D7CCC8] hover:text-white hover:bg-[#5D4037] transition-all bg-[#5D4037]/20 shrink-0"
+              className="lg:hidden studio-ghost-btn flex items-center justify-center w-8 h-8 rounded-lg border text-[#D7CCC8] hover:text-white transition-all shrink-0 cursor-pointer"
               title="Nhân vật & Thiết lập thế giới"
             >
               <Users size={14} className="text-[#FFECB3]" />
@@ -3308,36 +3317,36 @@ function AppContent() {
 
             <button 
               onClick={() => setShowShortcuts(true)} 
-              className={`flex items-center justify-center gap-1 text-[10px] font-medium h-8 px-2 sm:px-2.5 rounded-full border transition-colors shrink-0 ${
+              className={`studio-ghost-btn flex items-center justify-center gap-1 text-[11px] font-medium h-8 px-2.5 rounded-lg border transition-colors shrink-0 cursor-pointer whitespace-nowrap ${
                 shortcutsEnabled 
-                  ? 'text-[#FFECB3] hover:text-white hover:bg-[#5D4037] bg-[#5D4037]/40 border-[#FFECB3]/20' 
-                  : 'text-[#A1887F] hover:text-white hover:bg-[#5D4037] border-[#5D4037]'
+                  ? 'text-[#FFECB3] hover:text-white' 
+                  : 'text-[#A1887F] hover:text-white opacity-75'
               }`}
               title="Bảng gõ tắt (Auto-replace)"
             >
-               <Keyboard size={12} />
+               <Keyboard size={13} />
                <span className="hidden sm:inline">Gõ tắt</span>
                {shortcuts.length > 0 && (
-                 <span className={`text-[9px] px-1.5 py-0.2 rounded-full font-mono font-bold ${shortcutsEnabled ? 'bg-[#FFECB3]/20 text-[#FFECB3]' : 'bg-gray-600/40 text-gray-300'}`}>
+                 <span className={`text-[10px] font-mono tabular-nums font-bold opacity-85 ${shortcutsEnabled ? 'text-[#FFECB3]' : 'text-gray-300'}`}>
                    {shortcuts.filter(s => s.enabled).length}
                  </span>
                )}
             </button>
-            <button onClick={() => setShowChapters(true)} className="flex items-center justify-center gap-1 text-[10px] font-medium text-[#FFECB3] hover:text-white hover:bg-[#5D4037] bg-[#5D4037]/30 h-8 px-2 sm:px-2.5 rounded-full border border-[#FFECB3]/20 transition-colors shrink-0">
-               <FolderOpen size={12} />
+            <button onClick={() => setShowChapters(true)} className="studio-ghost-btn flex items-center justify-center gap-1 text-[11px] font-medium text-[#FFECB3] hover:text-white h-8 px-2.5 rounded-lg border transition-colors shrink-0 cursor-pointer whitespace-nowrap">
+               <FolderOpen size={13} />
                <span className="hidden sm:inline">Kho chương</span>
-               <span className="font-mono text-[9px] font-bold">({activeNovelChaptersCount})</span>
+               <span className="font-mono tabular-nums text-[10px] font-bold opacity-85">({activeNovelChaptersCount})</span>
             </button>
-            <button onClick={() => setShowThemeStore(true)} className="flex items-center justify-center gap-1 text-[10px] font-medium text-[#FFECB3] hover:text-white hover:bg-[#5D4037] h-8 px-2 sm:px-2.5 rounded-full border border-[#5D4037] transition-colors shrink-0 cursor-pointer" title="Kho Theme giao diện">
-               <Palette size={12} />
+            <button onClick={() => setShowThemeStore(true)} className="studio-ghost-btn flex items-center justify-center gap-1 text-[11px] font-medium text-[#FFECB3] hover:text-white h-8 px-2.5 rounded-lg border transition-colors shrink-0 cursor-pointer whitespace-nowrap" title="Kho Theme giao diện">
+               <Palette size={13} />
                <span className="hidden xl:inline">Kho theme</span>
             </button>
-            <button onClick={() => setShowProductivityStats(true)} className="flex items-center justify-center gap-1 text-[10px] font-medium text-[#FFECB3] hover:text-white hover:bg-[#5D4037] h-8 px-2 sm:px-2.5 rounded-full border border-[#5D4037] transition-colors shrink-0 cursor-pointer" title="Thống kê năng suất edit (Ngày / Tuần / Tháng / Năm)">
-               <BarChart3 size={12} />
+            <button onClick={() => setShowProductivityStats(true)} className="studio-ghost-btn flex items-center justify-center gap-1 text-[11px] font-medium text-[#FFECB3] hover:text-white h-8 px-2.5 rounded-lg border transition-colors shrink-0 cursor-pointer whitespace-nowrap" title="Thống kê năng suất edit (Ngày / Tuần / Tháng / Năm)">
+               <BarChart3 size={13} />
                <span className="hidden xl:inline">Năng suất</span>
             </button>
-            <button onClick={() => setShowHistory(true)} className="flex items-center justify-center gap-1 text-[10px] font-medium text-[#D7CCC8] hover:text-white hover:bg-[#5D4037] h-8 px-2 sm:px-2.5 rounded-full border border-[#5D4037] transition-colors shrink-0">
-               <History size={12} />
+            <button onClick={() => setShowHistory(true)} className="studio-ghost-btn flex items-center justify-center gap-1 text-[11px] font-medium text-[#D7CCC8] hover:text-white h-8 px-2.5 rounded-lg border transition-colors shrink-0 cursor-pointer whitespace-nowrap">
+               <History size={13} />
                <span className="hidden sm:inline">Lịch sử</span>
             </button>
             <PWAInstallButton />
@@ -3381,40 +3390,40 @@ function AppContent() {
                 
                 {/* INPUT AREA */}
                 {!isFocusMode && (
-                  <div className="mt-2 bg-white rounded-xl shadow-sm border border-[#D7CCC8] overflow-hidden transition-all focus-within:ring-2 focus-within:ring-[#8D6E63]/20 focus-within:border-[#8D6E63]/50 mb-2 flex flex-col">
-                      <div className="flex justify-between items-center bg-[#EFEBE9]/50 px-2 sm:px-3 py-1.5 border-b border-[#EFEBE9] gap-2">
-                          <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
-                              {mode === 'beta' && (
-                                <span className="bg-[#5D4037] text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full uppercase tracking-wider shrink-0">
-                                    Beta
-                                </span>
-                              )}
-                              <div className="flex items-center gap-1 text-[10px] font-bold text-[#8D6E63] whitespace-nowrap shrink-0" title={`${segmentCount} đoạn văn`}>
-                                  <Layers size={10} className="shrink-0" />
+                  <div className="mt-2.5 studio-card bg-white rounded-2xl border border-[#D7CCC8]/80 overflow-hidden transition-all focus-within:ring-2 focus-within:ring-[#8D6E63]/20 focus-within:border-[#8D6E63]/50 mb-2.5 flex flex-col">
+                      <div className="flex justify-between items-center bg-[#EFEBE9]/50 px-3 sm:px-4 py-2 border-b border-[#EFEBE9] gap-2">
+                          <div className="flex items-center gap-2 min-w-0">
+                              <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#8D6E63] whitespace-nowrap shrink-0 tabular-nums" title={`${segmentCount} đoạn văn`}>
+                                  <Layers size={12} className="shrink-0" />
                                   <span>
                                     {segmentCount}
                                     <span className="hidden sm:inline"> đoạn văn</span>
                                     <span className="sm:hidden"> đoạn</span>
                                   </span>
                               </div>
+                              {mode === 'beta' && (
+                                <span className="text-[11px] text-[#795548] font-medium whitespace-nowrap">
+                                  · Chế độ Beta
+                                </span>
+                              )}
                           </div>
-                          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+                          <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
                               <button
                                   type="button"
                                   onClick={() => setShowQuickContext(true)}
-                                  className="text-[10px] text-[#5D4037] hover:text-[#3E2723] px-1.5 sm:px-2 py-1 rounded hover:bg-[#D7CCC8] flex items-center gap-1 font-medium cursor-pointer"
+                                  className="text-[11px] text-[#5D4037] hover:text-[#3E2723] px-2 py-1 rounded-lg hover:bg-[#D7CCC8]/60 flex items-center gap-1 font-medium cursor-pointer transition-colors"
                                   title="Xem nhanh chương trước để đối chiếu mạch truyện / xưng hô"
                               >
-                                  <ScrollText size={11} className="sm:w-[10px] sm:h-[10px]" />
+                                  <ScrollText size={12} />
                                   <span className="hidden sm:inline">Chương trước</span>
                               </button>
                               <button 
                                   onClick={handleRemoveAllEmptyLines} 
                                   disabled={!session.inputText && !session.deeplText && !session.preEditedText} 
-                                  className="text-[10px] text-[#8D6E63] hover:text-[#3E2723] px-1.5 sm:px-2 py-1 rounded hover:bg-[#D7CCC8] flex items-center gap-1 disabled:opacity-50"
+                                  className="text-[11px] text-[#8D6E63] hover:text-[#3E2723] px-2 py-1 rounded-lg hover:bg-[#D7CCC8]/60 flex items-center gap-1 disabled:opacity-50 cursor-pointer transition-colors"
                                   title="Xóa tất cả các dòng trống trong ô Raw, DeepL và Edit"
                               >
-                                  <AlignJustify size={11} className="sm:w-[10px] sm:h-[10px]" />
+                                  <AlignJustify size={12} />
                                   <span className="hidden sm:inline">Xóa dòng trống</span>
                               </button>
                               <button 
@@ -3423,33 +3432,33 @@ function AppContent() {
                                       deeplText: "Đường dài mới biết ngựa hay, ở lâu mới biết lòng dạ con người.",
                                       preEditedText: mode === 'beta' ? "Đường dài mới biết sức ngựa, ngày lâu mới tỏ lòng người." : ""
                                   })} 
-                                  className="text-[10px] text-[#8D6E63] hover:text-[#3E2723] px-1.5 sm:px-2 py-1 rounded hover:bg-[#D7CCC8] flex items-center gap-1"
+                                  className="text-[11px] text-[#8D6E63] hover:text-[#3E2723] px-2 py-1 rounded-lg hover:bg-[#D7CCC8]/60 flex items-center gap-1 cursor-pointer transition-colors"
                                   title="Chèn văn bản ví dụ"
                               >
-                                  <Quote size={11} className="sm:w-[10px] sm:h-[10px]" />
+                                  <Quote size={12} />
                                   <span className="hidden sm:inline">Ví dụ</span>
                               </button>
                               <button 
                                   onClick={handleClearSession} 
                                   disabled={!session.inputText && !session.deeplText && !session.preEditedText} 
-                                  className="text-[10px] text-[#8D6E63] hover:text-[#3E2723] px-1.5 sm:px-2 py-1 rounded hover:bg-[#D7CCC8] flex items-center gap-1 disabled:opacity-50"
+                                  className="text-[11px] text-[#8D6E63] hover:text-[#3E2723] px-2 py-1 rounded-lg hover:bg-[#D7CCC8]/60 flex items-center gap-1 disabled:opacity-50 cursor-pointer transition-colors"
                                   title="Xóa toàn bộ nội dung đang nhập"
                               >
-                                  <Eraser size={11} className="sm:w-[10px] sm:h-[10px]" />
+                                  <Eraser size={12} />
                                   <span className="hidden sm:inline">Xóa</span>
                               </button>
                           </div>
                       </div>
 
-                      <div className={`grid ${mode === 'beta' ? 'grid-cols-3' : 'grid-cols-2'} flex-1 min-h-[140px] divide-x divide-[#EFEBE9]`}>
+                      <div className={`grid ${mode === 'beta' ? 'grid-cols-3' : 'grid-cols-2'} flex-1 min-h-[144px] divide-x divide-[#EFEBE9]`}>
                           <div className="flex flex-col flex-1">
-                              <div className="flex items-center justify-between px-3 pt-1.5 bg-[#FAFAFA]/40">
-                                  <div className="text-[9px] font-bold text-[#8D6E63] uppercase tracking-wider">1. Raw</div>
+                              <div className="flex items-center justify-between px-3.5 pt-2 bg-[#FAFAFA]/40">
+                                  <div className="text-[11px] font-semibold text-[#8D6E63]">Raw · Tiếng Trung</div>
                                   {session.inputText && (
                                       <button
                                           type="button"
                                           onClick={() => handleRemoveFieldEmptyLines('inputText')}
-                                          className="text-[9px] text-[#8D6E63] hover:text-[#3E2723] hover:underline cursor-pointer"
+                                          className="text-[10px] text-[#8D6E63] hover:text-[#3E2723] hover:underline cursor-pointer"
                                           title="Xóa dòng trống trong ô này"
                                       >
                                           Lọc dòng trống
@@ -3462,18 +3471,20 @@ function AppContent() {
                                   onChange={(e) => updateSession({ inputText: e.target.value })}
                                   onPaste={(e) => handleCleanPaste(e, 'inputText')}
                                   placeholder="Nhập Raw (Trung)..."
-                                  className="flex-1 p-3 text-lg font-serif-sc bg-transparent border-none outline-none resize-none placeholder:text-[#BCAAA4] leading-relaxed"
+                                  className="flex-1 px-3.5 py-2.5 text-lg font-serif-sc bg-transparent border-none outline-none resize-none placeholder:text-[#BCAAA4] leading-relaxed"
                                   spellCheck="false"
                               />
                           </div>
                           <div className="flex flex-col flex-1">
-                              <div className="flex items-center justify-between px-3 pt-1.5 bg-[#FAFAFA]/40">
-                                  <div className="text-[9px] font-bold text-[#8D6E63] uppercase tracking-wider">2. DeepL {mode === 'beta' && <span className="text-[8px] font-normal lowercase text-[#BCAAA4]">(không bắt buộc)</span>}</div>
+                              <div className="flex items-center justify-between px-3.5 pt-2 bg-[#FAFAFA]/40">
+                                  <div className="text-[11px] font-semibold text-[#8D6E63]">
+                                    DeepL {mode === 'beta' && <span className="font-normal opacity-75">(không bắt buộc)</span>}
+                                  </div>
                                   {session.deeplText && (
                                       <button
                                           type="button"
                                           onClick={() => handleRemoveFieldEmptyLines('deeplText')}
-                                          className="text-[9px] text-[#8D6E63] hover:text-[#3E2723] hover:underline cursor-pointer"
+                                          className="text-[10px] text-[#8D6E63] hover:text-[#3E2723] hover:underline cursor-pointer"
                                           title="Xóa dòng trống trong ô này"
                                       >
                                           Lọc dòng trống
@@ -3496,19 +3507,19 @@ function AppContent() {
                                       }
                                   }}
                                   placeholder="Dán DeepL vào đây..."
-                                  className="flex-1 p-3 text-sm bg-transparent border-none outline-none resize-none placeholder:text-[#BCAAA4] leading-relaxed"
+                                  className="flex-1 px-3.5 py-2.5 text-sm bg-transparent border-none outline-none resize-none placeholder:text-[#BCAAA4] leading-relaxed"
                                   spellCheck="false"
                               />
                           </div>
                           {mode === 'beta' && (
                               <div className="flex flex-col flex-1">
-                                  <div className="flex items-center justify-between px-3 pt-1.5 bg-[#FAFAFA]/40">
-                                      <div className="text-[9px] font-bold text-[#E64A19] uppercase tracking-wider flex items-center gap-1">3. Edit sẵn <span className="bg-[#E64A19] text-white text-[7px] px-1 rounded-full uppercase">Beta</span></div>
+                                  <div className="flex items-center justify-between px-3.5 pt-2 bg-[#FAFAFA]/40">
+                                      <div className="text-[11px] font-semibold text-[#E64A19]">Edit sẵn</div>
                                       {session.preEditedText && (
                                           <button
                                               type="button"
                                               onClick={() => handleRemoveFieldEmptyLines('preEditedText')}
-                                              className="text-[9px] text-[#E64A19] hover:text-[#BF360C] hover:underline cursor-pointer"
+                                              className="text-[10px] text-[#E64A19] hover:text-[#BF360C] hover:underline cursor-pointer"
                                               title="Xóa dòng trống trong ô này"
                                           >
                                               Lọc dòng trống
@@ -3531,7 +3542,7 @@ function AppContent() {
                                           }
                                       }}
                                       placeholder="Dán Edit sẵn vào đây..."
-                                      className="flex-1 p-3 text-sm bg-transparent border-none outline-none resize-none placeholder:text-[#BCAAA4] leading-relaxed font-medium text-[#4E342E]"
+                                      className="flex-1 px-3.5 py-2.5 text-sm bg-transparent border-none outline-none resize-none placeholder:text-[#BCAAA4] leading-relaxed font-medium text-[#4E342E]"
                                       spellCheck="false"
                                   />
                               </div>
@@ -3539,7 +3550,7 @@ function AppContent() {
                       </div>
 
                       {matchedDraft && (
-                          <div className="mx-2 my-1.5 p-2.5 bg-amber-50 border border-amber-300 rounded-lg flex items-center justify-between text-xs text-amber-950 shadow-2xs animate-in fade-in">
+                          <div className="mx-3 my-2 p-2.5 bg-amber-50 border border-amber-300 rounded-xl flex items-center justify-between text-xs text-amber-950 shadow-2xs animate-in fade-in">
                               <div className="flex items-center gap-2 min-w-0">
                                   <BookOpen size={16} className="text-amber-700 shrink-0" />
                                   <span className="truncate">Phát hiện bản dịch/nháp của chương này trong {matchedDraft.type === 'chapter' ? 'Kho chương' : 'Lịch sử'}: <strong>{matchedDraft.name}</strong></span>
@@ -3553,23 +3564,23 @@ function AppContent() {
                                           handleRestoreHistory(matchedDraft.data as HistoryItem);
                                       }
                                   }}
-                                  className="ml-2 px-3 py-1 bg-amber-700 hover:bg-amber-800 text-white font-bold rounded text-xs shadow-2xs transition-colors shrink-0 cursor-pointer flex items-center gap-1.5"
+                                  className="ml-2 px-3 py-1 bg-amber-700 hover:bg-amber-800 text-white font-bold rounded-lg text-xs shadow-2xs transition-colors shrink-0 cursor-pointer flex items-center gap-1.5"
                               >
                                   <RotateCcw size={13} /> Khôi phục ngay
                               </button>
                           </div>
                       )}
 
-                      <div className="flex justify-between items-center p-2 border-t border-[#EFEBE9] bg-[#FAFAFA]">
+                      <div className="flex justify-between items-center px-3.5 py-2 border-t border-[#EFEBE9] bg-[#FAFAFA]">
                           <div className="flex items-center gap-4">
-                              <div className="text-[10px] font-medium transition-colors text-[#A1887F]">
+                              <div className="text-[11px] font-medium tabular-nums transition-colors text-[#A1887F]">
                                   {session.inputText.length} ký tự
                               </div>
                           </div>
                           <button
                               onClick={() => handleTranslate(false)}
                               disabled={session.status === AppStatus.LOADING || !session.inputText.trim()}
-                              className="bg-[#3E2723] text-[#FFECB3] hover:bg-[#4E342E] disabled:bg-[#A1887F] disabled:cursor-not-allowed px-4 py-1.5 rounded text-sm font-bold flex items-center gap-2 transition-all shadow-sm"
+                              className="bg-[#3E2723] text-[#FFECB3] hover:bg-[#4E342E] disabled:bg-[#A1887F] disabled:cursor-not-allowed px-5 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all shadow-sm cursor-pointer"
                           >
                               {session.status === AppStatus.LOADING ? (<><Loader2 className="animate-spin" size={14} /> Phân tích...</>) : 'Phân tích'}
                           </button>

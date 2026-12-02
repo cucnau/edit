@@ -57,17 +57,6 @@ body::-webkit-scrollbar {
   }
 }
 
-@keyframes theme-twinkle {
-  0%, 100% {
-    opacity: 0.25;
-    transform: scale(0.82);
-  }
-  50% {
-    opacity: 0.96;
-    transform: scale(1.28);
-  }
-}
-
 @keyframes theme-fairy-glow {
   0%, 100% {
     opacity: 0.48;
@@ -128,81 +117,344 @@ body::-webkit-scrollbar {
   transform-origin: center;
 }
 
+
 .theme-snowflake,
 .theme-festive-flake {
   border-radius: 9999px;
 }
 
 .theme-snowflake {
-  background-color: #ffffff;
-  box-shadow: 0 0 8px rgba(224, 242, 254, 0.94);
-}
-
-.theme-twinkle-star {
-  position: absolute;
-  border-radius: 9999px;
-  background-color: #e0f2fe;
-  box-shadow: 0 0 8px rgba(186, 230, 253, 0.98);
-  animation-name: theme-twinkle;
-  animation-duration: 2.8s;
-  animation-timing-function: ease-in-out;
-  animation-iteration-count: infinite;
+  background-color: #FEFEFE;
+  box-shadow: 0 0 0 1px rgba(116, 151, 182, 0.36), 0 1px 4px rgba(56, 69, 86, 0.25);
 }
 
 /* ============================================================================
-   THEME 2: MÙA ĐÔNG (ĐÊM ĐÔNG TUYẾT TRẮNG)
-   Bầu trời cực quang sâu thẳm, thẻ kính băng mờ sương, chữ trắng tuyết sắc nét
+   STUDIO ELEVATION & REFINED SURFACES (DÙNG CHUNG CHO CẢ HOME & EDITOR)
+   ============================================================================ */
+.studio-card {
+  transition:
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow:
+    0 1px 2px rgba(43, 29, 24, 0.04),
+    0 8px 20px -12px rgba(43, 29, 24, 0.08);
+}
+
+.studio-card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 4px 10px -4px rgba(43, 29, 24, 0.08),
+    0 16px 32px -14px rgba(43, 29, 24, 0.14);
+}
+
+.studio-paper-preview {
+  background-image: linear-gradient(
+    to bottom,
+    rgba(255, 253, 249, 0.65) 0%,
+    rgba(251, 247, 239, 0.4) 100%
+  );
+}
+
+.studio-paper-fade {
+  background: linear-gradient(to top, #fffdf9 8%, rgba(255, 253, 249, 0.82) 48%, transparent 100%);
+}
+
+html[data-theme="default"],
+html[data-theme="default"] body,
+html:not([data-theme]),
+html:not([data-theme]) body {
+  background-color: #DFD0BF;
+  background-image: linear-gradient(165deg, #EFE5D9 0%, #DFD0BF 55%, #CFC0AE 100%);
+  background-attachment: fixed;
+}
+
+html[data-theme="default"] .min-h-screen.bg-\[\#F5E6D3\],
+html[data-theme="default"] .min-h-screen.bg-\[\#F6F2EA\],
+html[data-theme="default"] .h-screen.bg-\[\#F5E6D3\],
+html[data-theme="default"] main.bg-\[\#F5E6D3\],
+html:not([data-theme]) .min-h-screen.bg-\[\#F5E6D3\],
+html:not([data-theme]) .min-h-screen.bg-\[\#F6F2EA\],
+html:not([data-theme]) .h-screen.bg-\[\#F5E6D3\],
+html:not([data-theme]) main.bg-\[\#F5E6D3\] {
+  background-color: transparent;
+  background-image: none;
+}
+
+html[data-theme="default"] .border-dashed.text-\[\#BCAAA4\],
+html:not([data-theme]) .border-dashed.text-\[\#BCAAA4\] {
+  background-color: rgba(255, 253, 247, 0.92);
+  border-color: #8D6E63;
+  color: #5D4037;
+}
+
+html[data-theme="default"] .home-novel-bar,
+html:not([data-theme]) .home-novel-bar {
+  border-bottom-color: rgba(110, 71, 59, 0.32);
+}
+
+html[data-theme="default"] .home-novel-bar h1,
+html:not([data-theme]) .home-novel-bar h1 {
+  text-shadow: 0 1px 3px rgba(255, 253, 247, 0.92), 0 0 8px rgba(246, 242, 234, 0.85);
+}
+
+html[data-theme="default"] .home-novel-bar button.bg-\[\#FFFDF7\],
+html:not([data-theme]) .home-novel-bar button.bg-\[\#FFFDF7\] {
+  border: 1.5px solid #8D6E63;
+  box-shadow: 0 2px 0 rgba(93, 64, 55, 0.24);
+}
+
+/* Header socola đậm viền caramel nổi nhẹ */
+html[data-theme="default"] header,
+html:not([data-theme]) header {
+  border-bottom: 2px solid #2B1D18;
+  box-shadow: 0 3px 0 #1B110D, 0 8px 22px -6px rgba(27, 17, 13, 0.45);
+}
+
+html[data-theme="default"] .studio-ghost-btn,
+html:not([data-theme]) .studio-ghost-btn,
+html[data-theme="default"] header button.bg-\[\#3E2723\],
+html:not([data-theme]) header button.bg-\[\#3E2723\] {
+  background-color: #3E2723;
+  border-width: 1.5px;
+  border-color: rgba(255, 236, 179, 0.28);
+  box-shadow: 0 2px 0 #1B110D;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.16s ease, border-color 0.16s ease;
+}
+
+html[data-theme="default"] .studio-ghost-btn:hover,
+html:not([data-theme]) .studio-ghost-btn:hover {
+  background-color: #5D4037;
+  border-color: rgba(255, 236, 179, 0.46);
+}
+
+html[data-theme="default"] .studio-ghost-btn:active,
+html:not([data-theme]) .studio-ghost-btn:active,
+html[data-theme="default"] header button.bg-\[\#3E2723\]:active,
+html:not([data-theme]) header button.bg-\[\#3E2723\]:active {
+  transform: translateY(1.5px);
+  box-shadow: 0 0.5px 0 #1B110D;
+}
+
+/* --- DECOR SÁNG TẠO RIÊNG CHO THEME MẶC ĐỊNH (SOCOLA MÈO CON, CHÂN MÈO KEM & LÁ BẠC HÀ) --- */
+html[data-theme="default"] div.bg-\[\#EFE5D9\].p-0\.5,
+html[data-theme="default"] main select,
+html:not([data-theme]) div.bg-\[\#EFE5D9\].p-0\.5,
+html:not([data-theme]) main select {
+  border: 1.5px solid #8D6E63;
+  box-shadow: 0 2px 0 rgba(93, 64, 55, 0.24);
+}
+
+/* Nhãn tổng số bộ truyện dạng bánh quy kem + dấu chân mèo socola nhỏ xinh */
+html[data-theme="default"] main > div > div.text-\[\#6D4C41\],
+html[data-theme="default"] .home-count-label,
+html:not([data-theme]) main > div > div.text-\[\#6D4C41\],
+html:not([data-theme]) .home-count-label {
+  display: inline-flex;
+  align-items: center;
+  height: 2rem;
+  padding: 0 0.75rem;
+  gap: 0.45rem;
+  border-radius: 0.5rem;
+  background-color: rgba(255, 253, 247, 0.94);
+  border: 1.5px solid #8D6E63;
+  color: #4E342E;
+  box-shadow: 0 2px 0 rgba(93, 64, 55, 0.24);
+}
+
+html[data-theme="default"] .home-count-label::before,
+html:not([data-theme]) .home-count-label::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Ccircle cx='9' cy='9' r='8' fill='%23EFE5D9' stroke='%238D6E63' stroke-width='1.1'/%3E%3Cellipse cx='9' cy='11.2' rx='3.1' ry='2.4' fill='%235D4037'/%3E%3Ccircle cx='5.3' cy='7.4' r='1.25' fill='%235D4037'/%3E%3Ccircle cx='7.8' cy='5.6' r='1.25' fill='%235D4037'/%3E%3Ccircle cx='10.4' cy='5.6' r='1.25' fill='%235D4037'/%3E%3Ccircle cx='12.7' cy='7.4' r='1.25' fill='%235D4037'/%3E%3C/svg%3E");
+}
+
+/* Nút bấm chính kiểu thanh socola đệm nổi + viên kẹo đầu mèo socola & lá bạc hà ở góc */
+html[data-theme="default"] button.home-create-btn,
+html[data-theme="default"] main button.bg-\[\#3E2723\],
+html[data-theme="default"] main button.bg-\[\#2B1D18\],
+html[data-theme="default"] main button.bg-\[\#4E342E\],
+html:not([data-theme]) button.home-create-btn,
+html:not([data-theme]) main button.bg-\[\#3E2723\],
+html:not([data-theme]) main button.bg-\[\#2B1D18\],
+html:not([data-theme]) main button.bg-\[\#4E342E\] {
+  position: relative;
+  overflow: visible;
+  border: 1.5px solid #241612;
+  box-shadow: 0 3px 0 #1F1410, 0 8px 16px -6px rgba(43, 29, 24, 0.34);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.16s ease;
+}
+
+html[data-theme="default"] button.home-create-btn:hover:not(:disabled),
+html[data-theme="default"] main button.bg-\[\#3E2723\]:hover:not(:disabled),
+html[data-theme="default"] main button.bg-\[\#2B1D18\]:hover:not(:disabled),
+html[data-theme="default"] main button.bg-\[\#4E342E\]:hover:not(:disabled),
+html:not([data-theme]) button.home-create-btn:hover:not(:disabled),
+html:not([data-theme]) main button.bg-\[\#3E2723\]:hover:not(:disabled),
+html:not([data-theme]) main button.bg-\[\#2B1D18\]:hover:not(:disabled),
+html:not([data-theme]) main button.bg-\[\#4E342E\]:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 #1F1410, 0 10px 18px -6px rgba(43, 29, 24, 0.42);
+}
+
+html[data-theme="default"] button.home-create-btn:active:not(:disabled),
+html[data-theme="default"] main button.bg-\[\#3E2723\]:active:not(:disabled),
+html[data-theme="default"] main button.bg-\[\#2B1D18\]:active:not(:disabled),
+html[data-theme="default"] main button.bg-\[\#4E342E\]:active:not(:disabled),
+html:not([data-theme]) button.home-create-btn:active:not(:disabled),
+html:not([data-theme]) main button.bg-\[\#3E2723\]:active:not(:disabled),
+html:not([data-theme]) main button.bg-\[\#2B1D18\]:active:not(:disabled),
+html:not([data-theme]) main button.bg-\[\#4E342E\]:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #1F1410;
+}
+
+html[data-theme="default"] button.home-create-btn::after,
+html[data-theme="default"] main button.bg-\[\#3E2723\]::after,
+html:not([data-theme]) button.home-create-btn::after,
+html:not([data-theme]) main button.bg-\[\#3E2723\]::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  top: -8px;
+  right: 7px;
+  width: 24px;
+  height: 15px;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 16'%3E%3Cpath d='M2.5 11.5 C1.5 8.5 3.5 5.5 6.8 6 C7.5 8.8 5.6 11.5 2.5 11.5 Z' fill='%2393A86C' stroke='%232B1D18' stroke-width='0.9'/%3E%3Cpath d='M8.5 14 C7.5 10 8.5 5 8.2 2.2 L12.2 5.4 L17.8 5.4 L21.8 2.2 C21.5 5 22.5 10 21.5 14 C18.5 15.2 11.5 15.2 8.5 14 Z' fill='%233E2723' stroke='%23FFFDF7' stroke-width='1.1' stroke-linejoin='round'/%3E%3Cpath d='M10.5 9.2 Q15 7.4 19.5 9.5' stroke='%23F3D598' stroke-width='1.1' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* Thẻ truyện & thẻ soạn thảo kem sữa viền cacao ấm + dấu chân mèo kem & tim socola nhỏ ở góc */
+html[data-theme="default"] main .group.bg-\[\#FFFDF7\],
+html[data-theme="default"] main .studio-card,
+html:not([data-theme]) main .group.bg-\[\#FFFDF7\],
+html:not([data-theme]) main .studio-card {
+  border: 1.5px solid #8D6E63;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 236, 179, 0.28),
+    0 3.5px 0 rgba(121, 85, 72, 0.28),
+    0 12px 24px -12px rgba(43, 29, 24, 0.18);
+}
+
+html[data-theme="default"] main .group.bg-\[\#FFFDF7\]:not(.overflow-hidden),
+html:not([data-theme]) main .group.bg-\[\#FFFDF7\]:not(.overflow-hidden) {
+  position: relative;
+}
+
+html[data-theme="default"] main .group.bg-\[\#FFFDF7\]:not(.overflow-hidden)::before,
+html:not([data-theme]) main .group.bg-\[\#FFFDF7\]:not(.overflow-hidden)::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  top: -11px;
+  right: 12px;
+  width: 30px;
+  height: 17px;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 18'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5' fill='%23FFFDF7' stroke='%236D4C41' stroke-width='1.1'/%3E%3Cellipse cx='10.5' cy='11.8' rx='2.4' ry='1.8' fill='%236D4C41'/%3E%3Ccircle cx='7.7' cy='8.8' r='0.95' fill='%236D4C41'/%3E%3Ccircle cx='9.6' cy='7.4' r='0.95' fill='%236D4C41'/%3E%3Ccircle cx='11.6' cy='7.4' r='0.95' fill='%236D4C41'/%3E%3Ccircle cx='13.3' cy='8.8' r='0.95' fill='%236D4C41'/%3E%3Cpath d='M23 15.5 C19.5 13 17.5 10.2 17.5 7.8 C17.5 6 19 4.8 20.6 4.8 C21.8 4.8 22.6 5.5 23 6.4 C23.4 5.5 24.2 4.8 25.4 4.8 C27 4.8 28.5 6 28.5 7.8 C28.5 10.2 26.5 13 23 15.5 Z' fill='%235D4037' stroke='%23FFFDF7' stroke-width='1'/%3E%3Cpath d='M19.5 9.2 L26.5 7.6' stroke='%23F3D598' stroke-width='0.9' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+html[data-theme="default"] main .group.bg-\[\#FFFDF7\].overflow-hidden,
+html:not([data-theme]) main .group.bg-\[\#FFFDF7\].overflow-hidden {
+  border-top: 3.5px solid #5D4037;
+}
+
+html[data-theme="default"] main .group.bg-\[\#FFFDF7\]:hover,
+html:not([data-theme]) main .group.bg-\[\#FFFDF7\]:hover {
+  transform: translateY(-2px);
+  border-color: #5D4037;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 236, 179, 0.36),
+    0 5px 0 rgba(93, 64, 55, 0.36),
+    0 16px 28px -12px rgba(43, 29, 24, 0.25);
+}
+
+html[data-theme="default"] .w-10.h-10.rounded-lg.bg-\[\#EFE5D9\],
+html[data-theme="default"] .w-12.h-12.rounded-xl.bg-\[\#EFE5D9\],
+html:not([data-theme]) .w-10.h-10.rounded-lg.bg-\[\#EFE5D9\],
+html:not([data-theme]) .w-12.h-12.rounded-xl.bg-\[\#EFE5D9\] {
+  border: 1.5px solid #8D6E63;
+  box-shadow: 0 2px 0 rgba(93, 64, 55, 0.26);
+}
+
+/* ============================================================================
+   THEME 2: MÙA ĐÔNG (#384556 · #7497B6 · #B1CCDF · #ABB9C4 · #DEE7EE · #FEFEFE)
+   Chia đều hài hòa 6 sắc thái băng sương & tuyết trắng dịu mắt
    ============================================================================ */
 html[data-theme="winter"],
 html[data-theme="winter"] body {
-  background-color: #050E20;
+  background-color: #DEE7EE;
   background-image:
-    radial-gradient(ellipse 85% 52% at 15% 0%, rgba(56, 189, 248, 0.2) 0%, transparent 62%),
-    radial-gradient(ellipse 68% 46% at 88% 6%, rgba(186, 230, 253, 0.16) 0%, transparent 56%),
-    radial-gradient(ellipse 60% 42% at 50% 100%, rgba(14, 165, 233, 0.12) 0%, transparent 65%),
-    linear-gradient(180deg, #040B19 0%, #091730 55%, #0D2345 100%);
+    radial-gradient(ellipse 72% 48% at 14% 8%, rgba(116, 151, 182, 0.34) 0%, transparent 64%),
+    radial-gradient(ellipse 68% 46% at 88% 10%, rgba(177, 204, 223, 0.52) 0%, transparent 64%),
+    radial-gradient(ellipse 64% 44% at 80% 94%, rgba(171, 185, 196, 0.44) 0%, transparent 66%),
+    linear-gradient(165deg, #B1CCDF 0%, #DEE7EE 52%, #ABB9C4 100%);
   background-attachment: fixed;
-  color: #F4F9FF;
-  color-scheme: dark;
+  color: #384556;
+  color-scheme: light;
 }
 
 html[data-theme="winter"] ::selection {
-  background-color: rgba(125, 211, 252, 0.38);
-  color: #FFFFFF;
+  background-color: #7497B6;
+  color: #FEFEFE;
 }
 
 html[data-theme="winter"] input,
 html[data-theme="winter"] textarea,
 html[data-theme="winter"] select {
-  caret-color: #7DD3FC;
+  caret-color: #384556;
 }
 
 html[data-theme="winter"] select option,
 html[data-theme="winter"] option.text-black.bg-white {
-  background-color: #0D1E3A;
-  color: #F4F9FF;
+  background-color: #FEFEFE;
+  color: #384556;
 }
 
 html[data-theme="winter"] .atelier-backdrop {
   background:
-    radial-gradient(ellipse 80% 55% at 22% 5%, rgba(56, 189, 248, 0.2) 0%, transparent 65%),
-    radial-gradient(ellipse 65% 45% at 84% 10%, rgba(186, 230, 253, 0.15) 0%, transparent 60%),
-    linear-gradient(180deg, #040B19 0%, #0A1B38 100%);
+    radial-gradient(ellipse 74% 50% at 15% 6%, rgba(116, 151, 182, 0.34) 0%, transparent 64%),
+    radial-gradient(ellipse 65% 46% at 86% 12%, rgba(254, 254, 254, 0.45) 0%, transparent 62%),
+    linear-gradient(165deg, #B1CCDF 0%, #DEE7EE 52%, #ABB9C4 100%);
 }
 
-/* Header băng sương có viền ánh tuyết */
+/* Header Slate đậm (#384556) viền Steel Blue (#7497B6), chữ Snow White (#FEFEFE) */
 html[data-theme="winter"] header {
-  background: linear-gradient(180deg, rgba(6, 16, 36, 0.94) 0%, rgba(11, 28, 56, 0.92) 100%);
-  backdrop-filter: blur(14px);
-  border-bottom-color: rgba(125, 211, 252, 0.34);
-  box-shadow: 0 4px 26px -6px rgba(2, 132, 199, 0.34), inset 0 -1px 0 rgba(224, 242, 254, 0.24);
+  background: linear-gradient(135deg, #323E4D 0%, #384556 58%, #415064 100%);
+  border-bottom: 2px solid #7497B6;
+  box-shadow: 0 6px 22px -6px rgba(56, 69, 86, 0.45);
+  color: #FEFEFE;
+}
+html[data-theme="winter"] header input,
+html[data-theme="winter"] header select {
+  caret-color: #FEFEFE;
+}
+html[data-theme="winter"] header .text-\[\#D7CCC8\],
+html[data-theme="winter"] header .text-\[\#E6D9C7\],
+html[data-theme="winter"] header .text-\[\#E6D9C7\]\/80,
+html[data-theme="winter"] header .text-\[\#FBF6EC\],
+html[data-theme="winter"] header .text-\[\#F3D598\],
+html[data-theme="winter"] header .text-\[\#FFECB3\],
+html[data-theme="winter"] header .text-white,
+html[data-theme="winter"] header .text-\[\#A1887F\] {
+  color: #FEFEFE;
+}
+html[data-theme="winter"] header .placeholder\:text-\[\#BCAAA4\]::placeholder,
+html[data-theme="winter"] header .placeholder\:text-\[\#BCAAA4\]\/80::placeholder {
+  color: rgba(222, 231, 238, 0.72);
 }
 
-/* --- NỀN TRANG & BỀ MẶT KÍNH BĂNG --- */
-html[data-theme="winter"] .bg-\[\#F6F2EA\],
+/* --- NỀN WORKSPACE (#DEE7EE / #B1CCDF) & VỎ SIDEBAR (#ABB9C4) --- */
 html[data-theme="winter"] .bg-\[\#F5E6D3\],
 html[data-theme="winter"] .bg-\[\#F5EAD7\] {
-  background-color: #071329;
+  background-color: #DEE7EE;
 }
 
 html[data-theme="winter"] .min-h-screen.bg-\[\#F5E6D3\],
@@ -211,37 +463,147 @@ html[data-theme="winter"] .min-h-screen.bg-\[\#F6F2EA\] {
   background-image: none;
 }
 
+html[data-theme="winter"] .h-screen.bg-\[\#F5E6D3\] {
+  background-color: transparent;
+  background-image: none;
+}
+
 html[data-theme="winter"] main.bg-\[\#F5E6D3\] {
   background-color: transparent;
 }
 
-html[data-theme="winter"] .bg-\[\#EFE9DE\],
+/* Hộp trống nằm trực tiếp trên nền băng */
+html[data-theme="winter"] .border-dashed.text-\[\#BCAAA4\] {
+  background-color: rgba(254, 254, 254, 0.84);
+  border-color: #7497B6;
+  color: #384556;
+}
+
+/* Nhãn tổng số bộ truyện nằm trực tiếp trên <main> */
+html[data-theme="winter"] main > div > div.text-\[\#6D4C41\],
+html[data-theme="winter"] .home-count-label {
+  display: inline-flex;
+  align-items: center;
+  height: 2rem;
+  padding: 0 0.75rem;
+  border-radius: 0.5rem;
+  background-color: rgba(254, 254, 254, 0.88);
+  border: 1px solid #ABB9C4;
+  color: #384556;
+}
+
+/* Vỏ sidebar ngoài dùng Frosted Pewter Mist (#ABB9C4) cân đối giữa nền và thẻ trắng */
 html[data-theme="winter"] .bg-\[\#EFE5D9\],
-html[data-theme="winter"] .bg-\[\#E5DDD2\],
+html[data-theme="winter"] .bg-\[\#EFE9DE\],
+html[data-theme="winter"] .bg-\[\#E5DDD2\] {
+  background-color: #ABB9C4;
+}
+
+/* Track nút chuyển tab (Lưới/Danh sách, Hoạt động/Thùng rác) */
+html[data-theme="winter"] div.bg-\[\#EFE5D9\].p-0\.5 {
+  background-color: #ABB9C4;
+  border-color: #7497B6;
+}
+html[data-theme="winter"] div.bg-\[\#EFE5D9\].p-0\.5 > button {
+  color: #384556;
+}
+html[data-theme="winter"] div.bg-\[\#EFE5D9\].p-0\.5 > button:hover {
+  background-color: rgba(222, 231, 238, 0.65);
+}
+html[data-theme="winter"] div.bg-\[\#EFE5D9\].p-0\.5 > button.bg-\[\#FFFDF7\] {
+  background-color: #FEFEFE;
+  color: #384556;
+}
+
+/* HomeScreen thanh tiêu đề bộ truyện & nút Tạo truyện mới / Tạo chương mới (không nền mờ) */
+html[data-theme="winter"] .home-novel-bar {
+  border-bottom-color: rgba(116, 151, 182, 0.45);
+}
+html[data-theme="winter"] .home-novel-bar h1 {
+  color: #384556;
+}
+html[data-theme="winter"] .home-novel-bar svg.text-\[\#8D6E63\],
+html[data-theme="winter"] .home-novel-bar button.text-\[\#8D6E63\] {
+  color: #384556;
+}
+html[data-theme="winter"] .home-novel-bar button.text-\[\#8D6E63\]:hover {
+  color: #384556;
+  background-color: #FEFEFE;
+}
+html[data-theme="winter"] button.home-create-btn {
+  background: #384556;
+  color: #FEFEFE;
+  border: 1px solid #7497B6;
+}
+html[data-theme="winter"] button.home-create-btn:hover {
+  background: #46576B;
+}
+
+/* Thanh tiêu đề Sidebar & Bảng đối chiếu dùng Steel Sky Blue (#7497B6) chữ #FEFEFE */
+html[data-theme="winter"] div.border-b.border-\[\#DED5C9\].bg-\[\#F3EEE5\],
+html[data-theme="winter"] div.hidden.lg\:flex.bg-\[\#F3EEE5\],
+html[data-theme="winter"] div.bg-\[\#F3EEE5\].flex.items-center.justify-between {
+  background: #7497B6;
+  border-color: #384556;
+  color: #FEFEFE;
+  text-shadow: 0 1px 1px rgba(56, 69, 86, 0.28);
+}
+html[data-theme="winter"] div.border-b.border-\[\#DED5C9\].bg-\[\#F3EEE5\] > div.text-\[\#2B1D18\],
+html[data-theme="winter"] div.hidden.lg\:flex.bg-\[\#F3EEE5\] > div,
+html[data-theme="winter"] div.bg-\[\#F3EEE5\].flex.items-center.justify-between {
+  color: #FEFEFE;
+  border-color: rgba(56, 69, 86, 0.28);
+}
+html[data-theme="winter"] div.border-b.border-\[\#DED5C9\].bg-\[\#F3EEE5\] svg.text-\[\#8F5E24\] {
+  color: #FEFEFE;
+}
+html[data-theme="winter"] div.border-b.border-\[\#DED5C9\].bg-\[\#F3EEE5\] button.text-\[\#5C4338\] {
+  color: #FEFEFE;
+}
+html[data-theme="winter"] div.border-b.border-\[\#DED5C9\].bg-\[\#F3EEE5\] button.text-\[\#5C4338\]:hover {
+  color: #FEFEFE;
+  background-color: #384556;
+}
+html[data-theme="winter"] div.flex.border-b.border-\[\#DED5C9\].bg-\[\#F3EEE5\] > button.text-\[\#7C655A\] {
+  color: #FEFEFE;
+}
+html[data-theme="winter"] div.flex.border-b.border-\[\#DED5C9\].bg-\[\#F3EEE5\] > button.text-\[\#7C655A\]:hover {
+  background-color: rgba(56, 69, 86, 0.22);
+  color: #FEFEFE;
+}
+html[data-theme="winter"] div.flex.border-b.border-\[\#DED5C9\].bg-\[\#F3EEE5\] > button.bg-\[\#FFFEFA\] {
+  background-color: #FEFEFE;
+  color: #384556;
+  border-bottom-color: #384556;
+  text-shadow: none;
+}
+
+/* Tiêu đề cột bảng nhỏ trong Sidebar dùng Glacier Frost (#DEE7EE) */
+html[data-theme="winter"] thead.bg-\[\#F3EEE5\],
 html[data-theme="winter"] .bg-\[\#F3EEE5\],
-html[data-theme="winter"] .bg-\[\#F3EFE7\]\/75 {
-  background-color: rgba(12, 29, 58, 0.92);
+html[data-theme="winter"] .bg-stone-50,
+html[data-theme="winter"] .bg-stone-100 {
+  background-color: #DEE7EE;
+  color: #384556;
+}
+html[data-theme="winter"] thead.bg-\[\#F3EEE5\] th {
+  color: #384556;
+  border-color: #ABB9C4;
 }
 
-html[data-theme="winter"] section.bg-\[\#EFE5D9\] {
-  background: linear-gradient(135deg, rgba(10, 27, 56, 0.88) 0%, rgba(17, 45, 88, 0.84) 100%);
-  backdrop-filter: blur(10px);
-  border-bottom-color: rgba(125, 211, 252, 0.28);
+/* Huy hiệu icon bộ truyện Steel Blue (#7497B6) icon Snow White (#FEFEFE) */
+html[data-theme="winter"] .w-10.h-10.rounded-lg.bg-\[\#EFE5D9\],
+html[data-theme="winter"] .w-12.h-12.rounded-xl.bg-\[\#EFE5D9\] {
+  background-color: #7497B6;
+  color: #FEFEFE;
+  border: 1px solid #ABB9C4;
 }
 
-html[data-theme="winter"] .bg-\[\#EFE9DE\]\/75,
-html[data-theme="winter"] .bg-\[\#EFE9DE\]\/80,
-html[data-theme="winter"] .bg-\[\#EFE5D9\]\/60,
-html[data-theme="winter"] .bg-\[\#F3EEE5\]\/50,
-html[data-theme="winter"] .bg-\[\#E3DBD0\]\/80,
-html[data-theme="winter"] .bg-\[\#E5DEC9\]\/65 {
-  background-color: rgba(15, 36, 70, 0.72);
-}
-
+/* --- THẺ NỘI DUNG, GIẤY SOẠN THẢO & MODAL: SNOW WHITE (#FEFEFE) VIỀN #ABB9C4 / #7497B6 --- */
 html[data-theme="winter"] .bg-\[\#FFFEFA\],
 html[data-theme="winter"] .bg-\[\#FFFDF7\],
 html[data-theme="winter"] .bg-white {
-  background-color: #102344;
+  background-color: #FEFEFE;
 }
 
 html[data-theme="winter"] .rounded-xl.bg-\[\#FFFEFA\],
@@ -249,38 +611,99 @@ html[data-theme="winter"] .rounded-2xl.bg-\[\#FFFEFA\],
 html[data-theme="winter"] .rounded-xl.bg-\[\#FFFDF7\],
 html[data-theme="winter"] .rounded-2xl.bg-\[\#FFFDF7\],
 html[data-theme="winter"] .rounded-xl.bg-white,
-html[data-theme="winter"] .rounded-2xl.bg-white {
-  background-color: rgba(15, 34, 66, 0.86);
-  backdrop-filter: blur(8px);
-  box-shadow: inset 0 1px 0 rgba(224, 242, 254, 0.16), 0 12px 28px -12px rgba(2, 8, 22, 0.68);
+html[data-theme="winter"] .rounded-2xl.bg-white,
+html[data-theme="winter"] .studio-card {
+  background-color: #FEFEFE;
+  border-color: #ABB9C4;
+  box-shadow:
+    inset 0 1px 0 rgba(254, 254, 254, 0.9),
+    0 10px 26px -12px rgba(56, 69, 86, 0.24);
+}
+
+html[data-theme="winter"] .studio-card-interactive:hover,
+html[data-theme="winter"] .group.bg-\[\#FFFDF7\]:hover {
+  border-color: #7497B6;
+  box-shadow:
+    inset 0 1px 0 rgba(254, 254, 254, 0.95),
+    0 16px 32px -12px rgba(56, 69, 86, 0.3);
+}
+
+html[data-theme="winter"] .studio-paper-preview {
+  background: rgba(222, 231, 238, 0.55);
+}
+
+html[data-theme="winter"] .studio-paper-fade {
+  background: linear-gradient(to top, #FEFEFE 10%, rgba(254, 254, 254, 0.82) 52%, transparent 100%);
+}
+
+html[data-theme="winter"] .studio-ghost-btn {
+  background-color: rgba(116, 151, 182, 0.34);
+  border-color: #7497B6;
+  color: #FEFEFE;
+}
+
+html[data-theme="winter"] .studio-ghost-btn:hover {
+  background-color: #7497B6;
+  border-color: #B1CCDF;
+}
+
+html[data-theme="winter"] .bg-black\/20 {
+  background-color: rgba(34, 43, 55, 0.58);
+}
+
+html[data-theme="winter"] .focus\:bg-black\/25:focus {
+  background-color: rgba(28, 36, 46, 0.72);
 }
 
 html[data-theme="winter"] .bg-\[\#FFFEFA\]\/70,
 html[data-theme="winter"] .bg-white\/80,
 html[data-theme="winter"] .bg-white\/90,
 html[data-theme="winter"] .bg-white\/70 {
-  background-color: rgba(17, 38, 72, 0.88);
+  background-color: #FEFEFE;
 }
 
 html[data-theme="winter"] .bg-\[\#FFFDF7\]\/30 {
-  background-color: rgba(17, 38, 72, 0.45);
+  background-color: rgba(254, 254, 254, 0.88);
 }
 
-html[data-theme="winter"] .bg-white\/5 {
-  background-color: rgba(186, 230, 253, 0.08);
-}
-
+html[data-theme="winter"] .bg-white\/5,
 html[data-theme="winter"] .bg-white\/10 {
-  background-color: rgba(186, 230, 253, 0.14);
+  background-color: rgba(222, 231, 238, 0.16);
 }
 
+/* Nền bên trong Kho Theme modal & khay cài đặt sidebar dùng Glacier Frost (#DEE7EE) */
+html[data-theme="winter"] .bg-\[\#F6F2EA\] {
+  background-color: #DEE7EE;
+}
+
+/* Nút bật tắt (toggle switch knob) */
+html[data-theme="winter"] button div.bg-white.rounded-sm,
+html[data-theme="winter"] button div.bg-white.rounded-full {
+  background-color: #FEFEFE;
+  border: 1px solid #7497B6;
+}
+
+/* Vùng lồng bên trong thẻ Snow White dùng Glacier Frost (#DEE7EE) */
+html[data-theme="winter"] .bg-\[\#FFFEFA\] .bg-\[\#EFE9DE\],
+html[data-theme="winter"] .bg-\[\#FFFDF7\] .bg-\[\#EFE5D9\]\/60,
 html[data-theme="winter"] .bg-\[\#FBF9F4\],
 html[data-theme="winter"] .bg-\[\#FAF7F2\],
 html[data-theme="winter"] .bg-\[\#FAFAFA\],
 html[data-theme="winter"] .bg-\[\#f8f7f5\],
 html[data-theme="winter"] .bg-\[\#EFEBE9\],
-html[data-theme="winter"] .bg-\[\#F5F2F0\] {
-  background-color: #142C53;
+html[data-theme="winter"] .bg-\[\#F5F2F0\],
+html[data-theme="winter"] .bg-\[\#F3EFE7\]\/75 {
+  background-color: #DEE7EE;
+}
+
+html[data-theme="winter"] .bg-\[\#EFE9DE\]\/75,
+html[data-theme="winter"] .bg-\[\#EFE9DE\]\/80,
+html[data-theme="winter"] .bg-\[\#EFE5D9\]\/60,
+html[data-theme="winter"] .bg-\[\#F3EEE5\]\/50,
+html[data-theme="winter"] .bg-\[\#E3DBD0\]\/80,
+html[data-theme="winter"] .bg-\[\#E5DEC9\]\/65,
+html[data-theme="winter"] .bg-stone-100\/80 {
+  background-color: #DEE7EE;
 }
 
 html[data-theme="winter"] .bg-\[\#FAFAFA\]\/40,
@@ -288,15 +711,17 @@ html[data-theme="winter"] .bg-\[\#EFEBE9\]\/30,
 html[data-theme="winter"] .bg-\[\#EFEBE9\]\/40,
 html[data-theme="winter"] .bg-\[\#EFEBE9\]\/50,
 html[data-theme="winter"] .bg-\[\#EFEBE9\]\/60,
+html[data-theme="winter"] .bg-\[\#EFEBE9\]\/70,
 html[data-theme="winter"] .bg-\[\#F5F5F5\]\/30,
 html[data-theme="winter"] .bg-\[\#F5F5F5\]\/40 {
-  background-color: rgba(20, 44, 83, 0.56);
+  background-color: rgba(222, 231, 238, 0.72);
 }
 
 html[data-theme="winter"] .bg-\[\#DED5C9\],
 html[data-theme="winter"] .bg-\[\#D7CCC8\],
-html[data-theme="winter"] .bg-\[\#D6CCC0\] {
-  background-color: #1D3A69;
+html[data-theme="winter"] .bg-\[\#D6CCC0\],
+html[data-theme="winter"] .bg-stone-200 {
+  background-color: #ABB9C4;
 }
 
 html[data-theme="winter"] .bg-\[\#D7CCC8\]\/30,
@@ -305,135 +730,158 @@ html[data-theme="winter"] .bg-\[\#D7CCC8\]\/50,
 html[data-theme="winter"] .bg-\[\#D7CCC8\]\/60,
 html[data-theme="winter"] .bg-\[\#D7CCC8\]\/70,
 html[data-theme="winter"] .bg-\[\#D7CCC8\]\/80 {
-  background-color: rgba(38, 72, 125, 0.48);
+  background-color: rgba(171, 185, 196, 0.42);
 }
 
+/* Header modal & khung tối dùng #384556 */
 html[data-theme="winter"] .bg-\[\#2B1D18\],
 html[data-theme="winter"] .bg-\[\#4E342E\],
 html[data-theme="winter"] .bg-\[\#1F1410\] {
-  background-color: #091A36;
-}
-
-html[data-theme="winter"] .bg-\[\#1F1410\]\/60,
-html[data-theme="winter"] .bg-\[\#1B110D\]\/55,
-html[data-theme="winter"] .bg-black\/40,
-html[data-theme="winter"] .bg-black\/50 {
-  background-color: rgba(3, 9, 22, 0.76);
+  background-color: #384556;
 }
 
 html[data-theme="winter"] .bg-\[\#3B2821\],
 html[data-theme="winter"] .bg-\[\#3E2723\],
 html[data-theme="winter"] .bg-\[\#4A352D\],
-html[data-theme="winter"] .bg-\[\#5D4037\],
 html[data-theme="winter"] .bg-stone-800,
 html[data-theme="winter"] .bg-stone-900 {
-  background-color: #15315C;
+  background-color: #7497B6;
 }
 
+/* Nút hành động chính: Slate đậm (#384556) chữ Snow White (#FEFEFE) */
+html[data-theme="winter"] button.bg-\[\#2B1D18\],
+html[data-theme="winter"] button.bg-\[\#3E2723\],
+html[data-theme="winter"] button.bg-\[\#4E342E\],
+html[data-theme="winter"] button.bg-stone-800,
+html[data-theme="winter"] button.bg-stone-900 {
+  background: #384556;
+  border-color: #7497B6;
+  color: #FEFEFE;
+}
+
+/* Nút trên Header dùng Steel Blue (#7497B6) viền Powder Ice (#B1CCDF) */
+html[data-theme="winter"] header button.bg-\[\#3E2723\],
+html[data-theme="winter"] header button.bg-\[\#2B1D18\],
+html[data-theme="winter"] header .bg-\[\#5D4037\]\/20,
+html[data-theme="winter"] header .bg-\[\#5D4037\]\/30,
+html[data-theme="winter"] header .bg-\[\#5D4037\]\/40,
+html[data-theme="winter"] header .bg-\[\#5D4037\]\/80 {
+  background: rgba(116, 151, 182, 0.34);
+  border-color: #7497B6;
+  color: #FEFEFE;
+}
+
+html[data-theme="winter"] .bg-\[\#5D4037\],
 html[data-theme="winter"] .bg-\[\#5D4037\]\/20,
 html[data-theme="winter"] .bg-\[\#5D4037\]\/30,
 html[data-theme="winter"] .bg-\[\#5D4037\]\/40,
 html[data-theme="winter"] .bg-\[\#5D4037\]\/50,
 html[data-theme="winter"] .bg-\[\#5D4037\]\/80 {
-  background-color: rgba(24, 54, 100, 0.76);
+  background-color: #7497B6;
+  color: #FEFEFE;
 }
 
 html[data-theme="winter"] .bg-\[\#8F5E24\],
-html[data-theme="winter"] .bg-\[\#8D6E63\] {
-  background-color: #0284C7;
-}
-
+html[data-theme="winter"] .bg-\[\#8D6E63\],
 html[data-theme="winter"] .bg-\[\#2B6B4F\],
-html[data-theme="winter"] .bg-\[\#2E7D32\] {
-  background-color: #0284C7;
-}
-
+html[data-theme="winter"] .bg-\[\#2E7D32\],
 html[data-theme="winter"] .bg-\[\#E64A19\] {
-  background-color: #0284C7;
+  background-color: #7497B6;
 }
 
 html[data-theme="winter"] .bg-\[\#A8988E\],
 html[data-theme="winter"] .bg-\[\#A69386\],
 html[data-theme="winter"] .bg-\[\#A1887F\] {
-  background-color: #466082;
+  background-color: #ABB9C4;
 }
 
+/* Tab & badge nổi bật (Edit/Beta, Đang dùng) dùng #B1CCDF / #7497B6 */
 html[data-theme="winter"] .bg-\[\#F3D598\],
-html[data-theme="winter"] .bg-\[\#FFECB3\] {
-  background-color: #E0F2FE;
+html[data-theme="winter"] .bg-\[\#FFECB3\],
+html[data-theme="winter"] .bg-\[\#FFE082\] {
+  background-color: #B1CCDF;
+  color: #384556;
 }
 
-html[data-theme="winter"] .bg-\[\#FFE082\] {
-  background-color: #BAE6FD;
+html[data-theme="winter"] span.bg-\[\#2B1D18\].text-\[\#F3D598\] {
+  background-color: #384556;
+  color: #FEFEFE;
+}
+
+html[data-theme="winter"] div.bg-\[\#F3EEE5\] > button.bg-\[\#FFFDF7\] {
+  background-color: #FEFEFE;
+  color: #384556;
 }
 
 html[data-theme="winter"] .bg-\[\#F3D598\]\/20,
 html[data-theme="winter"] .bg-\[\#FFECB3\]\/20 {
-  background-color: rgba(186, 230, 253, 0.22);
+  background-color: rgba(177, 204, 223, 0.38);
 }
 
 html[data-theme="winter"] .bg-\[\#F3D598\]\/45,
 html[data-theme="winter"] .bg-\[\#F3D598\]\/50,
 html[data-theme="winter"] .bg-\[\#F3D598\]\/70 {
-  background-color: rgba(56, 189, 248, 0.28);
+  background-color: rgba(177, 204, 223, 0.52);
 }
 
 html[data-theme="winter"] .bg-\[\#fffbeb\],
 html[data-theme="winter"] .bg-\[\#FFF8E1\],
 html[data-theme="winter"] .bg-\[\#FFF9C4\],
 html[data-theme="winter"] .bg-\[\#FFB300\] {
-  background-color: #163766;
+  background-color: #DEE7EE;
+}
+
+html[data-theme="winter"] .bg-\[\#1F1410\]\/60,
+html[data-theme="winter"] .bg-\[\#1B110D\]\/55,
+html[data-theme="winter"] .bg-black\/40,
+html[data-theme="winter"] .bg-black\/50 {
+  background-color: rgba(56, 69, 86, 0.56);
 }
 
 html[data-theme="winter"] .bg-gray-600\/40 {
-  background-color: rgba(100, 116, 139, 0.38);
-}
-
-/* Nút bấm chính mang sắc xanh băng phát sáng nhẹ */
-html[data-theme="winter"] button.bg-\[\#2B1D18\],
-html[data-theme="winter"] button.bg-\[\#3E2723\],
-html[data-theme="winter"] button.bg-\[\#4E342E\] {
-  background: linear-gradient(180deg, #1E64BE 0%, #154A8F 100%);
-  border-color: rgba(186, 230, 253, 0.4);
-  box-shadow: 0 4px 14px -4px rgba(56, 189, 248, 0.35), inset 0 1px 0 rgba(224, 242, 254, 0.22);
+  background-color: rgba(116, 151, 182, 0.45);
 }
 
 /* Gradients */
 html[data-theme="winter"] .from-\[\#FFFDF7\] {
-  --tw-gradient-from: #102344;
+  --tw-gradient-from: #FEFEFE;
 }
 html[data-theme="winter"] .from-\[\#8F5E24\] {
-  --tw-gradient-from: #38BDF8;
+  --tw-gradient-from: #7497B6;
 }
 html[data-theme="winter"] .via-\[\#E5BE78\] {
-  --tw-gradient-via: #E0F2FE;
+  --tw-gradient-via: #B1CCDF;
 }
 html[data-theme="winter"] .to-\[\#2B1D18\] {
-  --tw-gradient-to: #1D4ED8;
+  --tw-gradient-to: #384556;
 }
 
-/* --- CHỮ (TRẮNG TUYẾT & XANH BĂNG ĐỘ TƯƠNG PHẢN CAO) --- */
+/* --- MÀU CHỮ RÕ NÉT TRÊN NỀN SÁNG (#FEFEFE / #DEE7EE / #B1CCDF) --- */
 html[data-theme="winter"] .text-\[\#2B1D18\],
 html[data-theme="winter"] .text-\[\#3E2723\],
 html[data-theme="winter"] .text-black,
 html[data-theme="winter"] .text-stone-800,
 html[data-theme="winter"] .text-stone-700,
 html[data-theme="winter"] .text-gray-700 {
-  color: #F4F9FF;
+  color: #384556;
 }
 
 html[data-theme="winter"] .text-white {
-  color: #FFFFFF;
+  color: #FEFEFE;
 }
 
-html[data-theme="winter"] .text-\[\#5C4338\],
 html[data-theme="winter"] .text-\[\#4E342E\],
 html[data-theme="winter"] .text-\[\#4A332B\],
 html[data-theme="winter"] .text-\[\#4A352D\],
+html[data-theme="winter"] .text-\[\#5C4338\],
 html[data-theme="winter"] .text-\[\#5D4037\],
-html[data-theme="winter"] .text-stone-600,
-html[data-theme="winter"] .text-stone-100 {
-  color: #D8EAFE;
+html[data-theme="winter"] .text-stone-600 {
+  color: rgba(56, 69, 86, 0.86);
+}
+
+html[data-theme="winter"] .text-\[\#8F5E24\],
+html[data-theme="winter"] .text-\[\#E64A19\] {
+  color: #384556;
 }
 
 html[data-theme="winter"] .text-\[\#7C655A\],
@@ -441,36 +889,38 @@ html[data-theme="winter"] .text-\[\#795548\],
 html[data-theme="winter"] .text-\[\#6D4C41\],
 html[data-theme="winter"] .text-\[\#8E766B\],
 html[data-theme="winter"] .text-stone-500,
-html[data-theme="winter"] .text-gray-500,
-html[data-theme="winter"] .text-gray-300 {
-  color: #A4C5EA;
+html[data-theme="winter"] .text-gray-500 {
+  color: rgba(56, 69, 86, 0.72);
 }
 
 html[data-theme="winter"] .text-\[\#9C8A80\],
 html[data-theme="winter"] .text-\[\#8D6E63\],
 html[data-theme="winter"] .text-\[\#A1887F\],
 html[data-theme="winter"] .text-stone-400 {
-  color: #84ABD6;
+  color: rgba(56, 69, 86, 0.64);
 }
 
 html[data-theme="winter"] .text-\[\#B5A89F\],
 html[data-theme="winter"] .text-\[\#BCAAA4\],
 html[data-theme="winter"] .placeholder\:text-\[\#B5A89F\]::placeholder,
-html[data-theme="winter"] .placeholder\:text-\[\#BCAAA4\]::placeholder {
-  color: #6B90BA;
+html[data-theme="winter"] .placeholder\:text-\[\#BCAAA4\]::placeholder,
+html[data-theme="winter"] .placeholder\:text-\[\#BCAAA4\]\/80::placeholder {
+  color: rgba(56, 69, 86, 0.5);
 }
 
 html[data-theme="winter"] .text-\[\#F3D598\],
 html[data-theme="winter"] .text-\[\#FFECB3\],
 html[data-theme="winter"] .text-\[\#FBF6EC\],
 html[data-theme="winter"] .text-\[\#F5EAD7\],
-html[data-theme="winter"] .text-\[\#F5E6D3\] {
-  color: #E0F2FE;
+html[data-theme="winter"] .text-\[\#F5E6D3\],
+html[data-theme="winter"] .text-stone-100,
+html[data-theme="winter"] .text-\[\#FFFDF7\] {
+  color: #FEFEFE;
 }
 
 html[data-theme="winter"] .text-\[\#F3D598\]\/90,
 html[data-theme="winter"] .text-\[\#FFECB3\]\/90 {
-  color: rgba(224, 242, 254, 0.94);
+  color: rgba(254, 254, 254, 0.92);
 }
 
 html[data-theme="winter"] .text-\[\#C8BCB3\],
@@ -478,41 +928,45 @@ html[data-theme="winter"] .text-\[\#C8BCB0\],
 html[data-theme="winter"] .text-\[\#D7CCC8\],
 html[data-theme="winter"] .text-\[\#D8CBB9\],
 html[data-theme="winter"] .text-\[\#E5DBD2\],
-html[data-theme="winter"] .text-\[\#E6D9C7\] {
-  color: #C7E0FA;
+html[data-theme="winter"] .text-\[\#E6D9C7\],
+html[data-theme="winter"] .text-gray-300 {
+  color: #DEE7EE;
 }
 
 html[data-theme="winter"] .text-\[\#E6D9C7\]\/80 {
-  color: rgba(199, 224, 250, 0.88);
-}
-
-html[data-theme="winter"] .text-\[\#FFFDF7\] {
-  color: #FFFFFF;
-}
-
-html[data-theme="winter"] .text-\[\#8F5E24\] {
-  color: #7DD3FC;
+  color: rgba(222, 231, 238, 0.85);
 }
 
 html[data-theme="winter"] .text-\[\#2B6B4F\],
+html[data-theme="winter"] .text-\[\#2E7D32\],
+html[data-theme="winter"] .text-\[\#1B5E20\] {
+  color: #384556;
+}
 html[data-theme="winter"] .text-\[\#C8E6C9\] {
-  color: #7DD3FC;
+  color: #FEFEFE;
 }
 
 html[data-theme="winter"] .text-\[\#2B6B4F\]\/80 {
-  color: rgba(125, 211, 252, 0.9);
+  color: rgba(56, 69, 86, 0.82);
 }
 
 html[data-theme="winter"] .text-\[\#3E2723\]\/70 {
-  color: rgba(244, 249, 255, 0.84);
+  color: rgba(56, 69, 86, 0.78);
 }
 
 html[data-theme="winter"] .text-\[\#A1887F\]\/40,
 html[data-theme="winter"] .text-\[\#A1887F\]\/60 {
-  color: rgba(132, 171, 214, 0.72);
+  color: rgba(116, 151, 182, 0.65);
 }
 
-/* Bảo vệ tương phản chữ trên nền trắng tuyết (#F3D598 / #FFECB3 / #FFE082) */
+/* Chữ trực tiếp trên header modal Slate đậm */
+html[data-theme="winter"] .bg-\[\#2B1D18\] h2,
+html[data-theme="winter"] .bg-\[\#2B1D18\] p,
+html[data-theme="winter"] .bg-\[\#2B1D18\] .text-\[\#F3D598\] {
+  color: #FEFEFE;
+}
+
+/* Bảo vệ tương phản chữ trên pill #B1CCDF */
 html[data-theme="winter"] .bg-\[\#F3D598\],
 html[data-theme="winter"] .bg-\[\#F3D598\] .text-\[\#2B1D18\],
 html[data-theme="winter"] .bg-\[\#F3D598\] .text-\[\#3E2723\],
@@ -523,7 +977,19 @@ html[data-theme="winter"] .bg-\[\#FFECB3\] .text-\[\#3E2723\],
 html[data-theme="winter"] .bg-\[\#FFE082\],
 html[data-theme="winter"] .bg-\[\#FFE082\].text-\[\#3E2723\],
 html[data-theme="winter"] .bg-\[\#FFE082\] .text-\[\#3E2723\] {
-  color: #071224;
+  color: #384556;
+}
+
+/* Nút bấm chính giữ chữ #FEFEFE */
+html[data-theme="winter"] button.bg-\[\#2B1D18\],
+html[data-theme="winter"] button.bg-\[\#3E2723\],
+html[data-theme="winter"] button.bg-\[\#4E342E\],
+html[data-theme="winter"] button.bg-stone-800,
+html[data-theme="winter"] button.bg-stone-900,
+html[data-theme="winter"] button.bg-\[\#2B1D18\] span,
+html[data-theme="winter"] button.bg-\[\#3E2723\] span,
+html[data-theme="winter"] button.bg-\[\#4E342E\] span {
+  color: #FEFEFE;
 }
 
 /* --- HOVER / FOCUS / DISABLED --- */
@@ -531,27 +997,24 @@ html[data-theme="winter"] .hover\:bg-white:hover,
 html[data-theme="winter"] .hover\:bg-\[\#FFFEFA\]:hover,
 html[data-theme="winter"] .hover\:bg-\[\#FFFDF7\]:hover,
 html[data-theme="winter"] .hover\:bg-\[\#FBF9F4\]:hover,
-html[data-theme="winter"] .hover\:bg-\[\#F6F2EA\]:hover,
-html[data-theme="winter"] .hover\:bg-\[\#F3EEE5\]:hover,
+html[data-theme="winter"] .hover\:bg-white\/60:hover {
+  background-color: #DEE7EE;
+}
+
+html[data-theme="winter"] .hover\:bg-white\/10:hover,
+html[data-theme="winter"] .hover\:bg-white\/15:hover,
+html[data-theme="winter"] .hover\:bg-white\/20:hover {
+  background-color: rgba(177, 204, 223, 0.28);
+}
+
 html[data-theme="winter"] .hover\:bg-\[\#EFE9DE\]:hover,
 html[data-theme="winter"] .hover\:bg-\[\#EFE9DE\]\/60:hover,
 html[data-theme="winter"] .hover\:bg-\[\#EFE9DE\]\/85:hover,
 html[data-theme="winter"] .hover\:bg-\[\#EFE5D9\]:hover,
 html[data-theme="winter"] .hover\:bg-\[\#EFEBE9\]:hover,
-html[data-theme="winter"] .hover\:bg-\[\#F5F5F5\]\/40:hover,
-html[data-theme="winter"] .hover\:bg-white\/60:hover {
-  background-color: #1B3866;
-}
-
-html[data-theme="winter"] .hover\:bg-white\/10:hover {
-  background-color: rgba(186, 230, 253, 0.18);
-}
-
-html[data-theme="winter"] .hover\:bg-white\/15:hover,
-html[data-theme="winter"] .hover\:bg-white\/20:hover {
-  background-color: rgba(186, 230, 253, 0.26);
-}
-
+html[data-theme="winter"] .hover\:bg-\[\#F3EEE5\]:hover,
+html[data-theme="winter"] .hover\:bg-\[\#F6F2EA\]:hover,
+html[data-theme="winter"] .hover\:bg-\[\#F7F1E6\]:hover,
 html[data-theme="winter"] .hover\:bg-\[\#E3DBD0\]:hover,
 html[data-theme="winter"] .hover\:bg-\[\#E3DBD0\]\/60:hover,
 html[data-theme="winter"] .hover\:bg-\[\#DED5C9\]:hover,
@@ -559,73 +1022,84 @@ html[data-theme="winter"] .hover\:bg-\[\#D7CCC8\]:hover,
 html[data-theme="winter"] .hover\:bg-\[\#D7CCC8\]\/30:hover,
 html[data-theme="winter"] .hover\:bg-\[\#D0C5B6\]:hover,
 html[data-theme="winter"] .hover\:bg-\[\#E9E1D4\]:hover,
-html[data-theme="winter"] .hover\:bg-\[\#F7F1E6\]:hover,
 html[data-theme="winter"] .hover\:bg-\[\#F5E6D3\]:hover,
 html[data-theme="winter"] .hover\:bg-\[\#F5E6D3\]\/40:hover,
 html[data-theme="winter"] .hover\:bg-\[\#F5E6D3\]\/50:hover,
+html[data-theme="winter"] .hover\:bg-\[\#F5F5F5\]\/40:hover,
 html[data-theme="winter"] .hover\:bg-stone-200:hover {
-  background-color: #21457B;
-}
-
-html[data-theme="winter"] .hover\:bg-\[\#3B2821\]:hover,
-html[data-theme="winter"] .hover\:bg-\[\#2B1D18\]:hover,
-html[data-theme="winter"] .hover\:bg-\[\#5D4037\]:hover,
-html[data-theme="winter"] .hover\:bg-\[\#5C4338\]:hover,
-html[data-theme="winter"] .hover\:bg-\[\#4E342E\]:hover,
-html[data-theme="winter"] .hover\:bg-\[\#3E2723\]:hover,
-html[data-theme="winter"] .hover\:bg-stone-700:hover,
-html[data-theme="winter"] .hover\:bg-stone-800:hover {
-  background: linear-gradient(180deg, #2573D4 0%, #1B58A8 100%);
-}
-
-html[data-theme="winter"] .hover\:bg-\[\#8F5E24\]:hover {
-  background-color: #0EA5E9;
-}
-
-html[data-theme="winter"] .hover\:bg-\[\#EACA82\]:hover,
-html[data-theme="winter"] .hover\:bg-\[\#FFE082\]:hover {
-  background-color: #BAE6FD;
-  color: #071224;
-}
-
-html[data-theme="winter"] .hover\:bg-\[\#F3D598\]\/70:hover {
-  background-color: rgba(56, 189, 248, 0.42);
+  background-color: #B1CCDF;
 }
 
 html[data-theme="winter"] .focus\:bg-white:focus,
 html[data-theme="winter"] .focus\:bg-\[\#FFFEFA\]:focus {
-  background-color: #16305A;
+  background-color: #FEFEFE;
 }
 
-html[data-theme="winter"] .hover\:text-white:hover,
+html[data-theme="winter"] button.bg-\[\#2B1D18\]:hover,
+html[data-theme="winter"] button.bg-\[\#3E2723\]:hover,
+html[data-theme="winter"] button.bg-\[\#4E342E\]:hover,
+html[data-theme="winter"] button.bg-stone-800:hover,
+html[data-theme="winter"] button.bg-stone-900:hover {
+  background: #46576B;
+  color: #FEFEFE;
+}
+
+html[data-theme="winter"] header button.bg-\[\#3E2723\]:hover,
+html[data-theme="winter"] header button.bg-\[\#2B1D18\]:hover,
+html[data-theme="winter"] .hover\:bg-\[\#5D4037\]:hover,
+html[data-theme="winter"] .hover\:bg-\[\#5C4338\]:hover,
+html[data-theme="winter"] .hover\:bg-\[\#4E342E\]:hover,
+html[data-theme="winter"] .hover\:bg-stone-700:hover,
+html[data-theme="winter"] .hover\:bg-stone-800:hover,
+html[data-theme="winter"] .hover\:bg-\[\#3B2821\]:hover,
+html[data-theme="winter"] .hover\:bg-\[\#2B1D18\]:hover,
+html[data-theme="winter"] .hover\:bg-\[\#3E2723\]:hover,
+html[data-theme="winter"] .hover\:bg-\[\#8F5E24\]:hover {
+  background: #7497B6;
+  background-color: #7497B6;
+  color: #FEFEFE;
+}
+
+html[data-theme="winter"] .hover\:bg-\[\#EACA82\]:hover,
+html[data-theme="winter"] .hover\:bg-\[\#FFE082\]:hover,
+html[data-theme="winter"] .hover\:bg-\[\#F3D598\]\/70:hover {
+  background-color: #DEE7EE;
+  color: #384556;
+}
+
 html[data-theme="winter"] .hover\:text-\[\#2B1D18\]:hover,
 html[data-theme="winter"] .hover\:text-\[\#3E2723\]:hover,
 html[data-theme="winter"] .hover\:text-\[\#5D4037\]:hover,
-html[data-theme="winter"] .hover\:text-\[\#FBF6EC\]:hover,
-html[data-theme="winter"] .hover\:text-\[\#F3D598\]:hover,
-html[data-theme="winter"] .hover\:text-\[\#FFECB3\]:hover,
 html[data-theme="winter"] .hover\:text-stone-600:hover {
-  color: #FFFFFF;
+  color: #384556;
 }
 
 html[data-theme="winter"] .hover\:text-\[\#BF360C\]:hover {
-  color: #7DD3FC;
+  color: #384556;
+}
+
+html[data-theme="winter"] .hover\:text-white:hover,
+html[data-theme="winter"] .hover\:text-\[\#FBF6EC\]:hover,
+html[data-theme="winter"] .hover\:text-\[\#F3D598\]:hover,
+html[data-theme="winter"] .hover\:text-\[\#FFECB3\]:hover {
+  color: #FEFEFE;
 }
 
 html[data-theme="winter"] button:disabled.disabled\:bg-\[\#A1887F\],
 html[data-theme="winter"] button:disabled.disabled\:bg-\[\#A8988E\],
 html[data-theme="winter"] button:disabled.disabled\:bg-\[\#D6CCC0\] {
-  background: #3B5270;
-  background-color: #3B5270;
-  border-color: rgba(148, 197, 248, 0.2);
+  background: #ABB9C4;
+  background-color: #ABB9C4;
+  border-color: rgba(56, 69, 86, 0.22);
+  color: rgba(56, 69, 86, 0.52);
   box-shadow: none;
 }
 
 html[data-theme="winter"] button:disabled.disabled\:text-white {
-  color: #93B0D4;
+  color: rgba(56, 69, 86, 0.52);
 }
 
-/* --- VIỀN, BÓNG ĐỔ & FOCUS RING --- */
+/* --- VIỀN, BÓNG ĐỔ & FOCUS RING (#ABB9C4 / #7497B6) --- */
 html[data-theme="winter"] .border-\[\#DED5C9\],
 html[data-theme="winter"] .border-\[\#DED5C9\]\/70,
 html[data-theme="winter"] .border-\[\#DFD5C8\],
@@ -634,24 +1108,28 @@ html[data-theme="winter"] .border-\[\#E6DDD1\],
 html[data-theme="winter"] .border-\[\#ECE4D9\],
 html[data-theme="winter"] .border-\[\#D7CCC8\],
 html[data-theme="winter"] .border-\[\#D7CCC8\]\/60,
+html[data-theme="winter"] .border-\[\#D7CCC8\]\/80,
 html[data-theme="winter"] .border-stone-200,
 html[data-theme="winter"] .border-stone-300,
 html[data-theme="winter"] .border-gray-300,
 html[data-theme="winter"] .hover\:border-\[\#DED5C9\]:hover {
-  border-color: rgba(148, 197, 248, 0.24);
+  border-color: #ABB9C4;
 }
 
+html[data-theme="winter"] .border-white\/10,
 html[data-theme="winter"] .border-white\/15,
-html[data-theme="winter"] .border-white\/20 {
-  border-color: rgba(186, 230, 253, 0.26);
+html[data-theme="winter"] .border-white\/20,
+html[data-theme="winter"] .border-black\/15 {
+  border-color: rgba(116, 151, 182, 0.45);
 }
 
 html[data-theme="winter"] .border-\[\#EFE9DE\],
 html[data-theme="winter"] .border-\[\#EFEBE9\],
+html[data-theme="winter"] .border-\[\#EFEBE9\]\/80,
 html[data-theme="winter"] .border-stone-100,
 html[data-theme="winter"] .divide-\[\#EFE9DE\] > :not(:last-child),
 html[data-theme="winter"] .divide-\[\#EFEBE9\] > :not(:last-child) {
-  border-color: rgba(148, 197, 248, 0.14);
+  border-color: #DEE7EE;
 }
 
 html[data-theme="winter"] .border-\[\#2B1D18\],
@@ -662,7 +1140,7 @@ html[data-theme="winter"] .border-\[\#4D372F\],
 html[data-theme="winter"] .border-\[\#4E342E\],
 html[data-theme="winter"] .border-\[\#5A4238\],
 html[data-theme="winter"] .border-\[\#5D4037\] {
-  border-color: rgba(125, 211, 252, 0.3);
+  border-color: #7497B6;
 }
 
 html[data-theme="winter"] .border-\[\#8F5E24\],
@@ -674,16 +1152,20 @@ html[data-theme="winter"] .hover\:border-\[\#8F5E24\]\/60:hover,
 html[data-theme="winter"] .hover\:border-\[\#8D6E63\]:hover,
 html[data-theme="winter"] .focus\:border-\[\#8F5E24\]:focus,
 html[data-theme="winter"] .focus\:border-\[\#4E342E\]:focus,
-html[data-theme="winter"] .focus\:border-\[\#FFECB3\]\/60:focus,
 html[data-theme="winter"] .focus-within\:border-\[\#8D6E63\]\/50:focus-within {
-  border-color: rgba(125, 211, 252, 0.62);
+  border-color: #7497B6;
+}
+
+html[data-theme="winter"] .focus\:border-\[\#FFECB3\]\/50:focus,
+html[data-theme="winter"] .focus\:border-\[\#FFECB3\]\/60:focus {
+  border-color: #B1CCDF;
 }
 
 html[data-theme="winter"] .border-\[\#8F5E24\]\/30,
 html[data-theme="winter"] .border-\[\#8F5E24\]\/35,
 html[data-theme="winter"] .border-\[\#8F5E24\]\/50,
 html[data-theme="winter"] .border-\[\#8F5E24\]\/60 {
-  border-color: rgba(125, 211, 252, 0.42);
+  border-color: #7497B6;
 }
 
 html[data-theme="winter"] .border-\[\#EACA82\],
@@ -694,7 +1176,7 @@ html[data-theme="winter"] .border-\[\#FFECB3\]\/20,
 html[data-theme="winter"] .border-\[\#FFECB3\]\/25,
 html[data-theme="winter"] .border-\[\#FFECB3\]\/30,
 html[data-theme="winter"] .border-\[\#FFECB3\]\/40 {
-  border-color: rgba(186, 230, 253, 0.38);
+  border-color: #7497B6;
 }
 
 html[data-theme="winter"] .ring-\[\#8F5E24\]\/25,
@@ -704,30 +1186,27 @@ html[data-theme="winter"] .ring-\[\#8F5E24\]\/50,
 html[data-theme="winter"] .focus\:ring-\[\#8F5E24\]:focus,
 html[data-theme="winter"] .focus\:ring-\[\#8D6E63\]:focus,
 html[data-theme="winter"] .focus-within\:ring-\[\#8D6E63\]\/20:focus-within {
-  --tw-ring-color: rgba(56, 189, 248, 0.45);
+  --tw-ring-color: rgba(116, 151, 182, 0.45);
 }
 
 html[data-theme="winter"] .shadow-\[0_24px_60px_-15px_rgba\(27\,17\,13\,0\.45\)\],
 html[data-theme="winter"] .shadow-\[0_24px_60px_-20px_rgba\(43\,29\,24\,0\.18\)\] {
-  box-shadow: 0 24px 60px -15px rgba(2, 8, 24, 0.78), 0 0 0 1px rgba(125, 211, 252, 0.2);
+  box-shadow: 0 24px 60px -15px rgba(56, 69, 86, 0.34);
 }
 
 html[data-theme="winter"] .shadow-\[0_14px_34px_rgba\(43\,29\,24\,0\.22\)\],
 html[data-theme="winter"] .shadow-\[0_14px_40px_rgba\(43\,29\,24\,0\.22\)\],
-html[data-theme="winter"] .shadow-\[0_14px_34px_rgba\(43\,29\,24\,0\.2\)\] {
-  box-shadow: 0 14px 36px rgba(2, 8, 24, 0.68), 0 0 0 1px rgba(125, 211, 252, 0.22);
-}
-
+html[data-theme="winter"] .shadow-\[0_14px_34px_rgba\(43\,29\,24\,0\.2\)\],
 html[data-theme="winter"] .shadow-\[0_8px_28px_-12px_rgba\(43\,29\,24\,0\.12\)\],
 html[data-theme="winter"] .shadow-\[0_4px_20px_-10px_rgba\(43\,29\,24\,0\.1\)\] {
-  box-shadow: 0 10px 30px -10px rgba(2, 8, 24, 0.65), inset 0 1px 0 rgba(224, 242, 254, 0.14);
+  box-shadow: 0 10px 26px -10px rgba(56, 69, 86, 0.24);
 }
 
 html[data-theme="winter"] .accent-\[\#2B1D18\] {
-  accent-color: #38BDF8;
+  accent-color: #384556;
 }
 
-/* --- MÀU TRẠNG THÁI & PHÂN LOẠI TRONG NỀN ĐÊM ĐÔNG --- */
+/* --- MÀU TRẠNG THÁI & PHÂN LOẠI TRÊN NỀN SÁNG MÙA ĐÔNG --- */
 html[data-theme="winter"] .bg-amber-50,
 html[data-theme="winter"] .bg-amber-50\/50,
 html[data-theme="winter"] .bg-amber-50\/70,
@@ -736,52 +1215,52 @@ html[data-theme="winter"] .bg-amber-100,
 html[data-theme="winter"] .bg-amber-100\/70,
 html[data-theme="winter"] .bg-amber-100\/80,
 html[data-theme="winter"] .bg-amber-200 {
-  background-color: rgba(56, 189, 248, 0.2);
+  background-color: rgba(177, 204, 223, 0.45);
 }
 html[data-theme="winter"] .hover\:bg-amber-50:hover,
 html[data-theme="winter"] .hover\:bg-amber-100:hover,
 html[data-theme="winter"] .hover\:bg-amber-100\/70:hover,
 html[data-theme="winter"] .hover\:bg-amber-200\/80:hover {
-  background-color: rgba(56, 189, 248, 0.3);
+  background-color: rgba(177, 204, 223, 0.68);
 }
 html[data-theme="winter"] .bg-amber-700 {
-  background-color: #0284C7;
+  background-color: #7497B6;
+  color: #FEFEFE;
 }
 html[data-theme="winter"] .hover\:bg-amber-800:hover {
-  background-color: #0369A1;
+  background-color: #384556;
 }
 html[data-theme="winter"] .text-amber-600,
 html[data-theme="winter"] .text-amber-700,
 html[data-theme="winter"] .text-amber-800,
 html[data-theme="winter"] .text-amber-900,
 html[data-theme="winter"] .text-amber-950 {
-  color: #BAE6FD;
+  color: #384556;
 }
 html[data-theme="winter"] .border-amber-200,
 html[data-theme="winter"] .border-amber-200\/80,
 html[data-theme="winter"] .border-amber-200\/90,
 html[data-theme="winter"] .border-amber-300 {
-  border-color: rgba(125, 211, 252, 0.44);
+  border-color: #7497B6;
 }
 html[data-theme="winter"] .ring-amber-400 {
-  --tw-ring-color: rgba(125, 211, 252, 0.78);
+  --tw-ring-color: #7497B6;
 }
 
 html[data-theme="winter"] .bg-red-50,
 html[data-theme="winter"] .bg-red-50\/20,
 html[data-theme="winter"] .bg-red-50\/70,
 html[data-theme="winter"] .bg-red-100 {
-  background-color: rgba(239, 68, 68, 0.18);
+  background-color: rgba(171, 185, 196, 0.28);
 }
-html[data-theme="winter"] .bg-red-600 {
-  background-color: #DC2626;
+html[data-theme="winter"] .bg-red-600,
+html[data-theme="winter"] .bg-red-700 {
+  background-color: #384556;
+  color: #FEFEFE;
 }
-html[data-theme="winter"] .bg-red-700,
-html[data-theme="winter"] .hover\:bg-red-700:hover {
-  background-color: #B91C1C;
-}
+html[data-theme="winter"] .hover\:bg-red-700:hover,
 html[data-theme="winter"] .hover\:bg-red-800:hover {
-  background-color: #991B1B;
+  background-color: #2A3442;
 }
 html[data-theme="winter"] .text-red-400,
 html[data-theme="winter"] .text-red-500,
@@ -789,65 +1268,72 @@ html[data-theme="winter"] .text-red-600,
 html[data-theme="winter"] .text-red-700,
 html[data-theme="winter"] .text-red-800,
 html[data-theme="winter"] .text-red-900,
-html[data-theme="winter"] .text-\[\#D32F2F\] {
-  color: #FCA5A5;
+html[data-theme="winter"] .text-\[\#D32F2F\],
+html[data-theme="winter"] .text-\[\#C62828\] {
+  color: #384556;
 }
 html[data-theme="winter"] .hover\:text-red-600:hover,
 html[data-theme="winter"] .hover\:text-red-700:hover,
 html[data-theme="winter"] .hover\:text-red-800:hover,
 html[data-theme="winter"] .hover\:text-red-900:hover,
 html[data-theme="winter"] .hover\:text-\[\#D32F2F\]:hover {
-  color: #FECACA;
+  color: #384556;
 }
 html[data-theme="winter"] .border-red-200,
 html[data-theme="winter"] .hover\:border-red-200:hover {
-  border-color: rgba(248, 113, 113, 0.38);
+  border-color: #ABB9C4;
 }
 html[data-theme="winter"] .border-red-500,
 html[data-theme="winter"] .focus\:border-red-500:focus {
-  border-color: #F87171;
+  border-color: #7497B6;
 }
 html[data-theme="winter"] .focus\:ring-red-500:focus {
-  --tw-ring-color: rgba(248, 113, 113, 0.5);
+  --tw-ring-color: rgba(116, 151, 182, 0.45);
 }
 html[data-theme="winter"] .hover\:bg-red-50:hover,
 html[data-theme="winter"] .hover\:bg-red-100:hover,
 html[data-theme="winter"] .hover\:bg-\[\#FFEBEE\]:hover {
-  background-color: rgba(239, 68, 68, 0.28);
+  background-color: rgba(177, 204, 223, 0.42);
 }
 
 html[data-theme="winter"] .bg-emerald-50,
 html[data-theme="winter"] .bg-emerald-50\/75,
 html[data-theme="winter"] .bg-emerald-100,
 html[data-theme="winter"] .bg-emerald-200\/70,
-html[data-theme="winter"] .bg-emerald-950\/60,
 html[data-theme="winter"] .bg-green-50,
 html[data-theme="winter"] .bg-green-100 {
-  background-color: rgba(56, 189, 248, 0.18);
+  background-color: #DEE7EE;
+}
+html[data-theme="winter"] .bg-emerald-950\/60 {
+  background-color: #384556;
+  color: #FEFEFE;
 }
 html[data-theme="winter"] .bg-emerald-600,
+html[data-theme="winter"] .bg-emerald-700,
 html[data-theme="winter"] .bg-green-500 {
-  background-color: #0284C7;
-}
-html[data-theme="winter"] .bg-emerald-700 {
-  background-color: #0369A1;
+  background-color: #7497B6;
+  color: #FEFEFE;
 }
 html[data-theme="winter"] .hover\:bg-emerald-800:hover {
-  background-color: #075985;
+  background-color: #384556;
 }
-html[data-theme="winter"] .text-emerald-300,
+html[data-theme="winter"] .text-emerald-300 {
+  color: #FEFEFE;
+}
 html[data-theme="winter"] .text-emerald-600,
 html[data-theme="winter"] .text-emerald-700,
 html[data-theme="winter"] .text-emerald-800,
 html[data-theme="winter"] .text-emerald-950,
 html[data-theme="winter"] .text-green-600,
 html[data-theme="winter"] .text-green-700,
-html[data-theme="winter"] .text-green-800 {
-  color: #7DD3FC;
+html[data-theme="winter"] .text-green-800,
+html[data-theme="winter"] .text-\[\#2E7D32\],
+html[data-theme="winter"] .text-\[\#1B5E20\] {
+  color: #384556;
 }
 html[data-theme="winter"] .hover\:text-emerald-900:hover,
 html[data-theme="winter"] .hover\:text-emerald-950:hover {
-  color: #E0F2FE;
+  color: #384556;
 }
 html[data-theme="winter"] .border-emerald-200,
 html[data-theme="winter"] .border-emerald-200\/80,
@@ -855,40 +1341,43 @@ html[data-theme="winter"] .border-emerald-300,
 html[data-theme="winter"] .border-emerald-500\/40,
 html[data-theme="winter"] .border-\[\#43A047\],
 html[data-theme="winter"] .border-green-200 {
-  border-color: rgba(125, 211, 252, 0.44);
+  border-color: #7497B6;
 }
 html[data-theme="winter"] .fill-emerald-100 {
-  fill: rgba(56, 189, 248, 0.25);
+  fill: #B1CCDF;
 }
 html[data-theme="winter"] .hover\:bg-emerald-50:hover,
 html[data-theme="winter"] .hover\:bg-emerald-100:hover,
 html[data-theme="winter"] .hover\:bg-emerald-100\/60:hover,
-html[data-theme="winter"] .hover\:bg-emerald-900\/70:hover,
 html[data-theme="winter"] .hover\:bg-green-50:hover {
-  background-color: rgba(56, 189, 248, 0.28);
+  background-color: #B1CCDF;
+}
+html[data-theme="winter"] .hover\:bg-emerald-900\/70:hover {
+  background-color: #7497B6;
 }
 
 html[data-theme="winter"] .bg-blue-50,
 html[data-theme="winter"] .bg-blue-50\/50,
 html[data-theme="winter"] .bg-blue-100,
 html[data-theme="winter"] .bg-sky-50 {
-  background-color: rgba(59, 130, 246, 0.18);
+  background-color: #DEE7EE;
 }
 html[data-theme="winter"] .hover\:bg-blue-50:hover,
 html[data-theme="winter"] .hover\:bg-blue-200:hover {
-  background-color: rgba(59, 130, 246, 0.28);
+  background-color: #B1CCDF;
 }
 html[data-theme="winter"] .text-blue-600,
 html[data-theme="winter"] .text-blue-700,
 html[data-theme="winter"] .text-blue-800,
-html[data-theme="winter"] .text-sky-800 {
-  color: #93C5FD;
+html[data-theme="winter"] .text-sky-800,
+html[data-theme="winter"] .text-\[\#1565C0\] {
+  color: #384556;
 }
 html[data-theme="winter"] .border-blue-100,
 html[data-theme="winter"] .border-blue-200,
 html[data-theme="winter"] .border-blue-300,
 html[data-theme="winter"] .border-sky-200 {
-  border-color: rgba(96, 165, 250, 0.38);
+  border-color: #7497B6;
 }
 
 html[data-theme="winter"] .bg-stone-50,
@@ -897,119 +1386,282 @@ html[data-theme="winter"] .bg-stone-100\/80,
 html[data-theme="winter"] .bg-stone-200,
 html[data-theme="winter"] .bg-gray-100,
 html[data-theme="winter"] .bg-gray-50\/60 {
-  background-color: rgba(148, 197, 248, 0.14);
+  background-color: #DEE7EE;
 }
 html[data-theme="winter"] .bg-purple-50,
 html[data-theme="winter"] .bg-purple-100 {
-  background-color: rgba(168, 85, 247, 0.2);
+  background-color: rgba(177, 204, 223, 0.45);
 }
 html[data-theme="winter"] .bg-indigo-100 {
-  background-color: rgba(99, 102, 241, 0.2);
+  background-color: #DEE7EE;
 }
 html[data-theme="winter"] .bg-teal-100 {
-  background-color: rgba(56, 189, 248, 0.2);
+  background-color: rgba(177, 204, 223, 0.5);
 }
 html[data-theme="winter"] .bg-orange-100 {
-  background-color: rgba(249, 115, 22, 0.2);
+  background-color: rgba(171, 185, 196, 0.4);
 }
-html[data-theme="winter"] .bg-rose-100,
+html[data-theme="winter"] .bg-rose-100 {
+  background-color: rgba(177, 204, 223, 0.42);
+}
 html[data-theme="winter"] .bg-rose-950\/60 {
-  background-color: rgba(244, 63, 94, 0.2);
+  background-color: #384556;
+  color: #FEFEFE;
 }
 html[data-theme="winter"] .hover\:bg-rose-900\/70:hover {
-  background-color: rgba(244, 63, 94, 0.3);
+  background-color: #7497B6;
 }
 html[data-theme="winter"] .text-purple-800,
-html[data-theme="winter"] .text-\[\#6A1B9A\] {
-  color: #D8B4FE;
-}
+html[data-theme="winter"] .text-\[\#6A1B9A\],
 html[data-theme="winter"] .text-indigo-600,
 html[data-theme="winter"] .text-indigo-800,
-html[data-theme="winter"] .text-\[\#283593\] { color: #A5B4FC; }
-html[data-theme="winter"] .text-\[\#1565C0\] { color: #93C5FD; }
+html[data-theme="winter"] .text-\[\#283593\],
 html[data-theme="winter"] .text-teal-800,
-html[data-theme="winter"] .text-\[\#00695C\] { color: #7DD3FC; }
+html[data-theme="winter"] .text-\[\#00695C\],
 html[data-theme="winter"] .text-orange-800,
 html[data-theme="winter"] .text-\[\#E65100\],
-html[data-theme="winter"] .text-\[\#E64A19\] { color: #FDBA74; }
 html[data-theme="winter"] .text-\[\#D84315\],
-html[data-theme="winter"] .text-\[\#C62828\] { color: #FCA5A5; }
-html[data-theme="winter"] .text-rose-300,
 html[data-theme="winter"] .text-rose-800,
-html[data-theme="winter"] .text-\[\#C2185B\] { color: #F9A8D4; }
-html[data-theme="winter"] .text-\[\#2E7D32\],
-html[data-theme="winter"] .text-\[\#1B5E20\] { color: #7DD3FC; }
+html[data-theme="winter"] .text-\[\#C2185B\] {
+  color: #384556;
+}
+html[data-theme="winter"] .text-rose-300 {
+  color: #FEFEFE;
+}
 html[data-theme="winter"] .border-purple-200,
-html[data-theme="winter"] .border-purple-300 {
-  border-color: rgba(192, 132, 252, 0.38);
-}
-html[data-theme="winter"] .border-indigo-300 {
-  border-color: rgba(129, 140, 248, 0.38);
-}
-html[data-theme="winter"] .border-teal-300 {
-  border-color: rgba(125, 211, 252, 0.42);
-}
-html[data-theme="winter"] .border-orange-300 {
-  border-color: rgba(251, 146, 60, 0.38);
-}
+html[data-theme="winter"] .border-purple-300,
+html[data-theme="winter"] .border-indigo-300,
+html[data-theme="winter"] .border-teal-300,
+html[data-theme="winter"] .border-orange-300,
 html[data-theme="winter"] .border-rose-300,
 html[data-theme="winter"] .border-rose-700\/40 {
-  border-color: rgba(251, 113, 133, 0.42);
+  border-color: #7497B6;
+}
+
+/* --- DECOR SÁNG TẠO RIÊNG CHO THEME MÙA ĐÔNG (CHIM TUYẾT SHIMAENAGA, QUÝT CAM & QUẢ MỌNG ĐỎ) --- */
+html[data-theme="winter"] header {
+  border-bottom: 2px solid #2A3544;
+  box-shadow: 0 3px 0 rgba(177, 204, 223, 0.85), 0 8px 20px -6px rgba(56, 69, 86, 0.35);
+}
+
+/* Nút bấm chính phong cách kawaii đệm nổi + bé chim tuyết Shimaenaga tròn xoe đậu góc nút */
+html[data-theme="winter"] button.home-create-btn,
+html[data-theme="winter"] main button.bg-\[\#3E2723\],
+html[data-theme="winter"] main button.bg-\[\#2B1D18\],
+html[data-theme="winter"] main button.bg-\[\#4E342E\] {
+  position: relative;
+  overflow: visible;
+  border: 1.5px solid #263140;
+  box-shadow: 0 3px 0 #263140, 0 6px 14px -6px rgba(56, 69, 86, 0.38);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.16s ease;
+}
+
+html[data-theme="winter"] button.home-create-btn:hover:not(:disabled),
+html[data-theme="winter"] main button.bg-\[\#3E2723\]:hover:not(:disabled),
+html[data-theme="winter"] main button.bg-\[\#2B1D18\]:hover:not(:disabled),
+html[data-theme="winter"] main button.bg-\[\#4E342E\]:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 #263140, 0 8px 16px -6px rgba(56, 69, 86, 0.44);
+}
+
+html[data-theme="winter"] button.home-create-btn:active:not(:disabled),
+html[data-theme="winter"] main button.bg-\[\#3E2723\]:active:not(:disabled),
+html[data-theme="winter"] main button.bg-\[\#2B1D18\]:active:not(:disabled),
+html[data-theme="winter"] main button.bg-\[\#4E342E\]:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #263140;
+}
+
+html[data-theme="winter"] button.home-create-btn::after,
+html[data-theme="winter"] main button.bg-\[\#3E2723\]::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  top: -10px;
+  right: 7px;
+  width: 26px;
+  height: 17px;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 18'%3E%3Ccircle cx='18.5' cy='9.8' r='6.5' fill='%23FEFEFE' stroke='%23384556' stroke-width='1.25'/%3E%3Cpath d='M12.2 10.6 C10.4 10.4 9.5 11.4 10.2 12.6 L13.2 12.4 Z' fill='%234A5568'/%3E%3Ccircle cx='16.8' cy='8.8' r='1.05' fill='%23263140'/%3E%3Ccircle cx='20.8' cy='8.8' r='1.05' fill='%23263140'/%3E%3Cpath d='M18.2 9.4 L19.4 9.4 L18.8 10.5 Z' fill='%23384556'/%3E%3Cpath d='M4 13.5 C6 11.5 9.5 12 12 13.5' stroke='%236B5E57' stroke-width='1.3' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='5.6' cy='11.2' r='1.85' fill='%23D96B4B' stroke='%23384556' stroke-width='0.75'/%3E%3Ccircle cx='9.2' cy='10.8' r='1.65' fill='%23E59044' stroke='%23384556' stroke-width='0.75'/%3E%3C/svg%3E");
+}
+
+/* Nút trên Header & nút phụ viền băng nổi */
+html[data-theme="winter"] .studio-ghost-btn,
+html[data-theme="winter"] header button.bg-\[\#3E2723\] {
+  border-width: 1.5px;
+  border-color: #B1CCDF;
+  box-shadow: 0 2px 0 rgba(25, 33, 44, 0.55);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.16s ease;
+}
+
+html[data-theme="winter"] .studio-ghost-btn:active,
+html[data-theme="winter"] header button.bg-\[\#3E2723\]:active {
+  transform: translateY(1.5px);
+  box-shadow: 0 0.5px 0 rgba(25, 33, 44, 0.55);
+}
+
+/* Bộ chọn phân đoạn & bộ lọc sắp xếp */
+html[data-theme="winter"] div.bg-\[\#EFE5D9\].p-0\.5,
+html[data-theme="winter"] main select {
+  border: 1.5px solid #5D748D;
+  box-shadow: 0 2px 0 rgba(116, 151, 182, 0.3);
+}
+
+/* Nhãn tổng số bộ truyện có nhành quả mọng đỏ mùa đông nhỏ xinh */
+html[data-theme="winter"] .home-count-label {
+  border: 1.5px solid #5D748D;
+  box-shadow: 0 2px 0 rgba(116, 151, 182, 0.28);
+  gap: 0.45rem;
+}
+
+html[data-theme="winter"] .home-count-label::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M3 13.5 Q8.5 11.5 14 5.5 M9 9.8 L12.5 10.5 M7 11.4 L5.2 8.2' stroke='%236B5E57' stroke-width='1.3' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='5' cy='7.4' r='2.1' fill='%23D96B4B' stroke='%23384556' stroke-width='0.8'/%3E%3Ccircle cx='13.2' cy='10.6' r='2' fill='%23D96B4B' stroke='%23384556' stroke-width='0.8'/%3E%3Ccircle cx='14.2' cy='5' r='1.7' fill='%23E59044' stroke='%23384556' stroke-width='0.8'/%3E%3C/svg%3E");
+}
+
+/* Thẻ truyện & thẻ soạn thảo viền mực xanh đá + hang tuyết có quýt cam & bé chim Shimaenaga ló đầu */
+html[data-theme="winter"] main .group.bg-\[\#FFFDF7\],
+html[data-theme="winter"] main .studio-card {
+  border: 1.5px solid #4A5E75;
+  box-shadow:
+    inset 0 0 0 1px rgba(177, 204, 223, 0.4),
+    0 3.5px 0 rgba(116, 151, 182, 0.36),
+    0 10px 22px -12px rgba(56, 69, 86, 0.22);
+}
+
+html[data-theme="winter"] main .group.bg-\[\#FFFDF7\]:not(.overflow-hidden) {
+  position: relative;
+}
+
+html[data-theme="winter"] main .group.bg-\[\#FFFDF7\]:not(.overflow-hidden)::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  top: -12px;
+  right: 12px;
+  width: 32px;
+  height: 18px;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 20'%3E%3Cpath d='M3 18 C3 10.5 7 7 9.5 4.2 L12.8 7 C15 6.4 19 6.4 21.2 7 L24.5 4.2 C27 7 31 10.5 31 18 Z' fill='%23FEFEFE' stroke='%234A5E75' stroke-width='1.2' stroke-linejoin='round'/%3E%3Cpath d='M8.5 18 C8.5 12 12 9 17 9 C22 9 25.5 12 25.5 18 Z' fill='%23DEE7EE'/%3E%3Ccircle cx='17' cy='14.5' r='4.3' fill='%23FEFEFE' stroke='%235D748D' stroke-width='0.9'/%3E%3Ccircle cx='15.6' cy='13.8' r='0.85' fill='%23263140'/%3E%3Ccircle cx='18.4' cy='13.8' r='0.85' fill='%23263140'/%3E%3Cpath d='M16.5 14.4 L17.5 14.4 L17 15.2 Z' fill='%23384556'/%3E%3Ccircle cx='17' cy='4.5' r='2.3' fill='%23E59044' stroke='%23384556' stroke-width='0.85'/%3E%3Cpath d='M17 2.2 L17.7 1.3' stroke='%234A5E75' stroke-width='0.9' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+html[data-theme="winter"] main .group.bg-\[\#FFFDF7\].overflow-hidden {
+  border-top: 3.5px solid #7497B6;
+}
+
+html[data-theme="winter"] main .group.bg-\[\#FFFDF7\]:hover {
+  transform: translateY(-2px);
+  border-color: #384556;
+  box-shadow:
+    inset 0 0 0 1px rgba(177, 204, 223, 0.52),
+    0 5px 0 rgba(116, 151, 182, 0.44),
+    0 14px 26px -12px rgba(56, 69, 86, 0.28);
+}
+
+/* Ô icon sách/thư mục kiểu huy hiệu pastel */
+html[data-theme="winter"] .w-10.h-10.rounded-lg.bg-\[\#EFE5D9\],
+html[data-theme="winter"] .w-12.h-12.rounded-xl.bg-\[\#EFE5D9\] {
+  background-color: #B1CCDF;
+  color: #384556;
+  border: 1.5px solid #384556;
+  box-shadow: 0 2px 0 #7497B6;
+}
+
+/* Thanh cuộn tông xanh băng pastel mềm mại */
+html[data-theme="winter"] ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+html[data-theme="winter"] ::-webkit-scrollbar-track {
+  background: #DEE7EE;
+}
+html[data-theme="winter"] ::-webkit-scrollbar-thumb {
+  background: #B1CCDF;
+  border-radius: 9999px;
+  border: 1.5px solid #7497B6;
+}
+html[data-theme="winter"] ::-webkit-scrollbar-thumb:hover {
+  background: #7497B6;
 }
 
 /* ============================================================================
-   THEME 3: CHRISTMAS (THUẦN 2 MÀU: ĐỎ ĐẬM CHỦ ĐẠO & XANH LÁ THÔNG, CHỈ CHỮ TRẮNG)
-   Mọi nền, thẻ, nút, viền, nhãn chỉ dùng Đỏ đậm (đa số) & Xanh lá thông; chỉ chữ sáng rõ
+   THEME 3: CHRISTMAS (CRANBERRY #7A1F2B · VANILLA CREAM #F2E4D1 · EVERGREEN #1F3B2E · CINNAMON #8B4E2F)
+   Phối hài hòa 4 màu: Đỏ Cranberry chủ đạo, thẻ Vanilla Cream dịu mắt, điểm nhấn Evergreen & viền Cinnamon
    ============================================================================ */
 html[data-theme="christmas"],
 html[data-theme="christmas"] body {
-  background-color: #36040B;
+  background-color: #661823;
   background-image:
-    radial-gradient(ellipse 72% 48% at 10% 8%, rgba(139, 18, 34, 0.45) 0%, transparent 62%),
-    radial-gradient(ellipse 56% 42% at 92% 8%, rgba(18, 78, 44, 0.34) 0%, transparent 60%),
-    radial-gradient(ellipse 70% 48% at 48% 100%, rgba(102, 10, 24, 0.45) 0%, transparent 66%),
-    linear-gradient(160deg, #2D0309 0%, #480610 56%, #1D0409 100%);
+    radial-gradient(ellipse 74% 50% at 14% 10%, rgba(139, 78, 47, 0.28) 0%, transparent 62%),
+    radial-gradient(ellipse 62% 44% at 88% 12%, rgba(122, 31, 43, 0.45) 0%, transparent 64%),
+    radial-gradient(ellipse 58% 42% at 82% 94%, rgba(31, 59, 46, 0.3) 0%, transparent 64%),
+    linear-gradient(160deg, #56131C 0%, #7A1F2B 55%, #5C151F 100%);
   background-attachment: fixed;
-  color: #FFFFFF;
-  color-scheme: dark;
+  color: #1F3B2E;
+  color-scheme: light;
 }
 
 html[data-theme="christmas"] ::selection {
-  background-color: #166534;
-  color: #FFFFFF;
+  background-color: #7A1F2B;
+  color: #F2E4D1;
 }
 
 html[data-theme="christmas"] input,
 html[data-theme="christmas"] textarea,
 html[data-theme="christmas"] select {
-  caret-color: #FFFFFF;
+  caret-color: #7A1F2B;
 }
 
 html[data-theme="christmas"] select option,
 html[data-theme="christmas"] option.text-black.bg-white {
-  background-color: #4A0610;
-  color: #FFFFFF;
+  background-color: #F2E4D1;
+  color: #1F3B2E;
 }
 
 html[data-theme="christmas"] .atelier-backdrop {
   background:
-    radial-gradient(ellipse 68% 48% at 12% 10%, rgba(139, 18, 34, 0.48) 0%, transparent 62%),
-    radial-gradient(ellipse 58% 44% at 90% 90%, rgba(18, 78, 44, 0.38) 0%, transparent 62%),
-    linear-gradient(160deg, #2D0309 0%, #480610 56%, #1D0409 100%);
+    radial-gradient(ellipse 72% 48% at 14% 10%, rgba(139, 78, 47, 0.28) 0%, transparent 62%),
+    radial-gradient(ellipse 58% 44% at 88% 90%, rgba(31, 59, 46, 0.3) 0%, transparent 62%),
+    linear-gradient(160deg, #56131C 0%, #7A1F2B 55%, #5C151F 100%);
 }
 
-/* Header đỏ đậm với đường viền xanh lá thông sắc nét */
+/* Header Cranberry sẫm viền Cinnamon, chữ Vanilla Cream */
 html[data-theme="christmas"] header {
-  background: linear-gradient(135deg, #3D040D 0%, #6A0A19 54%, #450610 100%);
-  border-bottom: 2px solid #165B36;
-  box-shadow: 0 6px 24px -5px rgba(24, 2, 6, 0.65);
+  background: linear-gradient(135deg, #480F17 0%, #661822 54%, #4D1119 100%);
+  border-bottom: 2px solid #8B4E2F;
+  box-shadow: 0 6px 24px -5px rgba(28, 7, 10, 0.6);
+  color: #F2E4D1;
+}
+html[data-theme="christmas"] header input,
+html[data-theme="christmas"] header select {
+  caret-color: #F2E4D1;
+}
+html[data-theme="christmas"] header .text-\[\#D7CCC8\],
+html[data-theme="christmas"] header .text-\[\#E6D9C7\],
+html[data-theme="christmas"] header .text-\[\#E6D9C7\]\/80,
+html[data-theme="christmas"] header .text-\[\#FBF6EC\],
+html[data-theme="christmas"] header .text-\[\#F3D598\],
+html[data-theme="christmas"] header .text-\[\#FFECB3\],
+html[data-theme="christmas"] header .text-white,
+html[data-theme="christmas"] header .text-\[\#A1887F\] {
+  color: #F2E4D1;
+}
+html[data-theme="christmas"] header .placeholder\:text-\[\#BCAAA4\]::placeholder,
+html[data-theme="christmas"] header .placeholder\:text-\[\#BCAAA4\]\/80::placeholder {
+  color: rgba(242, 228, 209, 0.62);
 }
 
-/* --- NỀN & BỀ MẶT (CHỈ ĐỎ ĐẬM & XANH LÁ) --- */
-html[data-theme="christmas"] .bg-\[\#F6F2EA\],
+/* --- NỀN WORKSPACE CRANBERRY & VỎ SIDEBAR --- */
 html[data-theme="christmas"] .bg-\[\#F5E6D3\],
 html[data-theme="christmas"] .bg-\[\#F5EAD7\] {
-  background-color: #3E050D;
+  background-color: #6E1B26;
 }
 
 html[data-theme="christmas"] .min-h-screen.bg-\[\#F5E6D3\],
@@ -1019,36 +1671,244 @@ html[data-theme="christmas"] .min-h-screen.bg-\[\#F6F2EA\] {
 }
 
 html[data-theme="christmas"] .h-screen.bg-\[\#F5E6D3\] {
-  background-color: #36040B;
+  background-color: #661823;
   background-image:
-    radial-gradient(ellipse 72% 48% at 10% 8%, rgba(139, 18, 34, 0.45) 0%, transparent 62%),
-    radial-gradient(ellipse 56% 42% at 92% 8%, rgba(18, 78, 44, 0.34) 0%, transparent 60%),
-    linear-gradient(160deg, #2D0309 0%, #480610 56%, #1D0409 100%);
+    radial-gradient(ellipse 74% 50% at 14% 10%, rgba(139, 78, 47, 0.28) 0%, transparent 62%),
+    radial-gradient(ellipse 62% 44% at 88% 12%, rgba(122, 31, 43, 0.45) 0%, transparent 64%),
+    linear-gradient(160deg, #56131C 0%, #7A1F2B 55%, #5C151F 100%);
   background-attachment: fixed;
-  color: #FFFFFF;
 }
 
 html[data-theme="christmas"] main.bg-\[\#F5E6D3\] {
   background-color: transparent;
 }
 
+/* Hộp trống nằm trực tiếp trên nền Cranberry */
 html[data-theme="christmas"] .border-dashed.text-\[\#BCAAA4\] {
-  background-color: rgba(88, 8, 20, 0.72);
-  border-color: #165B36;
-  color: rgba(255, 255, 255, 0.88);
+  background-color: rgba(88, 18, 28, 0.72);
+  border-color: #8B4E2F;
+  color: #F2E4D1;
 }
 
-html[data-theme="christmas"] .bg-\[\#EFE9DE\],
+/* Nhãn tổng số bộ truyện nằm trực tiếp trên <main> Cranberry */
+html[data-theme="christmas"] main > div > div.text-\[\#6D4C41\],
+html[data-theme="christmas"] .home-count-label {
+  display: inline-flex;
+  align-items: center;
+  height: 2rem;
+  padding: 0 0.75rem;
+  border-radius: 0.5rem;
+  background-color: rgba(86, 19, 28, 0.78);
+  border: 1px solid rgba(139, 78, 47, 0.7);
+  color: #F2E4D1;
+}
+
+/* Vỏ sidebar & thanh công cụ ngoài thẻ dùng Cranberry hài hòa với nền */
 html[data-theme="christmas"] .bg-\[\#EFE5D9\],
-html[data-theme="christmas"] .bg-\[\#E5DDD2\],
+html[data-theme="christmas"] .bg-\[\#EFE9DE\],
+html[data-theme="christmas"] .bg-\[\#E5DDD2\] {
+  background-color: #631722;
+}
+
+/* Track nút chuyển tab (Lưới/Danh sách, Hoạt động/Thùng rác) nằm trên nền Cranberry */
+html[data-theme="christmas"] div.bg-\[\#EFE5D9\].p-0\.5 {
+  background-color: #52121B;
+  border-color: #8B4E2F;
+}
+html[data-theme="christmas"] div.bg-\[\#EFE5D9\].p-0\.5 > button {
+  color: rgba(242, 228, 209, 0.86);
+}
+html[data-theme="christmas"] div.bg-\[\#EFE5D9\].p-0\.5 > button:hover {
+  color: #F2E4D1;
+}
+html[data-theme="christmas"] div.bg-\[\#EFE5D9\].p-0\.5 > button.bg-\[\#FFFDF7\] {
+  background-color: #F2E4D1;
+  color: #7A1F2B;
+}
+
+/* HomeScreen thanh tiêu đề bộ truyện & nút Tạo truyện mới / Tạo chương mới (Evergreen + viền Cinnamon) */
+html[data-theme="christmas"] .home-novel-bar {
+  border-bottom-color: rgba(139, 78, 47, 0.55);
+}
+html[data-theme="christmas"] .home-novel-bar h1 {
+  color: #F2E4D1;
+}
+html[data-theme="christmas"] .home-novel-bar svg.text-\[\#8D6E63\],
+html[data-theme="christmas"] .home-novel-bar button.text-\[\#8D6E63\] {
+  color: #F2E4D1;
+}
+html[data-theme="christmas"] .home-novel-bar button.text-\[\#8D6E63\]:hover {
+  color: #F2E4D1;
+  background-color: #8B4E2F;
+}
+html[data-theme="christmas"] button.home-create-btn {
+  background: linear-gradient(180deg, #274A39 0%, #1F3B2E 100%);
+  color: #F2E4D1;
+  border: 1px solid #8B4E2F;
+}
+html[data-theme="christmas"] button.home-create-btn:hover {
+  background: linear-gradient(180deg, #305946 0%, #244536 100%);
+}
+
+/* Thanh tiêu đề Sidebar & Bảng đối chiếu (điểm nhấn Evergreen cân đối) */
+html[data-theme="christmas"] div.border-b.border-\[\#DED5C9\].bg-\[\#F3EEE5\],
+html[data-theme="christmas"] div.hidden.lg\:flex.bg-\[\#F3EEE5\],
+html[data-theme="christmas"] div.bg-\[\#F3EEE5\].flex.items-center.justify-between {
+  background: linear-gradient(180deg, #244536 0%, #1F3B2E 100%);
+  border-color: #8B4E2F;
+  color: #F2E4D1;
+}
+html[data-theme="christmas"] div.border-b.border-\[\#DED5C9\].bg-\[\#F3EEE5\] > div.text-\[\#2B1D18\],
+html[data-theme="christmas"] div.hidden.lg\:flex.bg-\[\#F3EEE5\] > div,
+html[data-theme="christmas"] div.bg-\[\#F3EEE5\].flex.items-center.justify-between {
+  color: #F2E4D1;
+  border-color: rgba(139, 78, 47, 0.65);
+}
+html[data-theme="christmas"] div.border-b.border-\[\#DED5C9\].bg-\[\#F3EEE5\] svg.text-\[\#8F5E24\] {
+  color: #F2E4D1;
+}
+html[data-theme="christmas"] div.border-b.border-\[\#DED5C9\].bg-\[\#F3EEE5\] button.text-\[\#5C4338\] {
+  color: rgba(242, 228, 209, 0.9);
+}
+html[data-theme="christmas"] div.border-b.border-\[\#DED5C9\].bg-\[\#F3EEE5\] button.text-\[\#5C4338\]:hover {
+  color: #F2E4D1;
+  background-color: #8B4E2F;
+}
+html[data-theme="christmas"] div.flex.border-b.border-\[\#DED5C9\].bg-\[\#F3EEE5\] > button.text-\[\#7C655A\] {
+  color: rgba(242, 228, 209, 0.86);
+}
+html[data-theme="christmas"] div.flex.border-b.border-\[\#DED5C9\].bg-\[\#F3EEE5\] > button.text-\[\#7C655A\]:hover {
+  background-color: #2B503F;
+  color: #F2E4D1;
+}
+html[data-theme="christmas"] div.flex.border-b.border-\[\#DED5C9\].bg-\[\#F3EEE5\] > button.bg-\[\#FFFEFA\] {
+  background-color: #F2E4D1;
+  color: #7A1F2B;
+  border-bottom-color: #7A1F2B;
+}
+
+/* Tiêu đề cột bảng nhỏ trong Sidebar dùng kem Cinnamon dịu */
+html[data-theme="christmas"] thead.bg-\[\#F3EEE5\],
 html[data-theme="christmas"] .bg-\[\#F3EEE5\],
 html[data-theme="christmas"] .bg-stone-50,
 html[data-theme="christmas"] .bg-stone-100 {
-  background-color: #43050F;
+  background-color: #E6D2B8;
+  color: #1F3B2E;
+}
+html[data-theme="christmas"] thead.bg-\[\#F3EEE5\] th {
+  color: #1F3B2E;
+  border-color: rgba(139, 78, 47, 0.42);
+}
+
+/* Huy hiệu icon bộ truyện Evergreen viền Cinnamon trên thẻ Vanilla Cream */
+html[data-theme="christmas"] .w-10.h-10.rounded-lg.bg-\[\#EFE5D9\],
+html[data-theme="christmas"] .w-12.h-12.rounded-xl.bg-\[\#EFE5D9\] {
+  background-color: #1F3B2E;
+  color: #F2E4D1;
+  border: 1px solid #8B4E2F;
+}
+
+/* --- THẺ NỘI DUNG, GIẤY SOẠN THẢO & MODAL: VANILLA CREAM (#F2E4D1) VIỀN CINNAMON (#8B4E2F) --- */
+html[data-theme="christmas"] .bg-\[\#FFFEFA\],
+html[data-theme="christmas"] .bg-\[\#FFFDF7\],
+html[data-theme="christmas"] .bg-white {
+  background-color: #F2E4D1;
+}
+
+html[data-theme="christmas"] .rounded-xl.bg-\[\#FFFEFA\],
+html[data-theme="christmas"] .rounded-2xl.bg-\[\#FFFEFA\],
+html[data-theme="christmas"] .rounded-xl.bg-\[\#FFFDF7\],
+html[data-theme="christmas"] .rounded-2xl.bg-\[\#FFFDF7\],
+html[data-theme="christmas"] .rounded-xl.bg-white,
+html[data-theme="christmas"] .rounded-2xl.bg-white,
+html[data-theme="christmas"] .studio-card {
+  background: linear-gradient(170deg, #F6EBDC 0%, #EFE0CB 100%);
+  border-color: #8B4E2F;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 12px 28px -12px rgba(24, 5, 8, 0.52);
+}
+
+html[data-theme="christmas"] .studio-card-interactive:hover,
+html[data-theme="christmas"] .group.bg-\[\#FFFDF7\]:hover {
+  border-color: #F2E4D1;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 16px 32px -12px rgba(24, 5, 8, 0.62);
+}
+
+html[data-theme="christmas"] .studio-paper-preview {
+  background: rgba(242, 228, 209, 0.72);
+}
+
+html[data-theme="christmas"] .studio-paper-fade {
+  background: linear-gradient(to top, #F2E4D1 12%, rgba(242, 228, 209, 0.78) 54%, transparent 100%);
+}
+
+html[data-theme="christmas"] .studio-ghost-btn {
+  background-color: #4D1119;
+  border-color: #8B4E2F;
+  color: #F2E4D1;
+}
+
+html[data-theme="christmas"] .studio-ghost-btn:hover {
+  background-color: #1F3B2E;
+  border-color: #F2E4D1;
+}
+
+html[data-theme="christmas"] .bg-black\/20 {
+  background-color: #440E15;
+}
+
+html[data-theme="christmas"] .focus\:bg-black\/25:focus {
+  background-color: #360B11;
+}
+
+html[data-theme="christmas"] .bg-\[\#FFFEFA\]\/70,
+html[data-theme="christmas"] .bg-white\/80,
+html[data-theme="christmas"] .bg-white\/90,
+html[data-theme="christmas"] .bg-white\/70 {
+  background-color: #F2E4D1;
+}
+
+html[data-theme="christmas"] .bg-\[\#FFFDF7\]\/30 {
+  background-color: rgba(242, 228, 209, 0.92);
+}
+
+html[data-theme="christmas"] .bg-white\/5,
+html[data-theme="christmas"] .bg-white\/10 {
+  background-color: rgba(242, 228, 209, 0.14);
+}
+
+/* Bảng cài đặt trong Sidebar giữ nền kem dịu, còn Kho Theme modal dùng nền Cranberry để làm nổi 3 thẻ kem */
+html[data-theme="christmas"] .bg-\[\#F6F2EA\] {
+  background-color: #EAD8C1;
+}
+html[data-theme="christmas"] .max-w-4xl .bg-\[\#F6F2EA\] {
+  background-color: #661823;
+}
+
+/* Nút bật tắt (toggle switch knob) trong Sidebar */
+html[data-theme="christmas"] button div.bg-white.rounded-sm,
+html[data-theme="christmas"] button div.bg-white.rounded-full {
+  background-color: #F2E4D1;
+  border: 1px solid #8B4E2F;
+}
+
+/* Vùng lồng bên trong thẻ Vanilla Cream (thanh công cụ bảng edit, dòng đã tick, từ khóa nổi bật) dùng kem Cinnamon ấm */
+html[data-theme="christmas"] .bg-\[\#FFFEFA\] .bg-\[\#EFE9DE\],
+html[data-theme="christmas"] .bg-\[\#FFFDF7\] .bg-\[\#EFE5D9\]\/60,
+html[data-theme="christmas"] .bg-\[\#FBF9F4\],
+html[data-theme="christmas"] .bg-\[\#FAF7F2\],
+html[data-theme="christmas"] .bg-\[\#FAFAFA\],
+html[data-theme="christmas"] .bg-\[\#f8f7f5\],
+html[data-theme="christmas"] .bg-\[\#EFEBE9\],
+html[data-theme="christmas"] .bg-\[\#F5F2F0\] {
+  background-color: #E7D3BA;
 }
 
 html[data-theme="christmas"] .bg-\[\#F3EFE7\]\/75 {
-  background-color: rgba(67, 5, 15, 0.85);
+  background-color: #E7D3BA;
 }
 
 html[data-theme="christmas"] .bg-\[\#EFE9DE\]\/75,
@@ -1058,130 +1918,7 @@ html[data-theme="christmas"] .bg-\[\#F3EEE5\]\/50,
 html[data-theme="christmas"] .bg-\[\#E3DBD0\]\/80,
 html[data-theme="christmas"] .bg-\[\#E5DEC9\]\/65,
 html[data-theme="christmas"] .bg-stone-100\/80 {
-  background-color: #4A0611;
-}
-
-/* HomeScreen dải băng xanh thông rừng đậm */
-html[data-theme="christmas"] section.bg-\[\#EFE5D9\] {
-  background: linear-gradient(135deg, #0C351F 0%, #134D2E 58%, #0C3620 100%);
-  border-bottom-color: #831222;
-  box-shadow: 0 4px 16px -4px rgba(20, 2, 6, 0.55);
-}
-html[data-theme="christmas"] section.bg-\[\#EFE5D9\] h1 {
-  color: #FFFFFF;
-}
-html[data-theme="christmas"] section.bg-\[\#EFE5D9\] p {
-  color: rgba(255, 255, 255, 0.84);
-}
-html[data-theme="christmas"] section.bg-\[\#EFE5D9\] svg.text-\[\#8D6E63\] {
-  color: rgba(255, 255, 255, 0.86);
-}
-html[data-theme="christmas"] section.bg-\[\#EFE5D9\] button.text-\[\#8D6E63\] {
-  color: rgba(255, 255, 255, 0.86);
-}
-html[data-theme="christmas"] section.bg-\[\#EFE5D9\] button.text-\[\#8D6E63\]:hover {
-  color: #FFFFFF;
-  background-color: #630B18;
-}
-html[data-theme="christmas"] section.bg-\[\#EFE5D9\] button.bg-\[\#3E2723\] {
-  background: linear-gradient(180deg, #9B182B 0%, #730F1E 100%);
-  color: #FFFFFF;
-  border: 1px solid #B91C32;
-}
-html[data-theme="christmas"] section.bg-\[\#EFE5D9\] button.bg-\[\#3E2723\]:hover {
-  background: linear-gradient(180deg, #B21D33 0%, #891224 100%);
-}
-
-/* Header các bảng & thanh tiêu đề sidebar xanh lá thông đậm */
-html[data-theme="christmas"] div.border-b.border-\[\#DED5C9\].bg-\[\#F3EEE5\],
-html[data-theme="christmas"] thead.bg-\[\#F3EEE5\],
-html[data-theme="christmas"] div.hidden.lg\:flex.bg-\[\#F3EEE5\],
-html[data-theme="christmas"] div.bg-\[\#F3EEE5\].flex.items-center.justify-between {
-  background: linear-gradient(180deg, #134A2D 0%, #0D3821 100%);
-  border-color: #831222;
-  color: #FFFFFF;
-}
-html[data-theme="christmas"] div.border-b.border-\[\#DED5C9\].bg-\[\#F3EEE5\] > div.text-\[\#2B1D18\],
-html[data-theme="christmas"] thead.bg-\[\#F3EEE5\] th,
-html[data-theme="christmas"] div.hidden.lg\:flex.bg-\[\#F3EEE5\] > div,
-html[data-theme="christmas"] div.bg-\[\#F3EEE5\].flex.items-center.justify-between {
-  color: #FFFFFF;
-  border-color: rgba(158, 27, 46, 0.55);
-}
-html[data-theme="christmas"] div.border-b.border-\[\#DED5C9\].bg-\[\#F3EEE5\] svg.text-\[\#8F5E24\] {
-  color: #FFFFFF;
-}
-html[data-theme="christmas"] div.border-b.border-\[\#DED5C9\].bg-\[\#F3EEE5\] button.text-\[\#5C4338\] {
-  color: rgba(255, 255, 255, 0.88);
-}
-html[data-theme="christmas"] div.border-b.border-\[\#DED5C9\].bg-\[\#F3EEE5\] button.text-\[\#5C4338\]:hover {
-  color: #FFFFFF;
-  background-color: #6E0D1B;
-}
-html[data-theme="christmas"] div.flex.border-b.border-\[\#DED5C9\].bg-\[\#F3EEE5\] > button.text-\[\#7C655A\] {
-  color: rgba(255, 255, 255, 0.84);
-}
-html[data-theme="christmas"] div.flex.border-b.border-\[\#DED5C9\].bg-\[\#F3EEE5\] > button.text-\[\#7C655A\]:hover {
-  background-color: #5A0916;
-  color: #FFFFFF;
-}
-
-/* Huy hiệu icon bộ truyện xanh lá thông nổi bật trên thẻ đỏ đậm */
-html[data-theme="christmas"] .w-10.h-10.rounded-lg.bg-\[\#EFE5D9\],
-html[data-theme="christmas"] .w-12.h-12.rounded-xl.bg-\[\#EFE5D9\] {
-  background-color: #134D2E;
-  color: #FFFFFF;
-  border: 1px solid #1C6E42;
-}
-
-/* Thẻ & Bề mặt chính ĐỎ ĐẬM (không còn nền trắng/hồng/be) */
-html[data-theme="christmas"] .bg-\[\#FFFEFA\],
-html[data-theme="christmas"] .bg-\[\#FFFDF7\],
-html[data-theme="christmas"] .bg-white {
-  background-color: #590814;
-}
-
-html[data-theme="christmas"] .rounded-xl.bg-\[\#FFFEFA\],
-html[data-theme="christmas"] .rounded-2xl.bg-\[\#FFFEFA\],
-html[data-theme="christmas"] .rounded-xl.bg-\[\#FFFDF7\],
-html[data-theme="christmas"] .rounded-2xl.bg-\[\#FFFDF7\],
-html[data-theme="christmas"] .rounded-xl.bg-white,
-html[data-theme="christmas"] .rounded-2xl.bg-white {
-  background-color: #590814;
-  box-shadow: 0 12px 28px -10px rgba(22, 2, 6, 0.65);
-}
-
-html[data-theme="christmas"] .bg-\[\#FFFEFA\]\/70,
-html[data-theme="christmas"] .bg-white\/80,
-html[data-theme="christmas"] .bg-white\/90,
-html[data-theme="christmas"] .bg-white\/70 {
-  background-color: #590814;
-}
-
-html[data-theme="christmas"] .bg-\[\#FFFDF7\]\/30 {
-  background-color: rgba(89, 8, 20, 0.72);
-}
-
-html[data-theme="christmas"] .bg-white\/5,
-html[data-theme="christmas"] .bg-white\/10 {
-  background-color: #6E0D1B;
-}
-
-/* Nút bật tắt (toggle switch knob) trong Sidebar giữ màu xanh lá / đỏ sáng */
-html[data-theme="christmas"] button div.bg-white.rounded-sm,
-html[data-theme="christmas"] button div.bg-white.rounded-full {
-  background-color: #EF4444;
-  border: 1px solid #991B1B;
-}
-
-/* Vùng lồng bên trong thẻ (sub-headers, alternating rows) dùng đỏ đậm trầm hơn */
-html[data-theme="christmas"] .bg-\[\#FBF9F4\],
-html[data-theme="christmas"] .bg-\[\#FAF7F2\],
-html[data-theme="christmas"] .bg-\[\#FAFAFA\],
-html[data-theme="christmas"] .bg-\[\#f8f7f5\],
-html[data-theme="christmas"] .bg-\[\#EFEBE9\],
-html[data-theme="christmas"] .bg-\[\#F5F2F0\] {
-  background-color: #470610;
+  background-color: #E3CEB3;
 }
 
 html[data-theme="christmas"] .bg-\[\#FAFAFA\]\/40,
@@ -1189,16 +1926,17 @@ html[data-theme="christmas"] .bg-\[\#EFEBE9\]\/30,
 html[data-theme="christmas"] .bg-\[\#EFEBE9\]\/40,
 html[data-theme="christmas"] .bg-\[\#EFEBE9\]\/50,
 html[data-theme="christmas"] .bg-\[\#EFEBE9\]\/60,
+html[data-theme="christmas"] .bg-\[\#EFEBE9\]\/70,
 html[data-theme="christmas"] .bg-\[\#F5F5F5\]\/30,
 html[data-theme="christmas"] .bg-\[\#F5F5F5\]\/40 {
-  background-color: #490610;
+  background-color: rgba(231, 211, 186, 0.68);
 }
 
 html[data-theme="christmas"] .bg-\[\#DED5C9\],
 html[data-theme="christmas"] .bg-\[\#D7CCC8\],
 html[data-theme="christmas"] .bg-\[\#D6CCC0\],
 html[data-theme="christmas"] .bg-stone-200 {
-  background-color: #700F1E;
+  background-color: #D7BA9A;
 }
 
 html[data-theme="christmas"] .bg-\[\#D7CCC8\]\/30,
@@ -1207,14 +1945,14 @@ html[data-theme="christmas"] .bg-\[\#D7CCC8\]\/50,
 html[data-theme="christmas"] .bg-\[\#D7CCC8\]\/60,
 html[data-theme="christmas"] .bg-\[\#D7CCC8\]\/70,
 html[data-theme="christmas"] .bg-\[\#D7CCC8\]\/80 {
-  background-color: #6B0D1B;
+  background-color: rgba(139, 78, 47, 0.24);
 }
 
-/* Nút, Tab đang chọn & Header phụ */
+/* Header modal dùng Cranberry sẫm viền Cinnamon */
 html[data-theme="christmas"] .bg-\[\#2B1D18\],
 html[data-theme="christmas"] .bg-\[\#4E342E\],
 html[data-theme="christmas"] .bg-\[\#1F1410\] {
-  background-color: #46050F;
+  background-color: #5C151F;
 }
 
 html[data-theme="christmas"] .bg-\[\#3B2821\],
@@ -1222,28 +1960,30 @@ html[data-theme="christmas"] .bg-\[\#3E2723\],
 html[data-theme="christmas"] .bg-\[\#4A352D\],
 html[data-theme="christmas"] .bg-stone-800,
 html[data-theme="christmas"] .bg-stone-900 {
-  background-color: #6A0C1A;
+  background-color: #7A1F2B;
 }
 
+/* Nút hành động chính (Evergreen sang trọng viền Cinnamon, chữ Vanilla Cream) */
 html[data-theme="christmas"] button.bg-\[\#2B1D18\],
 html[data-theme="christmas"] button.bg-\[\#3E2723\],
 html[data-theme="christmas"] button.bg-\[\#4E342E\],
 html[data-theme="christmas"] button.bg-stone-800,
 html[data-theme="christmas"] button.bg-stone-900 {
-  background: linear-gradient(180deg, #165B36 0%, #0E3F24 100%);
-  border-color: #1F7A48;
-  color: #FFFFFF;
+  background: linear-gradient(180deg, #274A39 0%, #1F3B2E 100%);
+  border-color: #8B4E2F;
+  color: #F2E4D1;
 }
 
-/* Nút trong header giữ đỏ đậm để màu đỏ luôn chiếm đa số trên header */
+/* Header buttons giữ tông Cranberry sẫm viền Cinnamon */
 html[data-theme="christmas"] header button.bg-\[\#3E2723\],
 html[data-theme="christmas"] header button.bg-\[\#2B1D18\],
 html[data-theme="christmas"] header .bg-\[\#5D4037\]\/20,
 html[data-theme="christmas"] header .bg-\[\#5D4037\]\/30,
 html[data-theme="christmas"] header .bg-\[\#5D4037\]\/40,
 html[data-theme="christmas"] header .bg-\[\#5D4037\]\/80 {
-  background: #46050F;
-  border-color: #8B1A2B;
+  background: #4D1119;
+  border-color: #8B4E2F;
+  color: #F2E4D1;
 }
 
 html[data-theme="christmas"] .bg-\[\#5D4037\],
@@ -1252,95 +1992,103 @@ html[data-theme="christmas"] .bg-\[\#5D4037\]\/30,
 html[data-theme="christmas"] .bg-\[\#5D4037\]\/40,
 html[data-theme="christmas"] .bg-\[\#5D4037\]\/50,
 html[data-theme="christmas"] .bg-\[\#5D4037\]\/80 {
-  background-color: #740F1F;
+  background-color: #8B4E2F;
+  color: #F2E4D1;
 }
 
 html[data-theme="christmas"] .bg-\[\#8F5E24\],
 html[data-theme="christmas"] .bg-\[\#8D6E63\] {
-  background-color: #96162A;
+  background-color: #8B4E2F;
 }
 
 html[data-theme="christmas"] .bg-\[\#2B6B4F\],
 html[data-theme="christmas"] .bg-\[\#2E7D32\] {
-  background-color: #145331;
+  background-color: #1F3B2E;
 }
 
 html[data-theme="christmas"] .bg-\[\#E64A19\] {
-  background-color: #96162A;
+  background-color: #7A1F2B;
 }
 
 html[data-theme="christmas"] .bg-\[\#A8988E\],
 html[data-theme="christmas"] .bg-\[\#A69386\],
 html[data-theme="christmas"] .bg-\[\#A1887F\] {
-  background-color: #7D1B2A;
+  background-color: #8B4E2F;
 }
 
-/* Tab đang chọn (Edit/Beta, Lưới/Danh sách, Đang hoạt động/Thùng rác) chuyển sang xanh lá thông */
+/* Tab & badge nổi bật (Edit/Beta, Đang dùng) */
 html[data-theme="christmas"] .bg-\[\#F3D598\],
 html[data-theme="christmas"] .bg-\[\#FFECB3\],
 html[data-theme="christmas"] .bg-\[\#FFE082\] {
-  background-color: #145331;
-  color: #FFFFFF;
+  background-color: #F2E4D1;
+  color: #7A1F2B;
 }
 
-html[data-theme="christmas"] div.bg-\[\#EFE5D9\] > button.bg-\[\#FFFDF7\],
+html[data-theme="christmas"] span.bg-\[\#2B1D18\].text-\[\#F3D598\] {
+  background-color: #7A1F2B;
+  color: #F2E4D1;
+}
+
 html[data-theme="christmas"] div.bg-\[\#F3EEE5\] > button.bg-\[\#FFFDF7\] {
-  background-color: #145331;
-  color: #FFFFFF;
+  background-color: #F2E4D1;
+  color: #7A1F2B;
 }
 
 html[data-theme="christmas"] .bg-\[\#F3D598\]\/20,
 html[data-theme="christmas"] .bg-\[\#FFECB3\]\/20 {
-  background-color: #145331;
+  background-color: rgba(139, 78, 47, 0.22);
 }
 
 html[data-theme="christmas"] .bg-\[\#F3D598\]\/45,
 html[data-theme="christmas"] .bg-\[\#F3D598\]\/50,
 html[data-theme="christmas"] .bg-\[\#F3D598\]\/70 {
-  background-color: rgba(20, 83, 49, 0.85);
+  background-color: rgba(139, 78, 47, 0.3);
 }
 
 html[data-theme="christmas"] .bg-\[\#fffbeb\],
 html[data-theme="christmas"] .bg-\[\#FFF8E1\],
 html[data-theme="christmas"] .bg-\[\#FFF9C4\],
 html[data-theme="christmas"] .bg-\[\#FFB300\] {
-  background-color: #12492B;
+  background-color: #E7D2B8;
 }
 
 html[data-theme="christmas"] .bg-\[\#1F1410\]\/60,
 html[data-theme="christmas"] .bg-\[\#1B110D\]\/55,
 html[data-theme="christmas"] .bg-black\/40,
 html[data-theme="christmas"] .bg-black\/50 {
-  background-color: rgba(24, 2, 6, 0.78);
+  background-color: rgba(28, 7, 10, 0.72);
 }
 
 html[data-theme="christmas"] .bg-gray-600\/40 {
-  background-color: #46050F;
+  background-color: #5E151F;
 }
 
-/* Gradients thuần đỏ đậm - xanh lá (kể cả lớp mờ cuối card preview) */
+/* Gradients */
 html[data-theme="christmas"] .from-\[\#FFFDF7\] {
-  --tw-gradient-from: #590814;
+  --tw-gradient-from: #F2E4D1;
 }
 html[data-theme="christmas"] .from-\[\#8F5E24\] {
-  --tw-gradient-from: #8B1222;
+  --tw-gradient-from: #8B4E2F;
 }
 html[data-theme="christmas"] .via-\[\#E5BE78\] {
-  --tw-gradient-via: #166534;
+  --tw-gradient-via: #F2E4D1;
 }
 html[data-theme="christmas"] .to-\[\#2B1D18\] {
-  --tw-gradient-to: #3D040D;
+  --tw-gradient-to: #7A1F2B;
 }
 
-/* --- CHỮ (ĐỘ TƯƠNG PHẢN CAO TRÊN NỀN ĐỎ ĐẬM & XANH LÁ) --- */
+/* --- MÀU CHỮ TRÊN NỀN VANILLA CREAM (#F2E4D1): EVERGREEN + CINNAMON + CRANBERRY --- */
 html[data-theme="christmas"] .text-\[\#2B1D18\],
 html[data-theme="christmas"] .text-\[\#3E2723\],
 html[data-theme="christmas"] .text-black,
 html[data-theme="christmas"] .text-stone-800,
 html[data-theme="christmas"] .text-stone-700,
-html[data-theme="christmas"] .text-gray-700,
+html[data-theme="christmas"] .text-gray-700 {
+  color: #1F3B2E;
+}
+
 html[data-theme="christmas"] .text-white {
-  color: #FFFFFF;
+  color: #F2E4D1;
 }
 
 html[data-theme="christmas"] .text-\[\#4E342E\],
@@ -1349,12 +2097,12 @@ html[data-theme="christmas"] .text-\[\#4A352D\],
 html[data-theme="christmas"] .text-\[\#5C4338\],
 html[data-theme="christmas"] .text-\[\#5D4037\],
 html[data-theme="christmas"] .text-stone-600 {
-  color: rgba(255, 255, 255, 0.9);
+  color: #6B3920;
 }
 
 html[data-theme="christmas"] .text-\[\#8F5E24\],
 html[data-theme="christmas"] .text-\[\#E64A19\] {
-  color: #FFFFFF;
+  color: #7A1F2B;
 }
 
 html[data-theme="christmas"] .text-\[\#7C655A\],
@@ -1363,21 +2111,22 @@ html[data-theme="christmas"] .text-\[\#6D4C41\],
 html[data-theme="christmas"] .text-\[\#8E766B\],
 html[data-theme="christmas"] .text-stone-500,
 html[data-theme="christmas"] .text-gray-500 {
-  color: rgba(255, 255, 255, 0.78);
+  color: #8B4E2F;
 }
 
 html[data-theme="christmas"] .text-\[\#9C8A80\],
 html[data-theme="christmas"] .text-\[\#8D6E63\],
 html[data-theme="christmas"] .text-\[\#A1887F\],
 html[data-theme="christmas"] .text-stone-400 {
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(139, 78, 47, 0.8);
 }
 
 html[data-theme="christmas"] .text-\[\#B5A89F\],
 html[data-theme="christmas"] .text-\[\#BCAAA4\],
 html[data-theme="christmas"] .placeholder\:text-\[\#B5A89F\]::placeholder,
-html[data-theme="christmas"] .placeholder\:text-\[\#BCAAA4\]::placeholder {
-  color: rgba(255, 255, 255, 0.56);
+html[data-theme="christmas"] .placeholder\:text-\[\#BCAAA4\]::placeholder,
+html[data-theme="christmas"] .placeholder\:text-\[\#BCAAA4\]\/80::placeholder {
+  color: rgba(139, 78, 47, 0.56);
 }
 
 html[data-theme="christmas"] .text-\[\#F3D598\],
@@ -1387,12 +2136,12 @@ html[data-theme="christmas"] .text-\[\#F5EAD7\],
 html[data-theme="christmas"] .text-\[\#F5E6D3\],
 html[data-theme="christmas"] .text-stone-100,
 html[data-theme="christmas"] .text-\[\#FFFDF7\] {
-  color: #FFFFFF;
+  color: #F2E4D1;
 }
 
 html[data-theme="christmas"] .text-\[\#F3D598\]\/90,
 html[data-theme="christmas"] .text-\[\#FFECB3\]\/90 {
-  color: rgba(255, 255, 255, 0.94);
+  color: rgba(242, 228, 209, 0.92);
 }
 
 html[data-theme="christmas"] .text-\[\#C8BCB3\],
@@ -1402,33 +2151,43 @@ html[data-theme="christmas"] .text-\[\#D8CBB9\],
 html[data-theme="christmas"] .text-\[\#E5DBD2\],
 html[data-theme="christmas"] .text-\[\#E6D9C7\],
 html[data-theme="christmas"] .text-gray-300 {
-  color: rgba(255, 255, 255, 0.86);
+  color: rgba(242, 228, 209, 0.86);
 }
 
 html[data-theme="christmas"] .text-\[\#E6D9C7\]\/80 {
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(242, 228, 209, 0.78);
 }
 
 html[data-theme="christmas"] .text-\[\#2B6B4F\],
 html[data-theme="christmas"] .text-\[\#2E7D32\],
-html[data-theme="christmas"] .text-\[\#1B5E20\],
+html[data-theme="christmas"] .text-\[\#1B5E20\] {
+  color: #1F3B2E;
+}
 html[data-theme="christmas"] .text-\[\#C8E6C9\] {
-  color: #FFFFFF;
+  color: #F2E4D1;
 }
 
 html[data-theme="christmas"] .text-\[\#2B6B4F\]\/80 {
-  color: rgba(255, 255, 255, 0.84);
+  color: rgba(31, 59, 46, 0.82);
 }
 
 html[data-theme="christmas"] .text-\[\#3E2723\]\/70 {
-  color: rgba(255, 255, 255, 0.74);
+  color: rgba(139, 78, 47, 0.85);
 }
 
 html[data-theme="christmas"] .text-\[\#A1887F\]\/40,
 html[data-theme="christmas"] .text-\[\#A1887F\]\/60 {
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(139, 78, 47, 0.55);
 }
 
+/* Chữ trực tiếp trên header modal Cranberry sẫm */
+html[data-theme="christmas"] .bg-\[\#2B1D18\] h2,
+html[data-theme="christmas"] .bg-\[\#2B1D18\] p,
+html[data-theme="christmas"] .bg-\[\#2B1D18\] .text-\[\#F3D598\] {
+  color: #F2E4D1;
+}
+
+/* Chữ trực tiếp trên Vanilla Cream pill */
 html[data-theme="christmas"] .bg-\[\#F3D598\],
 html[data-theme="christmas"] .bg-\[\#F3D598\] .text-\[\#2B1D18\],
 html[data-theme="christmas"] .bg-\[\#FFECB3\],
@@ -1438,7 +2197,19 @@ html[data-theme="christmas"] .bg-\[\#FFECB3\] .text-\[\#3E2723\],
 html[data-theme="christmas"] .bg-\[\#FFE082\],
 html[data-theme="christmas"] .bg-\[\#FFE082\].text-\[\#3E2723\],
 html[data-theme="christmas"] .bg-\[\#FFE082\] .text-\[\#3E2723\] {
-  color: #FFFFFF;
+  color: #7A1F2B;
+}
+
+/* Nút Evergreen giữ chữ Vanilla Cream */
+html[data-theme="christmas"] button.bg-\[\#2B1D18\],
+html[data-theme="christmas"] button.bg-\[\#3E2723\],
+html[data-theme="christmas"] button.bg-\[\#4E342E\],
+html[data-theme="christmas"] button.bg-stone-800,
+html[data-theme="christmas"] button.bg-stone-900,
+html[data-theme="christmas"] button.bg-\[\#2B1D18\] span,
+html[data-theme="christmas"] button.bg-\[\#3E2723\] span,
+html[data-theme="christmas"] button.bg-\[\#4E342E\] span {
+  color: #F2E4D1;
 }
 
 /* --- HOVER / FOCUS / DISABLED --- */
@@ -1446,11 +2217,14 @@ html[data-theme="christmas"] .hover\:bg-white:hover,
 html[data-theme="christmas"] .hover\:bg-\[\#FFFEFA\]:hover,
 html[data-theme="christmas"] .hover\:bg-\[\#FFFDF7\]:hover,
 html[data-theme="christmas"] .hover\:bg-\[\#FBF9F4\]:hover,
-html[data-theme="christmas"] .hover\:bg-white\/60:hover,
+html[data-theme="christmas"] .hover\:bg-white\/60:hover {
+  background-color: #F8F0E3;
+}
+
 html[data-theme="christmas"] .hover\:bg-white\/10:hover,
 html[data-theme="christmas"] .hover\:bg-white\/15:hover,
 html[data-theme="christmas"] .hover\:bg-white\/20:hover {
-  background-color: #700F1E;
+  background-color: rgba(242, 228, 209, 0.18);
 }
 
 html[data-theme="christmas"] .hover\:bg-\[\#EFE9DE\]:hover,
@@ -1473,12 +2247,12 @@ html[data-theme="christmas"] .hover\:bg-\[\#F5E6D3\]\/40:hover,
 html[data-theme="christmas"] .hover\:bg-\[\#F5E6D3\]\/50:hover,
 html[data-theme="christmas"] .hover\:bg-\[\#F5F5F5\]\/40:hover,
 html[data-theme="christmas"] .hover\:bg-stone-200:hover {
-  background-color: #700F1E;
+  background-color: #E2CBB0;
 }
 
 html[data-theme="christmas"] .focus\:bg-white:focus,
 html[data-theme="christmas"] .focus\:bg-\[\#FFFEFA\]:focus {
-  background-color: #46050F;
+  background-color: #F8F0E3;
 }
 
 html[data-theme="christmas"] button.bg-\[\#2B1D18\]:hover,
@@ -1486,7 +2260,8 @@ html[data-theme="christmas"] button.bg-\[\#3E2723\]:hover,
 html[data-theme="christmas"] button.bg-\[\#4E342E\]:hover,
 html[data-theme="christmas"] button.bg-stone-800:hover,
 html[data-theme="christmas"] button.bg-stone-900:hover {
-  background: linear-gradient(180deg, #1B6E41 0%, #145331 100%);
+  background: linear-gradient(180deg, #305946 0%, #244536 100%);
+  color: #F2E4D1;
 }
 
 html[data-theme="christmas"] header button.bg-\[\#3E2723\]:hover,
@@ -1500,43 +2275,50 @@ html[data-theme="christmas"] .hover\:bg-\[\#3B2821\]:hover,
 html[data-theme="christmas"] .hover\:bg-\[\#2B1D18\]:hover,
 html[data-theme="christmas"] .hover\:bg-\[\#3E2723\]:hover,
 html[data-theme="christmas"] .hover\:bg-\[\#8F5E24\]:hover {
-  background: #831222;
-  background-color: #831222;
+  background: #8B4E2F;
+  background-color: #8B4E2F;
+  color: #F2E4D1;
 }
 
 html[data-theme="christmas"] .hover\:bg-\[\#EACA82\]:hover,
 html[data-theme="christmas"] .hover\:bg-\[\#FFE082\]:hover,
 html[data-theme="christmas"] .hover\:bg-\[\#F3D598\]\/70:hover {
-  background-color: #19693E;
-  color: #FFFFFF;
+  background-color: #F2E4D1;
+  color: #7A1F2B;
 }
 
 html[data-theme="christmas"] .hover\:text-\[\#2B1D18\]:hover,
 html[data-theme="christmas"] .hover\:text-\[\#3E2723\]:hover,
 html[data-theme="christmas"] .hover\:text-\[\#5D4037\]:hover,
-html[data-theme="christmas"] .hover\:text-stone-600:hover,
-html[data-theme="christmas"] .hover\:text-\[\#BF360C\]:hover,
+html[data-theme="christmas"] .hover\:text-stone-600:hover {
+  color: #1F3B2E;
+}
+
+html[data-theme="christmas"] .hover\:text-\[\#BF360C\]:hover {
+  color: #7A1F2B;
+}
+
 html[data-theme="christmas"] .hover\:text-white:hover,
 html[data-theme="christmas"] .hover\:text-\[\#FBF6EC\]:hover,
 html[data-theme="christmas"] .hover\:text-\[\#F3D598\]:hover,
 html[data-theme="christmas"] .hover\:text-\[\#FFECB3\]:hover {
-  color: #FFFFFF;
+  color: #FAF2E6;
 }
 
 html[data-theme="christmas"] button:disabled.disabled\:bg-\[\#A1887F\],
 html[data-theme="christmas"] button:disabled.disabled\:bg-\[\#A8988E\],
 html[data-theme="christmas"] button:disabled.disabled\:bg-\[\#D6CCC0\] {
-  background: #460A13;
-  background-color: #460A13;
-  border-color: #701926;
-  color: rgba(255, 255, 255, 0.55);
+  background: #C9A98A;
+  background-color: #C9A98A;
+  border-color: rgba(139, 78, 47, 0.35);
+  color: rgba(31, 59, 46, 0.55);
 }
 
 html[data-theme="christmas"] button:disabled.disabled\:text-white {
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(31, 59, 46, 0.55);
 }
 
-/* --- VIỀN, BÓNG ĐỔ & FOCUS RING (CHỈ ĐỎ ĐẬM & XANH LÁ) --- */
+/* --- VIỀN, BÓNG ĐỔ & FOCUS RING (CINNAMON) --- */
 html[data-theme="christmas"] .border-\[\#DED5C9\],
 html[data-theme="christmas"] .border-\[\#DED5C9\]\/70,
 html[data-theme="christmas"] .border-\[\#DFD5C8\],
@@ -1545,25 +2327,28 @@ html[data-theme="christmas"] .border-\[\#E6DDD1\],
 html[data-theme="christmas"] .border-\[\#ECE4D9\],
 html[data-theme="christmas"] .border-\[\#D7CCC8\],
 html[data-theme="christmas"] .border-\[\#D7CCC8\]\/60,
+html[data-theme="christmas"] .border-\[\#D7CCC8\]\/80,
 html[data-theme="christmas"] .border-stone-200,
 html[data-theme="christmas"] .border-stone-300,
 html[data-theme="christmas"] .border-gray-300,
 html[data-theme="christmas"] .hover\:border-\[\#DED5C9\]:hover {
-  border-color: #831627;
+  border-color: rgba(139, 78, 47, 0.5);
 }
 
+html[data-theme="christmas"] .border-white\/10,
 html[data-theme="christmas"] .border-white\/15,
 html[data-theme="christmas"] .border-white\/20,
 html[data-theme="christmas"] .border-black\/15 {
-  border-color: #831627;
+  border-color: rgba(139, 78, 47, 0.55);
 }
 
 html[data-theme="christmas"] .border-\[\#EFE9DE\],
 html[data-theme="christmas"] .border-\[\#EFEBE9\],
+html[data-theme="christmas"] .border-\[\#EFEBE9\]\/80,
 html[data-theme="christmas"] .border-stone-100,
 html[data-theme="christmas"] .divide-\[\#EFE9DE\] > :not(:last-child),
 html[data-theme="christmas"] .divide-\[\#EFEBE9\] > :not(:last-child) {
-  border-color: #6E0D1B;
+  border-color: rgba(139, 78, 47, 0.24);
 }
 
 html[data-theme="christmas"] .border-\[\#2B1D18\],
@@ -1572,12 +2357,12 @@ html[data-theme="christmas"] .border-\[\#3E2723\],
 html[data-theme="christmas"] .border-\[\#4A352D\],
 html[data-theme="christmas"] .border-\[\#4D372F\],
 html[data-theme="christmas"] .border-\[\#4E342E\] {
-  border-color: #831222;
+  border-color: #8B4E2F;
 }
 
 html[data-theme="christmas"] .border-\[\#5A4238\],
 html[data-theme="christmas"] .border-\[\#5D4037\] {
-  border-color: #165B36;
+  border-color: #8B4E2F;
 }
 
 html[data-theme="christmas"] .border-\[\#8F5E24\],
@@ -1590,18 +2375,19 @@ html[data-theme="christmas"] .hover\:border-\[\#8D6E63\]:hover,
 html[data-theme="christmas"] .focus\:border-\[\#8F5E24\]:focus,
 html[data-theme="christmas"] .focus\:border-\[\#4E342E\]:focus,
 html[data-theme="christmas"] .focus-within\:border-\[\#8D6E63\]\/50:focus-within {
-  border-color: #1B7A46;
+  border-color: #7A1F2B;
 }
 
+html[data-theme="christmas"] .focus\:border-\[\#FFECB3\]\/50:focus,
 html[data-theme="christmas"] .focus\:border-\[\#FFECB3\]\/60:focus {
-  border-color: #1E824C;
+  border-color: #F2E4D1;
 }
 
 html[data-theme="christmas"] .border-\[\#8F5E24\]\/30,
 html[data-theme="christmas"] .border-\[\#8F5E24\]\/35,
 html[data-theme="christmas"] .border-\[\#8F5E24\]\/50,
 html[data-theme="christmas"] .border-\[\#8F5E24\]\/60 {
-  border-color: #19693E;
+  border-color: rgba(139, 78, 47, 0.65);
 }
 
 html[data-theme="christmas"] .ring-\[\#8F5E24\]\/25,
@@ -1611,12 +2397,12 @@ html[data-theme="christmas"] .ring-\[\#8F5E24\]\/50,
 html[data-theme="christmas"] .focus\:ring-\[\#8F5E24\]:focus,
 html[data-theme="christmas"] .focus\:ring-\[\#8D6E63\]:focus,
 html[data-theme="christmas"] .focus-within\:ring-\[\#8D6E63\]\/20:focus-within {
-  --tw-ring-color: #19693E;
+  --tw-ring-color: rgba(139, 78, 47, 0.35);
 }
 
 html[data-theme="christmas"] .shadow-\[0_24px_60px_-15px_rgba\(27\,17\,13\,0\.45\)\],
 html[data-theme="christmas"] .shadow-\[0_24px_60px_-20px_rgba\(43\,29\,24\,0\.18\)\] {
-  box-shadow: 0 24px 60px -15px rgba(24, 2, 6, 0.72);
+  box-shadow: 0 24px 60px -15px rgba(24, 5, 8, 0.58);
 }
 
 html[data-theme="christmas"] .shadow-\[0_14px_34px_rgba\(43\,29\,24\,0\.22\)\],
@@ -1624,11 +2410,11 @@ html[data-theme="christmas"] .shadow-\[0_14px_40px_rgba\(43\,29\,24\,0\.22\)\],
 html[data-theme="christmas"] .shadow-\[0_14px_34px_rgba\(43\,29\,24\,0\.2\)\],
 html[data-theme="christmas"] .shadow-\[0_8px_28px_-12px_rgba\(43\,29\,24\,0\.12\)\],
 html[data-theme="christmas"] .shadow-\[0_4px_20px_-10px_rgba\(43\,29\,24\,0\.1\)\] {
-  box-shadow: 0 10px 28px -8px rgba(24, 2, 6, 0.6);
+  box-shadow: 0 10px 26px -10px rgba(24, 5, 8, 0.48);
 }
 
 html[data-theme="christmas"] .accent-\[\#2B1D18\] {
-  accent-color: #166534;
+  accent-color: #1F3B2E;
 }
 
 html[data-theme="christmas"] .border-\[\#EACA82\],
@@ -1639,10 +2425,10 @@ html[data-theme="christmas"] .border-\[\#FFECB3\]\/20,
 html[data-theme="christmas"] .border-\[\#FFECB3\]\/25,
 html[data-theme="christmas"] .border-\[\#FFECB3\]\/30,
 html[data-theme="christmas"] .border-\[\#FFECB3\]\/40 {
-  border-color: #19693E;
+  border-color: #8B4E2F;
 }
 
-/* --- MÀU TRẠNG THÁI & PHÂN LOẠI CHRISTMAS (TUYỆT ĐỐI CHỈ ĐỎ ĐẬM & XANH LÁ, CHỮ TRẮNG) --- */
+/* --- MÀU TRẠNG THÁI & PHÂN LOẠI CHRISTMAS (CHỈ 4 MÀU HÀI HÒA TRÊN NỀN KEM / ĐỎ) --- */
 html[data-theme="christmas"] .bg-amber-50,
 html[data-theme="christmas"] .bg-amber-50\/50,
 html[data-theme="christmas"] .bg-amber-50\/70,
@@ -1651,57 +2437,57 @@ html[data-theme="christmas"] .bg-amber-100,
 html[data-theme="christmas"] .bg-amber-100\/70,
 html[data-theme="christmas"] .bg-amber-100\/80,
 html[data-theme="christmas"] .bg-amber-200 {
-  background-color: #700F1E;
+  background-color: rgba(139, 78, 47, 0.16);
 }
 html[data-theme="christmas"] .hover\:bg-amber-50:hover,
 html[data-theme="christmas"] .hover\:bg-amber-100:hover,
 html[data-theme="christmas"] .hover\:bg-amber-100\/70:hover,
 html[data-theme="christmas"] .hover\:bg-amber-200\/80:hover {
-  background-color: #881324;
+  background-color: rgba(139, 78, 47, 0.28);
 }
 html[data-theme="christmas"] .bg-amber-700 {
-  background-color: #145331;
+  background-color: #8B4E2F;
+  color: #F2E4D1;
 }
 html[data-theme="christmas"] .hover\:bg-amber-800:hover {
-  background-color: #0E3E24;
+  background-color: #703E24;
 }
 html[data-theme="christmas"] .text-amber-600,
 html[data-theme="christmas"] .text-amber-700,
 html[data-theme="christmas"] .text-amber-800,
 html[data-theme="christmas"] .text-amber-900,
 html[data-theme="christmas"] .text-amber-950 {
-  color: #FFFFFF;
+  color: #8B4E2F;
 }
 html[data-theme="christmas"] .border-amber-200,
 html[data-theme="christmas"] .border-amber-200\/80,
 html[data-theme="christmas"] .border-amber-200\/90,
 html[data-theme="christmas"] .border-amber-300 {
-  border-color: #9E1B2E;
+  border-color: rgba(139, 78, 47, 0.48);
 }
 html[data-theme="christmas"] .ring-amber-400 {
-  --tw-ring-color: #1B7A46;
+  --tw-ring-color: #8B4E2F;
 }
 
 html[data-theme="christmas"] .bg-red-50,
 html[data-theme="christmas"] .bg-red-50\/20,
 html[data-theme="christmas"] .bg-red-50\/70,
 html[data-theme="christmas"] .bg-red-100 {
-  background-color: #6E0D1B;
+  background-color: rgba(122, 31, 43, 0.14);
 }
 html[data-theme="christmas"] .hover\:bg-red-50:hover,
 html[data-theme="christmas"] .hover\:bg-red-100:hover,
 html[data-theme="christmas"] .hover\:bg-\[\#FFEBEE\]:hover {
-  background-color: #881324;
+  background-color: rgba(122, 31, 43, 0.22);
 }
-html[data-theme="christmas"] .bg-red-600 {
-  background-color: #9E1B2E;
+html[data-theme="christmas"] .bg-red-600,
+html[data-theme="christmas"] .bg-red-700 {
+  background-color: #7A1F2B;
+  color: #F2E4D1;
 }
-html[data-theme="christmas"] .bg-red-700,
-html[data-theme="christmas"] .hover\:bg-red-700:hover {
-  background-color: #7F1D1D;
-}
+html[data-theme="christmas"] .hover\:bg-red-700:hover,
 html[data-theme="christmas"] .hover\:bg-red-800:hover {
-  background-color: #5E0916;
+  background-color: #5C151F;
 }
 html[data-theme="christmas"] .text-red-400,
 html[data-theme="christmas"] .text-red-500,
@@ -1711,25 +2497,25 @@ html[data-theme="christmas"] .text-red-800,
 html[data-theme="christmas"] .text-red-900,
 html[data-theme="christmas"] .text-\[\#C62828\],
 html[data-theme="christmas"] .text-\[\#D32F2F\] {
-  color: #FFFFFF;
+  color: #7A1F2B;
 }
 html[data-theme="christmas"] .hover\:text-red-600:hover,
 html[data-theme="christmas"] .hover\:text-red-700:hover,
 html[data-theme="christmas"] .hover\:text-red-800:hover,
 html[data-theme="christmas"] .hover\:text-red-900:hover,
 html[data-theme="christmas"] .hover\:text-\[\#D32F2F\]:hover {
-  color: #FFFFFF;
+  color: #5C151F;
 }
 html[data-theme="christmas"] .border-red-200,
 html[data-theme="christmas"] .hover\:border-red-200:hover {
-  border-color: #9E1B2E;
+  border-color: rgba(122, 31, 43, 0.4);
 }
 html[data-theme="christmas"] .border-red-500,
 html[data-theme="christmas"] .focus\:border-red-500:focus {
-  border-color: #B91C32;
+  border-color: #7A1F2B;
 }
 html[data-theme="christmas"] .focus\:ring-red-500:focus {
-  --tw-ring-color: #B91C32;
+  --tw-ring-color: rgba(122, 31, 43, 0.35);
 }
 
 html[data-theme="christmas"] .bg-emerald-50,
@@ -1738,29 +2524,33 @@ html[data-theme="christmas"] .bg-emerald-100,
 html[data-theme="christmas"] .bg-emerald-200\/70,
 html[data-theme="christmas"] .bg-green-50,
 html[data-theme="christmas"] .bg-green-100 {
-  background-color: #114429;
+  background-color: rgba(31, 59, 46, 0.14);
 }
 html[data-theme="christmas"] .hover\:bg-emerald-50:hover,
 html[data-theme="christmas"] .hover\:bg-emerald-100:hover,
 html[data-theme="christmas"] .hover\:bg-emerald-100\/60:hover,
 html[data-theme="christmas"] .hover\:bg-green-50:hover {
-  background-color: #165B36;
+  background-color: rgba(31, 59, 46, 0.22);
 }
 html[data-theme="christmas"] .bg-emerald-600,
 html[data-theme="christmas"] .bg-emerald-700,
 html[data-theme="christmas"] .bg-green-500 {
-  background-color: #166534;
+  background-color: #1F3B2E;
+  color: #F2E4D1;
 }
 html[data-theme="christmas"] .hover\:bg-emerald-800:hover {
-  background-color: #0E3E24;
+  background-color: #162B21;
 }
 html[data-theme="christmas"] .bg-emerald-950\/60 {
-  background-color: #0E3B23;
+  background-color: #1F3B2E;
+  color: #F2E4D1;
 }
 html[data-theme="christmas"] .hover\:bg-emerald-900\/70:hover {
-  background-color: #145331;
+  background-color: #274A39;
 }
-html[data-theme="christmas"] .text-emerald-300,
+html[data-theme="christmas"] .text-emerald-300 {
+  color: #F2E4D1;
+}
 html[data-theme="christmas"] .text-emerald-600,
 html[data-theme="christmas"] .text-emerald-700,
 html[data-theme="christmas"] .text-emerald-800,
@@ -1769,7 +2559,7 @@ html[data-theme="christmas"] .text-green-600,
 html[data-theme="christmas"] .text-green-700,
 html[data-theme="christmas"] .hover\:text-emerald-900:hover,
 html[data-theme="christmas"] .hover\:text-emerald-950:hover {
-  color: #FFFFFF;
+  color: #1F3B2E;
 }
 html[data-theme="christmas"] .border-emerald-200,
 html[data-theme="christmas"] .border-emerald-200\/80,
@@ -1777,97 +2567,249 @@ html[data-theme="christmas"] .border-emerald-300,
 html[data-theme="christmas"] .border-green-200,
 html[data-theme="christmas"] .border-emerald-500\/40,
 html[data-theme="christmas"] .border-\[\#43A047\] {
-  border-color: #1F7A48;
+  border-color: rgba(31, 59, 46, 0.38);
 }
 html[data-theme="christmas"] .fill-emerald-100 {
-  fill: #145331;
+  fill: rgba(31, 59, 46, 0.18);
 }
 
 html[data-theme="christmas"] .bg-blue-50,
 html[data-theme="christmas"] .bg-blue-50\/50,
 html[data-theme="christmas"] .bg-blue-100,
 html[data-theme="christmas"] .bg-sky-50 {
-  background-color: #114429;
+  background-color: rgba(139, 78, 47, 0.14);
 }
 html[data-theme="christmas"] .hover\:bg-blue-50:hover,
 html[data-theme="christmas"] .hover\:bg-blue-200:hover {
-  background-color: #165B36;
+  background-color: rgba(139, 78, 47, 0.24);
 }
 html[data-theme="christmas"] .text-blue-600,
 html[data-theme="christmas"] .text-blue-700,
 html[data-theme="christmas"] .text-blue-800,
 html[data-theme="christmas"] .text-sky-800 {
-  color: #FFFFFF;
+  color: #8B4E2F;
 }
 html[data-theme="christmas"] .border-blue-100,
 html[data-theme="christmas"] .border-blue-200,
 html[data-theme="christmas"] .border-blue-300,
 html[data-theme="christmas"] .border-sky-200 {
-  border-color: #1F7A48;
+  border-color: rgba(139, 78, 47, 0.4);
 }
 
 html[data-theme="christmas"] .bg-purple-50,
 html[data-theme="christmas"] .bg-purple-100 {
-  background-color: #6E0D1B;
+  background-color: rgba(122, 31, 43, 0.14);
 }
 html[data-theme="christmas"] .text-purple-800,
 html[data-theme="christmas"] .text-\[\#6A1B9A\] {
-  color: #FFFFFF;
+  color: #7A1F2B;
 }
 html[data-theme="christmas"] .border-purple-200,
 html[data-theme="christmas"] .border-purple-300 {
-  border-color: #9E1B2E;
+  border-color: rgba(122, 31, 43, 0.38);
 }
 
 html[data-theme="christmas"] .bg-indigo-100 {
-  background-color: #114429;
+  background-color: rgba(139, 78, 47, 0.16);
 }
 html[data-theme="christmas"] .text-indigo-600,
 html[data-theme="christmas"] .text-indigo-800,
 html[data-theme="christmas"] .text-\[\#283593\],
 html[data-theme="christmas"] .text-\[\#1565C0\] {
-  color: #FFFFFF;
+  color: #8B4E2F;
 }
 html[data-theme="christmas"] .border-indigo-300 {
-  border-color: #1F7A48;
+  border-color: rgba(139, 78, 47, 0.42);
 }
 
 html[data-theme="christmas"] .bg-teal-100 {
-  background-color: #114429;
+  background-color: rgba(31, 59, 46, 0.15);
 }
 html[data-theme="christmas"] .text-teal-800,
 html[data-theme="christmas"] .text-\[\#00695C\] {
-  color: #FFFFFF;
+  color: #1F3B2E;
 }
 html[data-theme="christmas"] .border-teal-300 {
-  border-color: #1F7A48;
+  border-color: rgba(31, 59, 46, 0.4);
 }
 
 html[data-theme="christmas"] .bg-orange-100 {
-  background-color: #6E0D1B;
+  background-color: rgba(139, 78, 47, 0.18);
 }
 html[data-theme="christmas"] .text-orange-800,
 html[data-theme="christmas"] .text-\[\#E65100\],
 html[data-theme="christmas"] .text-\[\#D84315\] {
-  color: #FFFFFF;
+  color: #8B4E2F;
 }
 html[data-theme="christmas"] .border-orange-300 {
-  border-color: #9E1B2E;
+  border-color: rgba(139, 78, 47, 0.45);
 }
 
-html[data-theme="christmas"] .bg-rose-100,
+html[data-theme="christmas"] .bg-rose-100 {
+  background-color: rgba(122, 31, 43, 0.15);
+}
 html[data-theme="christmas"] .bg-rose-950\/60 {
-  background-color: #6E0D1B;
+  background-color: #7A1F2B;
+  color: #F2E4D1;
 }
 html[data-theme="christmas"] .hover\:bg-rose-900\/70:hover {
-  background-color: #881324;
+  background-color: #8F2836;
 }
-html[data-theme="christmas"] .text-rose-300,
+html[data-theme="christmas"] .text-rose-300 {
+  color: #F2E4D1;
+}
 html[data-theme="christmas"] .text-rose-800,
 html[data-theme="christmas"] .text-\[\#C2185B\] {
-  color: #FFFFFF;
+  color: #7A1F2B;
 }
 html[data-theme="christmas"] .border-rose-300,
 html[data-theme="christmas"] .border-rose-700\/40 {
-  border-color: #9E1B2E;
+  border-color: rgba(122, 31, 43, 0.42);
 }
+
+/* --- DECOR SÁNG TẠO RIÊNG CHO THEME GIÁNG SINH (MÈO ĐEN KHĂN ĐỎ, SAO VÀNG & LÁ THÔNG ẤM) --- */
+html[data-theme="christmas"] header {
+  border-bottom: 2px solid #8B4E2F;
+  box-shadow: 0 3px 0 #3B0D14, 0 8px 22px -6px rgba(24, 5, 8, 0.65);
+}
+
+html[data-theme="christmas"] .studio-ghost-btn,
+html[data-theme="christmas"] header button.bg-\[\#3E2723\] {
+  border-width: 1.5px;
+  border-color: #8B4E2F;
+  box-shadow: 0 2px 0 #26090D;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.16s ease;
+}
+
+html[data-theme="christmas"] .studio-ghost-btn:active,
+html[data-theme="christmas"] header button.bg-\[\#3E2723\]:active {
+  transform: translateY(1.5px);
+  box-shadow: 0 0.5px 0 #26090D;
+}
+
+html[data-theme="christmas"] div.bg-\[\#EFE5D9\].p-0\.5,
+html[data-theme="christmas"] main select {
+  border: 1.5px solid #8B4E2F;
+  box-shadow: 0 2px 0 rgba(42, 10, 14, 0.55);
+}
+
+html[data-theme="christmas"] button.home-create-btn,
+html[data-theme="christmas"] main button.bg-\[\#3E2723\],
+html[data-theme="christmas"] main button.bg-\[\#2B1D18\],
+html[data-theme="christmas"] main button.bg-\[\#4E342E\] {
+  position: relative;
+  overflow: visible;
+  border: 1.5px solid #8B4E2F;
+  box-shadow: 0 3px 0 #12241C, 0 8px 16px -6px rgba(24, 5, 8, 0.55);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.16s ease;
+}
+
+html[data-theme="christmas"] button.home-create-btn:hover:not(:disabled),
+html[data-theme="christmas"] main button.bg-\[\#3E2723\]:hover:not(:disabled),
+html[data-theme="christmas"] main button.bg-\[\#2B1D18\]:hover:not(:disabled),
+html[data-theme="christmas"] main button.bg-\[\#4E342E\]:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 #12241C, 0 10px 18px -6px rgba(24, 5, 8, 0.62);
+}
+
+html[data-theme="christmas"] button.home-create-btn:active:not(:disabled),
+html[data-theme="christmas"] main button.bg-\[\#3E2723\]:active:not(:disabled),
+html[data-theme="christmas"] main button.bg-\[\#2B1D18\]:active:not(:disabled),
+html[data-theme="christmas"] main button.bg-\[\#4E342E\]:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #12241C;
+}
+
+/* Ngôi sao vàng & nhánh lá thông nhỏ xinh gắn góc nút chính Giáng sinh */
+html[data-theme="christmas"] button.home-create-btn::after,
+html[data-theme="christmas"] main button.bg-\[\#3E2723\]::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  top: -8px;
+  right: 7px;
+  width: 24px;
+  height: 15px;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 16'%3E%3Cpath d='M10 10 C6 10 3 7.2 2 4.2 C5.6 4.2 8.4 5.6 10 8.5 C11.6 5.6 14.4 4.2 18 4.2 C17 7.2 14 10 10 10 Z' fill='%231F3B2E' stroke='%23F2E4D1' stroke-width='0.9'/%3E%3Ccircle cx='8.4' cy='9.8' r='2.1' fill='%23C93B2B' stroke='%23F2E4D1' stroke-width='0.75'/%3E%3Ccircle cx='12' cy='10.2' r='1.9' fill='%237A1F2B' stroke='%23F2E4D1' stroke-width='0.75'/%3E%3Cpath d='M21 1 L22 4 L25 4.2 L22.6 6 L23.5 9 L21 7.2 L18.5 9 L19.4 6 L17 4.2 L20 4 Z' fill='%23FACC15' stroke='%23382018' stroke-width='0.7' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+html[data-theme="christmas"] .home-count-label {
+  border: 1.5px solid #8B4E2F;
+  gap: 0.45rem;
+  box-shadow: 0 2px 0 rgba(28, 7, 10, 0.55);
+}
+
+html[data-theme="christmas"] .home-count-label::before {
+  content: "";
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1 L9.8 5.6 L14.8 6 L11 9.2 L12.2 14 L8 11.4 L3.8 14 L5 9.2 L1.2 6 L6.2 5.6 Z' fill='%23FACC15' stroke='%238B4E2F' stroke-width='0.9' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* Thẻ kem Vanilla Cream viền quế khâu đôi + chú mèo đen quàng khăn đỏ ngó nhẹ trên góc thẻ */
+html[data-theme="christmas"] main .group.bg-\[\#FFFDF7\],
+html[data-theme="christmas"] main .studio-card {
+  border: 1.5px solid #8B4E2F;
+  box-shadow:
+    inset 0 0 0 1px rgba(139, 78, 47, 0.28),
+    0 3.5px 0 rgba(58, 13, 19, 0.55),
+    0 12px 26px -12px rgba(24, 5, 8, 0.65);
+}
+
+html[data-theme="christmas"] main .group.bg-\[\#FFFDF7\]:not(.overflow-hidden) {
+  position: relative;
+}
+
+html[data-theme="christmas"] main .group.bg-\[\#FFFDF7\]:not(.overflow-hidden)::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  top: -12px;
+  right: 12px;
+  width: 26px;
+  height: 18px;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 20'%3E%3Cpath d='M6 16 L6 8.5 L4.5 2 L10.5 6.5 L17.5 6.5 L23.5 2 L22 8.5 L22 16 Z' fill='%231C1917' stroke='%23F2E4D1' stroke-width='1.1' stroke-linejoin='round'/%3E%3Cellipse cx='11.2' cy='10.8' rx='2.2' ry='2.5' fill='%23FFFBEB'/%3E%3Cellipse cx='16.8' cy='10.8' rx='2.2' ry='2.5' fill='%23FFFBEB'/%3E%3Ccircle cx='11.5' cy='11' r='0.9' fill='%231C1917'/%3E%3Ccircle cx='16.5' cy='11' r='0.9' fill='%231C1917'/%3E%3Cpath d='M5 14.5 Q14 17.5 23 14.5 L23 18.5 Q14 20 5 18.5 Z' fill='%23C93B2B' stroke='%231C1917' stroke-width='0.9'/%3E%3C/svg%3E");
+}
+
+html[data-theme="christmas"] main .group.bg-\[\#FFFDF7\].overflow-hidden {
+  border-top: 3.5px solid #1F3B2E;
+}
+
+html[data-theme="christmas"] main .group.bg-\[\#FFFDF7\]:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 0 0 1px rgba(139, 78, 47, 0.35),
+    0 5px 0 rgba(58, 13, 19, 0.65),
+    0 16px 30px -12px rgba(24, 5, 8, 0.72);
+}
+
+html[data-theme="christmas"] .w-10.h-10.rounded-lg.bg-\[\#EFE5D9\],
+html[data-theme="christmas"] .w-12.h-12.rounded-xl.bg-\[\#EFE5D9\] {
+  border: 1.5px solid #8B4E2F;
+  box-shadow: 0 2px 0 #3E1016;
+}
+
+html[data-theme="christmas"] ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+html[data-theme="christmas"] ::-webkit-scrollbar-track {
+  background: #52121B;
+}
+html[data-theme="christmas"] ::-webkit-scrollbar-thumb {
+  background: #8B4E2F;
+  border-radius: 9999px;
+  border: 1.5px solid #F2E4D1;
+}
+html[data-theme="christmas"] ::-webkit-scrollbar-thumb:hover {
+  background: #A4623E;
+}
+
+

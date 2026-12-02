@@ -24,45 +24,67 @@ const ThemeMiniPreview: React.FC<{ theme: AppThemeMeta }> = ({ theme }) => {
         borderColor: p.cardBorder,
         backgroundImage:
           p.badgeType === 'snow'
-            ? 'radial-gradient(ellipse 70% 55% at 85% 15%, rgba(186,230,253,0.16), transparent 65%), linear-gradient(180deg, #060E1F 0%, #0B1B36 100%)'
+            ? 'radial-gradient(ellipse 70% 55% at 85% 15%, rgba(254,254,254,0.65), transparent 65%), linear-gradient(165deg, #B1CCDF 0%, #DEE7EE 55%, #ABB9C4 100%)'
             : p.badgeType === 'festive'
-              ? 'radial-gradient(circle at 18% 22%, rgba(153,27,43,0.55), transparent 52%), radial-gradient(circle at 86% 78%, rgba(20,83,45,0.48), transparent 52%), linear-gradient(155deg, #3D040D 0%, #5E0916 58%, #103D24 100%)'
-              : undefined,
+              ? 'radial-gradient(circle at 20% 22%, rgba(139,78,47,0.3), transparent 54%), radial-gradient(circle at 86% 78%, rgba(31,59,46,0.28), transparent 52%), linear-gradient(155deg, #56131C 0%, #7A1F2B 60%, #5E151F 100%)'
+              : 'linear-gradient(165deg, #EFE5D9 0%, #DFD0BF 55%, #CFC0AE 100%)',
       }}
     >
       {/* Ambient accent inside preview */}
-      {p.badgeType === 'snow' && (
+      {p.badgeType === 'none' && (
         <>
-          <svg
-            viewBox="0 0 24 24"
-            className="pointer-events-none absolute top-8 right-3 w-5 h-5 opacity-45"
-            fill="#E0F2FE"
-          >
-            <path d="M15.5 3.8A8.5 8.5 0 1 0 20.2 17a7.5 7.5 0 0 1-4.7-13.2Z" />
-          </svg>
+          <img
+            src="/assets/aistudio/image_d779002e.png"
+            alt=""
+            referrerPolicy="no-referrer"
+            className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-85"
+          />
           <div
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                'radial-gradient(circle at 18% 26%, rgba(255,255,255,0.85) 1px, transparent 1.6px), radial-gradient(circle at 72% 24%, rgba(186,230,253,0.9) 1.5px, transparent 2.2px), radial-gradient(circle at 46% 42%, rgba(255,255,255,0.75) 1.2px, transparent 1.8px), radial-gradient(circle at 88% 68%, rgba(224,242,254,0.8) 1.5px, transparent 2px), radial-gradient(circle at 14% 78%, rgba(255,255,255,0.65) 1px, transparent 1.6px), radial-gradient(circle at 60% 84%, rgba(186,230,253,0.7) 1.2px, transparent 1.8px)',
+                'radial-gradient(ellipse 70% 60% at 50% 50%, rgba(246, 242, 234, 0.28) 0%, rgba(223, 208, 191, 0.16) 100%)',
+            }}
+          />
+        </>
+      )}
+      {p.badgeType === 'snow' && (
+        <>
+          <img
+            src="/assets/aistudio/image_365e0538.png"
+            alt=""
+            referrerPolicy="no-referrer"
+            className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-90"
+          />
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                'radial-gradient(circle at 18% 26%, rgba(254,254,254,0.95) 1.2px, transparent 1.9px), radial-gradient(circle at 72% 24%, rgba(254,254,254,0.92) 1.5px, transparent 2.2px), radial-gradient(circle at 46% 42%, rgba(116,151,182,0.5) 1.2px, transparent 1.8px), radial-gradient(circle at 88% 68%, rgba(254,254,254,0.85) 1.5px, transparent 2px), radial-gradient(circle at 14% 78%, rgba(116,151,182,0.45) 1px, transparent 1.6px), radial-gradient(circle at 60% 84%, rgba(254,254,254,0.8) 1.2px, transparent 1.8px)',
             }}
           />
         </>
       )}
       {p.badgeType === 'festive' && (
         <>
+          <img
+            src="/assets/aistudio/image_3f1fa03f.png"
+            alt=""
+            referrerPolicy="no-referrer"
+            className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-85"
+          />
           <div
             className="pointer-events-none absolute inset-x-0 top-7 h-[3px]"
             style={{
               background:
-                'repeating-linear-gradient(135deg, #8E1626 0 14px, #145331 14px 24px)',
+                'repeating-linear-gradient(135deg, #7A1F2B 0 14px, #1F3B2E 14px 21px, #8B4E2F 21px 27px, #F2E4D1 27px 31px)',
             }}
           />
           <div
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                'radial-gradient(circle at 22% 30%, rgba(220,38,38,0.55) 1.4px, transparent 2.2px), radial-gradient(circle at 78% 26%, rgba(22,163,74,0.5) 1.4px, transparent 2.2px), radial-gradient(circle at 52% 29%, rgba(220,38,38,0.5) 1.4px, transparent 2.2px)',
+                'radial-gradient(circle at 22% 30%, rgba(253,230,138,0.65) 1.4px, transparent 2.2px), radial-gradient(circle at 78% 26%, rgba(242,228,209,0.58) 1.4px, transparent 2.2px), radial-gradient(circle at 52% 29%, rgba(253,230,138,0.5) 1.4px, transparent 2.2px)',
             }}
           />
         </>
@@ -89,7 +111,10 @@ const ThemeMiniPreview: React.FC<{ theme: AppThemeMeta }> = ({ theme }) => {
         <div className="flex items-center gap-1">
           <span
             className="px-1.5 py-0.5 rounded-full text-[8px] font-bold"
-            style={{ backgroundColor: p.accentBg, color: p.accentText }}
+            style={{
+              backgroundColor: p.badgeType === 'snow' ? '#B1CCDF' : p.accentBg,
+              color: p.badgeType === 'snow' ? '#384556' : p.accentText,
+            }}
           >
             Edit
           </span>
@@ -110,12 +135,38 @@ const ThemeMiniPreview: React.FC<{ theme: AppThemeMeta }> = ({ theme }) => {
             borderColor: p.cardBorder,
           }}
         >
-          <div className="w-full h-1.5 rounded-sm opacity-75" style={{ backgroundColor: p.textPrimary }} />
-          <div className="w-9 h-1.5 rounded-sm opacity-45" style={{ backgroundColor: p.textMuted }} />
-          <div className="w-10 h-1.5 rounded-sm opacity-45" style={{ backgroundColor: p.textMuted }} />
+          <div
+            className="w-full h-1.5 rounded-sm opacity-85"
+            style={{ backgroundColor: p.badgeType === 'festive' ? '#F2E4D1' : p.textPrimary }}
+          />
+          <div
+            className="w-9 h-1.5 rounded-sm opacity-70"
+            style={{
+              backgroundColor:
+                p.badgeType === 'festive'
+                  ? '#F2E4D1'
+                  : p.badgeType === 'snow'
+                    ? '#FEFEFE'
+                    : p.textMuted,
+            }}
+          />
+          <div
+            className="w-10 h-1.5 rounded-sm opacity-55"
+            style={{
+              backgroundColor:
+                p.badgeType === 'festive'
+                  ? '#F2E4D1'
+                  : p.badgeType === 'snow'
+                    ? '#DEE7EE'
+                    : p.textMuted,
+            }}
+          />
           <div
             className="mt-auto w-full h-3 rounded flex items-center justify-center text-[7px] font-bold"
-            style={{ backgroundColor: p.accentBg, color: p.accentText }}
+            style={{
+              backgroundColor: p.badgeType === 'snow' ? '#7497B6' : p.accentBg,
+              color: p.badgeType === 'snow' ? '#FEFEFE' : p.accentText,
+            }}
           >
             Từ điển
           </div>
@@ -134,7 +185,10 @@ const ThemeMiniPreview: React.FC<{ theme: AppThemeMeta }> = ({ theme }) => {
               <div className="h-2 w-20 rounded-sm opacity-85" style={{ backgroundColor: p.textPrimary }} />
               <span
                 className="px-1.5 py-0.5 rounded text-[7px] font-bold"
-                style={{ backgroundColor: p.highlightBg, color: p.textPrimary }}
+                style={{
+                  backgroundColor: p.highlightBg,
+                  color: p.badgeType === 'festive' ? '#F2E4D1' : p.textPrimary,
+                }}
               >
                 Đã xong
               </span>

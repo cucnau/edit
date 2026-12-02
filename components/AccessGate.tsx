@@ -235,7 +235,7 @@ export const AccessGate: React.FC<AccessGateProps> = ({ children }) => {
   }
 
   return (
-    <div className="min-h-screen w-full atelier-backdrop text-[#2B1D18] flex items-center justify-center p-4 sm:p-6">
+    <div className="relative z-[1] min-h-screen w-full atelier-backdrop text-[#2B1D18] flex items-center justify-center p-4 sm:p-6">
       <div className="w-full max-w-[440px] bg-[#FFFEFA] border border-[#DFD5C8] rounded-2xl shadow-[0_24px_60px_-20px_rgba(43,29,24,0.18)] overflow-hidden">
         <div className="h-1 w-full bg-gradient-to-r from-[#8F5E24] via-[#E5BE78] to-[#2B1D18]" />
         <div className="p-6 sm:p-8">

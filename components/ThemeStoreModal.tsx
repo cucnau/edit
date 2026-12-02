@@ -34,7 +34,7 @@ const ThemeMiniPreview: React.FC<{ theme: AppThemeMeta }> = ({ theme }) => {
       {p.badgeType === 'none' && (
         <>
           <img
-            src="/assets/aistudio/image_d779002e.png"
+            src={`${import.meta.env.BASE_URL}assets/aistudio/image_d779002e.png`}
             alt=""
             referrerPolicy="no-referrer"
             className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-85"
@@ -51,7 +51,7 @@ const ThemeMiniPreview: React.FC<{ theme: AppThemeMeta }> = ({ theme }) => {
       {p.badgeType === 'snow' && (
         <>
           <img
-            src="/assets/aistudio/image_365e0538.png"
+            src={`${import.meta.env.BASE_URL}assets/aistudio/image_365e0538.png`}
             alt=""
             referrerPolicy="no-referrer"
             className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-90"
@@ -68,7 +68,7 @@ const ThemeMiniPreview: React.FC<{ theme: AppThemeMeta }> = ({ theme }) => {
       {p.badgeType === 'festive' && (
         <>
           <img
-            src="/assets/aistudio/image_3f1fa03f.png"
+            src={`${import.meta.env.BASE_URL}assets/aistudio/image_3f1fa03f.png`}
             alt=""
             referrerPolicy="no-referrer"
             className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-85"

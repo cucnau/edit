@@ -176,7 +176,7 @@ export const ThemeBackdrop: React.FC = () => {
           >
             {!defaultImgError && (
               <img
-                src="/assets/aistudio/image_d779002e.png"
+                src={`${import.meta.env.BASE_URL}assets/aistudio/image_d779002e.png`}
                 alt=""
                 referrerPolicy="no-referrer"
                 onError={() => setDefaultImgError(true)}
@@ -205,7 +205,7 @@ export const ThemeBackdrop: React.FC = () => {
           >
             {!winterImgError && (
               <img
-                src="/assets/aistudio/image_365e0538.png"
+                src={`${import.meta.env.BASE_URL}assets/aistudio/image_365e0538.png`}
                 alt=""
                 referrerPolicy="no-referrer"
                 onError={() => setWinterImgError(true)}
@@ -234,7 +234,7 @@ export const ThemeBackdrop: React.FC = () => {
           >
             {!xmasImgError && (
               <img
-                src="/assets/aistudio/image_3f1fa03f.png"
+                src={`${import.meta.env.BASE_URL}assets/aistudio/image_3f1fa03f.png`}
                 alt=""
                 referrerPolicy="no-referrer"
                 onError={() => setXmasImgError(true)}
